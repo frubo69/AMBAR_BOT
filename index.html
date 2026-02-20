@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>PRESTIGE — Премиальный каталог</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- Telegram WebApp Script -->
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+  /* ── Variables ── */
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8C98A;
+    --gold-dim: rgba(201,169,110,0.15);
+    --bg: #0B0B0F;
+    --bg2: #111118;
+    --bg3: #16161F;
+    --surface: #1C1C28;
+    --surface2: #232333;
+    --text: #F0EDE6;
+    --text-muted: #7A7A8C;
+    --red: #E05252;
+    --green: #52C87A;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Auth Screen ── */
+  #auth-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,169,110,0.12) 0%, transparent 70%),
+                linear-gradient(180deg, #0B0B0F 0%, #0D0D16 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #auth-screen::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(201,169,110,0.015) 40px,
+      rgba(201,169,110,0.015) 41px
+    );
+    pointer-events: none;
+  }
+
+  .auth-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .auth-tagline {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 48px;
+    text-align: center;
+  }
+
+  .auth-card {
+    background: var(--surface);
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 32px 64px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,169,110,0.05);
+  }
+
+  .auth-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .auth-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  /* Lang Toggle */
+  .lang-toggle {
+    display: flex;
+    background: var(--bg3);
+    border-radius: var(--radius-sm);
+    padding: 4px;
+    margin-bottom: 24px;
+    width: fit-content;
+  }
+
+  .lang-btn {
+    padding: 6px 16px;
+    border-radius: 7px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+
+  .lang-btn.active {
+    background: var(--gold);
+    color: var(--bg);
+    font-weight: 600;
+  }
+
+  .input-group {
+    position: relative;
+    margin-bottom: 16px;
+  }
+
+  .input-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .auth-input {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid rgba(201,169,110,0.15);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .auth-input:focus { border-color: var(--gold); }
+  .auth-input::placeholder { color: var(--text-muted); }
+
+  .auth-input.error { border-color: var(--red); animation: shake 0.4s; }
+
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20%,60% { transform: translateX(-6px); }
+    40%,80% { transform: translateX(6px); }
+  }
+
+  .auth-error {
+    font-size: 12px;
+    color: var(--red);
+    margin-top: 8px;
+    display: none;
+  }
+
+  .btn-primary {
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--bg);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 15px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+    margin-top: 8px;
+  }
+
+  .btn-primary:active { transform: scale(0.98); opacity: 0.9; }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* ── App Shell ── */
+  #app-shell { display: none; flex-direction: column; min-height: 100vh; }
+
+  /* ── Header ── */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11,11,15,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,169,110,0.1);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header-right { display: flex; align-items: center; gap: 12px; }
+
+  .cart-btn {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 12px;
+    padding: 8px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .cart-btn:active { transform: scale(0.96); }
+
+  .cart-badge {
+    position: absolute;
+    top: -6px; right: -6px;
+    background: var(--gold);
+    color: var(--bg);
+    border-radius: 50%;
+    width: 18px; height: 18px;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    display: none;
+  }
+
+  /* ── Filter Tabs ── */
+  .filter-bar {
+    padding: 16px 20px 0;
+    overflow-x: auto;
+    display: flex;
+    gap: 8px;
+    scrollbar-width: none;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+
+  .filter-chip {
+    white-space: nowrap;
+    padding: 8px 16px;
+    border-radius: 50px;
+    border: 1px solid rgba(201,169,110,0.2);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-chip.active {
+    background: var(--gold-dim);
+    border-color: var(--gold);
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* ── Product Grid ── */
+  .catalog-grid {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .product-card {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .product-card.out-of-stock {
+    opacity: 0.45;
+    filter: grayscale(0.8);
+  }
+
+  .product-card:not(.out-of-stock):active { transform: scale(0.98); }
+
+  .product-img-wrap {
+    background: var(--bg3);
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 10px;
+  }
+
+  .product-img {
+    max-height: 140px;
+    max-width: 100%;
+    object-fit: contain;
+    transition: transform 0.3s;
+  }
+
+  .product-card:not(.out-of-stock):hover .product-img { transform: scale(1.05); }
+
+  .oos-badge {
+    position: absolute;
+    top: 10px; left: 10px;
+    background: rgba(0,0,0,0.75);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--text-muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: 6px;
+    display: none;
+  }
+
+  .product-card.out-of-stock .oos-badge { display: block; }
+
+  .product-info {
+    padding: 12px;
+  }
+
+  .product-category {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .product-price {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--gold-light);
+  }
+
+  .product-price span {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-left: 2px;
+  }
+
+  .add-btn {
+    width: 32px; height: 32px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border: none;
+    color: var(--bg);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    font-weight: 300;
+  }
+
+  .add-btn:active { transform: scale(0.9); }
+  .add-btn:disabled { opacity: 0.3; cursor: not-allowed; background: #555; }
+
+  .qty-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .qty-btn {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    border: 1px solid rgba(201,169,110,0.3);
+    background: var(--bg3);
+    color: var(--gold);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+
+  .qty-btn:active { transform: scale(0.9); }
+
+  .qty-num {
+    font-size: 14px;
+    font-weight: 600;
+    min-width: 20px;
+    text-align: center;
+  }
+
+  /* ── Cart Sidebar/Sheet ── */
+  .cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 200;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .cart-overlay.open { display: flex; }
+  .cart-overlay.visible { opacity: 1; }
+
+  .cart-sheet {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--bg2);
+    border-top: 1px solid rgba(201,169,110,0.15);
+    border-radius: 24px 24px 0 0;
+    padding: 0 0 env(safe-area-inset-bottom);
+    z-index: 201;
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.34, 1.06, 0.64, 1);
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cart-sheet.open { transform: translateY(0); }
+
+  .cart-handle {
+    width: 40px; height: 4px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 2px;
+    margin: 14px auto 0;
+  }
+
+  .cart-header {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .cart-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+  }
+
+  .cart-close {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: none;
+    color: var(--text-muted);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 20px;
+  }
+
+  .cart-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+  }
+
+  .cart-empty-icon { font-size: 48px; margin-bottom: 12px; }
+  .cart-empty-text { font-size: 14px; }
+
+  .cart-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .cart-item-img {
+    width: 50px; height: 60px;
+    object-fit: contain;
+    background: var(--bg3);
+    border-radius: 8px;
+    padding: 4px;
+    flex-shrink: 0;
+  }
+
+  .cart-item-info { flex: 1; min-width: 0; }
+
+  .cart-item-name {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cart-item-price { font-size: 12px; color: var(--gold); }
+
+  .cart-item-controls { display: flex; align-items: center; gap: 8px; }
+
+  .cart-footer {
+    padding: 16px 20px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .total-label { font-size: 14px; color: var(--text-muted); }
+
+  .total-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold-light);
+  }
+
+  .total-amount small { font-size: 13px; font-family: 'DM Sans', sans-serif; color: var(--text-muted); }
+
+  .btn-order {
+    width: 100%;
+    background: linear-gradient(135deg, #C9A96E, #E8C98A, #C9A96E);
+    background-size: 200%;
+    background-position: 0%;
+    color: #0B0B0F;
+    border: none;
+    border-radius: 14px;
+    padding: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: background-position 0.4s, transform 0.15s;
+  }
+
+  .btn-order:hover { background-position: 100%; }
+  .btn-order:active { transform: scale(0.98); }
+
+  /* ── Success Screen ── */
+  #success-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 300;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    text-align: center;
+  }
+
+  .success-icon {
+    font-size: 72px;
+    margin-bottom: 24px;
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .success-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .success-subtitle { font-size: 15px; color: var(--text-muted); line-height: 1.6; margin-bottom: 32px; }
+
+  .delivery-time-box {
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,169,110,0.25);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 32px;
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .delivery-time-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+  .delivery-time-value { font-family: 'Playfair Display', serif; font-size: 40px; color: var(--gold-light); }
+  .delivery-time-unit { font-size: 13px; color: var(--text-muted); }
+
+  /* ── Loading skeleton ── */
+  .skeleton {
+    background: linear-gradient(90deg, var(--surface) 25%, var(--surface2) 50%, var(--surface) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 8px;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* ── Toast ── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--surface2);
+    border: 1px solid rgba(201,169,110,0.2);
+    color: var(--text);
+    padding: 12px 20px;
+    border-radius: 50px;
+    font-size: 13px;
+    white-space: nowrap;
+    z-index: 500;
+    transition: transform 0.3s cubic-bezier(0.34, 1.06, 0.64, 1);
+    pointer-events: none;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── Responsive ── */
+  @media (min-width: 480px) {
+    .catalog-grid { grid-template-columns: 1fr 1fr 1fr; }
+    .cart-sheet { max-width: 480px; left: 50%; transform: translateX(-50%) translateY(100%); right: auto; }
+    .cart-sheet.open { transform: translateX(-50%) translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     AUTH SCREEN
+═══════════════════════════════════════════════ -->
+<div id="auth-screen">
+  <div class="auth-logo">PRESTIGE</div>
+  <div class="auth-tagline" id="auth-tagline">Эксклюзивная доставка алкоголя</div>
+
+  <div class="auth-card">
+    <!-- Language toggle -->
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">🇷🇺 Рус</button>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">🇬🇧 Eng</button>
+    </div>
+
+    <h2 class="auth-title" id="auth-title">Добро пожаловать</h2>
+    <p class="auth-subtitle" id="auth-subtitle">Введите имя человека, который дал вам наш контакт, чтобы получить доступ к каталогу.</p>
+
+    <div class="input-group">
+      <label class="input-label" id="name-label">ИМЯ РЕФЕРАЛА</label>
+      <input
+        type="text"
+        id="referral-input"
+        class="auth-input"
+        placeholder="Например: Иван"
+        autocomplete="off"
+        autocorrect="off"
+      />
+      <div class="auth-error" id="auth-error">❌ Имя не найдено. Попробуйте ещё раз.</div>
+    </div>
+
+    <button class="btn-primary" id="auth-btn" onclick="checkAuth()">
+      <span id="auth-btn-text">Войти в каталог →</span>
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     APP SHELL
+═══════════════════════════════════════════════ -->
+<div id="app-shell">
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-logo">PRESTIGE</div>
+    <div class="header-right">
+      <button class="cart-btn" onclick="openCart()">
+        🛒 <span id="cart-count-text">0</span>
+        <span class="cart-badge" id="cart-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Category Filter -->
+  <div class="filter-bar" id="filter-bar">
+    <!-- Populated by JS -->
+  </div>
+
+  <!-- Product Grid -->
+  <div class="catalog-grid" id="catalog-grid">
+    <!-- Skeleton loaders -->
+    <div style="height:250px" class="skeleton"></div>
+    <div style="height:250px" class="skeleton"></div>
+    <div style="height:250px" class="skeleton"></div>
+    <div style="height:250px" class="skeleton"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     CART SHEET
+═══════════════════════════════════════════════ -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()">
+</div>
+
+<div class="cart-sheet" id="cart-sheet">
+  <div class="cart-handle"></div>
+  <div class="cart-header">
+    <h3 class="cart-title" id="cart-title">Ваш заказ</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛒</div>
+      <div class="cart-empty-text" id="cart-empty-text">Корзина пуста</div>
+    </div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="total-row">
+      <span class="total-label" id="total-label">Итого</span>
+      <span class="total-amount"><span id="cart-total">0</span> <small>AED</small></span>
+    </div>
+    <button class="btn-order" id="order-btn" onclick="placeOrder()">
+      <span id="order-btn-text">Оформить заказ</span>
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SUCCESS SCREEN
+═══════════════════════════════════════════════ -->
+<div id="success-screen">
+  <div class="success-icon">✅</div>
+  <h2 class="success-title" id="success-title">Заказ принят!</h2>
+  <p class="success-subtitle" id="success-subtitle">Ваш заказ уже в пути. Ожидайте курьера.</p>
+  <div class="delivery-time-box">
+    <div class="delivery-time-label" id="eta-label">ОЖИДАЕМОЕ ВРЕМЯ</div>
+    <div class="delivery-time-value" id="eta-minutes">45</div>
+    <div class="delivery-time-unit" id="eta-unit">минут</div>
+  </div>
+  <button class="btn-primary" onclick="backToCatalog()" style="max-width:280px" id="back-btn">← Вернуться в каталог</button>
+</div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════
+// CONFIG - Edit these values
+// ═══════════════════════════════════════════════
+const CONFIG = {
+  estimatedDeliveryMinutes: 45,
+  currency: 'AED',
+  // Referral names are loaded from the bot's backend via the data below
+  // For standalone use, add names here (all lowercase)
+  approvedNames: ['иван', 'алексей', 'мария', 'дмитрий', 'sergei', 'elena', 'demo', 'vip'],
+};
+
+// ═══════════════════════════════════════════════
+// CATALOG DATA
+// In production: fetch this from your backend API
+// which reads from catalog.xlsx
+// For demo: hardcoded products below
+// ═══════════════════════════════════════════════
+const CATALOG = [
+  { id: 1, nameRu: 'Hennessy VS', nameEn: 'Hennessy VS', category: 'Коньяк', categoryEn: 'Cognac', price: 280, inStock: true, image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Hennessy_V.S_cognac.jpg/220px-Hennessy_V.S_cognac.jpg', descRu: 'Классический французский коньяк', descEn: 'Classic French cognac' },
+  { id: 2, nameRu: 'Johnnie Walker Black', nameEn: 'Johnnie Walker Black', category: 'Виски', categoryEn: 'Whisky', price: 230, inStock: true, image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/JohnnieWalkerBlackLabel12Year.jpg/220px-JohnnieWalkerBlackLabel12Year.jpg', descRu: 'Шотландский купажированный виски', descEn: 'Scottish blended whisky' },
+  { id: 3, nameRu: 'Grey Goose', nameEn: 'Grey Goose', category: 'Водка', categoryEn: 'Vodka', price: 260, inStock: true, image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Grey_Goose_vodka.jpg/220px-Grey_Goose_vodka.jpg', descRu: 'Премиальная французская водка', descEn: 'Premium French vodka' },
+  { id: 4, nameRu: 'Moët & Chandon', nameEn: 'Moët & Chandon', category: 'Шампанское', categoryEn: 'Champagne', price: 320, inStock: true, image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Moet_et_Chandon.jpg/220px-Moet_et_Chandon.jpg', descRu: 'Изысканное французское шампанское', descEn: 'Exquisite French champagne' },
+  { id: 5, nameRu: 'Don Julio Blanco', nameEn: 'Don Julio Blanco', category: 'Текила', categoryEn: 'Tequila', price: 350, inStock: true, image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Don_Julio_Blanco.jpg/220px-Don_Julio_Blanco.jpg', descRu: 'Мексиканская текила из голубой агавы', descEn: 'Mexican blue agave tequila' },
+  { id: 6, nameRu: 'Malibu Coconut', nameEn: 'Malibu Coconut', category: 'Ликёр', categoryEn: 'Liqueur', price: 140, inStock: false, image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Malibu_Rum.jpg/220px-Malibu_Rum.jpg', descRu: 'Кокосовый ликёр — нет в наличии', descEn: 'Coconut liqueur — out of stock' },
+  { id: 7, nameRu: 'Absolut Vodka', nameEn: 'Absolut Vodka', category: 'Водка', categoryEn: 'Vodka', price: 160, inStock: true, image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Absolut_Vodka.jpg/220px-Absolut_Vodka.jpg', descRu: 'Шведская водка из зимней пшеницы', descEn: 'Swedish winter wheat vodka' },
+  { id: 8, nameRu: "Jack Daniel's", nameEn: "Jack Daniel's", category: 'Виски', categoryEn: 'Whisky', price: 200, inStock: true, image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Jack_Daniel%27s_bottle_2015.jpg/220px-Jack_Daniel%27s_bottle_2015.jpg', descRu: 'Легендарный теннессийский виски', descEn: 'Legendary Tennessee whiskey' },
+  { id: 9, nameRu: 'Bacardi White', nameEn: 'Bacardi White', category: 'Ром', categoryEn: 'Rum', price: 150, inStock: true, image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Bacardi_Carta_Blanca.jpg/220px-Bacardi_Carta_Blanca.jpg', descRu: 'Классический белый ром', descEn: 'Classic white rum' },
+  { id: 10, nameRu: 'Bombay Sapphire', nameEn: 'Bombay Sapphire', category: 'Джин', categoryEn: 'Gin', price: 210, inStock: true, image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/BombaySapphire.jpg/220px-BombaySapphire.jpg', descRu: 'Английский джин с 10 специями', descEn: 'English gin with 10 botanicals' },
+];
+
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+let lang = 'ru';
+let cart = {}; // { productId: qty }
+let activeCategory = 'all';
+let tgApp = null;
+
+// ═══════════════════════════════════════════════
+// TRANSLATIONS
+// ═══════════════════════════════════════════════
+const T = {
+  ru: {
+    tagline: 'Эксклюзивная доставка алкоголя',
+    title: 'Добро пожаловать',
+    subtitle: 'Введите имя человека, который дал вам наш контакт, чтобы получить доступ к каталогу.',
+    nameLabel: 'ИМЯ РЕФЕРАЛА',
+    placeholder: 'Например: Иван',
+    authBtn: 'Войти в каталог →',
+    authError: '❌ Имя не найдено. Попробуйте ещё раз.',
+    cartTitle: 'Ваш заказ',
+    cartEmpty: 'Корзина пуста',
+    totalLabel: 'Итого',
+    orderBtn: 'Оформить заказ',
+    successTitle: 'Заказ принят!',
+    successSubtitle: 'Ваш заказ уже в пути. Ожидайте курьера.',
+    etaLabel: 'ОЖИДАЕМОЕ ВРЕМЯ',
+    etaUnit: 'минут',
+    backBtn: '← Вернуться в каталог',
+    all: 'Все',
+    outOfStock: 'НЕТ В НАЛИЧИИ',
+    added: 'Добавлено в корзину',
+  },
+  en: {
+    tagline: 'Exclusive Alcohol Delivery',
+    title: 'Welcome',
+    subtitle: 'Enter the name of the person who gave you our contact to access the catalog.',
+    nameLabel: 'REFERRAL NAME',
+    placeholder: 'e.g. Ivan',
+    authBtn: 'Enter Catalog →',
+    authError: '❌ Name not found. Please try again.',
+    cartTitle: 'Your Order',
+    cartEmpty: 'Cart is empty',
+    totalLabel: 'Total',
+    orderBtn: 'Place Order',
+    successTitle: 'Order Placed!',
+    successSubtitle: 'Your order is on its way. Please await the courier.',
+    etaLabel: 'ESTIMATED TIME',
+    etaUnit: 'minutes',
+    backBtn: '← Back to Catalog',
+    all: 'All',
+    outOfStock: 'OUT OF STOCK',
+    added: 'Added to cart',
+  }
+};
+
+function tx(key) { return T[lang][key] || key; }
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  // Try to init Telegram WebApp
+  if (window.Telegram && window.Telegram.WebApp) {
+    tgApp = window.Telegram.WebApp;
+    tgApp.ready();
+    tgApp.expand();
+    // Dark theme
+    if (tgApp.colorScheme === 'light') {
+      // keep our dark design regardless
+    }
+  }
+
+  // Enter on input
+  document.getElementById('referral-input').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') checkAuth();
+  });
+});
+
+// ═══════════════════════════════════════════════
+// LANGUAGE
+// ═══════════════════════════════════════════════
+function setLang(l) {
+  lang = l;
+  document.getElementById('btn-ru').classList.toggle('active', l === 'ru');
+  document.getElementById('btn-en').classList.toggle('active', l === 'en');
+
+  document.getElementById('auth-tagline').textContent = tx('tagline');
+  document.getElementById('auth-title').textContent = tx('title');
+  document.getElementById('auth-subtitle').textContent = tx('subtitle');
+  document.getElementById('name-label').textContent = tx('nameLabel');
+  document.getElementById('referral-input').placeholder = tx('placeholder');
+  document.getElementById('auth-btn-text').textContent = tx('authBtn');
+  document.getElementById('auth-error').textContent = tx('authError');
+}
+
+// ═══════════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════════
+function checkAuth() {
+  const input = document.getElementById('referral-input');
+  const name = input.value.trim().toLowerCase();
+  const errorEl = document.getElementById('auth-error');
+
+  if (!name) return;
+
+  if (CONFIG.approvedNames.includes(name)) {
+    // Success
+    errorEl.style.display = 'none';
+    input.classList.remove('error');
+    document.getElementById('auth-screen').style.display = 'none';
+    document.getElementById('app-shell').style.display = 'flex';
+    initCatalog();
+  } else {
+    // Fail
+    input.classList.add('error');
+    errorEl.style.display = 'block';
+    setTimeout(() => input.classList.remove('error'), 500);
+  }
+}
+
+// ═══════════════════════════════════════════════
+// CATALOG
+// ═══════════════════════════════════════════════
+function initCatalog() {
+  buildFilters();
+  renderProducts();
+}
+
+function buildFilters() {
+  const categories = ['all', ...new Set(CATALOG.map(p => lang === 'ru' ? p.category : p.categoryEn))];
+  const bar = document.getElementById('filter-bar');
+  bar.innerHTML = categories.map(c => `
+    <button class="filter-chip ${c === 'all' ? 'active' : ''}"
+      onclick="filterBy('${c}', this)">
+      ${c === 'all' ? tx('all') : c}
+    </button>
+  `).join('');
+}
+
+function filterBy(cat, btn) {
+  activeCategory = cat;
+  document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts();
+}
+
+function renderProducts() {
+  const grid = document.getElementById('catalog-grid');
+  const filtered = activeCategory === 'all'
+    ? CATALOG
+    : CATALOG.filter(p => (lang === 'ru' ? p.category : p.categoryEn) === activeCategory);
+
+  grid.innerHTML = filtered.map(p => productCard(p)).join('');
+}
+
+function productCard(p) {
+  const name = lang === 'ru' ? p.nameRu : p.nameEn;
+  const cat = lang === 'ru' ? p.category : p.categoryEn;
+  const qty = cart[p.id] || 0;
+  const oos = !p.inStock;
+
+  return `
+    <div class="product-card ${oos ? 'out-of-stock' : ''}">
+      <div class="oos-badge">${tx('outOfStock')}</div>
+      <div class="product-img-wrap">
+        <img class="product-img" src="${p.image}" alt="${name}"
+          onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'80\\' height=\\'80\\'><text y=\\'50\\' font-size=\\'40\\'>🍾</text></svg>'"
+        />
+      </div>
+      <div class="product-info">
+        <div class="product-category">${cat}</div>
+        <div class="product-name">${name}</div>
+        <div class="product-footer">
+          <div class="product-price">${p.price} <span>${CONFIG.currency}</span></div>
+          <div id="ctrl-${p.id}">
+            ${qty === 0
+              ? `<button class="add-btn" ${oos ? 'disabled' : ''} onclick="addToCart(${p.id})">+</button>`
+              : `<div class="qty-control">
+                   <button class="qty-btn" onclick="changeQty(${p.id}, -1)">−</button>
+                   <span class="qty-num">${qty}</span>
+                   <button class="qty-btn" onclick="changeQty(${p.id}, 1)">+</button>
+                 </div>`
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ═══════════════════════════════════════════════
+// CART LOGIC
+// ═══════════════════════════════════════════════
+function addToCart(id) {
+  cart[id] = 1;
+  updateCartUI();
+  refreshProductControl(id);
+  showToast(`${tx('added')} 🥃`);
+}
+
+function changeQty(id, delta) {
+  const newQty = (cart[id] || 0) + delta;
+  if (newQty <= 0) {
+    delete cart[id];
+  } else {
+    cart[id] = newQty;
+  }
+  updateCartUI();
+  refreshProductControl(id);
+}
+
+function refreshProductControl(id) {
+  const el = document.getElementById(`ctrl-${id}`);
+  if (!el) return;
+  const p = CATALOG.find(x => x.id === id);
+  const qty = cart[id] || 0;
+  el.innerHTML = qty === 0
+    ? `<button class="add-btn" ${!p.inStock ? 'disabled' : ''} onclick="addToCart(${id})">+</button>`
+    : `<div class="qty-control">
+         <button class="qty-btn" onclick="changeQty(${id}, -1)">−</button>
+         <span class="qty-num">${qty}</span>
+         <button class="qty-btn" onclick="changeQty(${id}, 1)">+</button>
+       </div>`;
+}
+
+function updateCartUI() {
+  const total = Object.entries(cart).reduce((sum, [id, qty]) => {
+    const p = CATALOG.find(x => x.id === parseInt(id));
+    return sum + (p ? p.price * qty : 0);
+  }, 0);
+  const count = Object.values(cart).reduce((a, b) => a + b, 0);
+
+  document.getElementById('cart-count-text').textContent = count;
+  const badge = document.getElementById('cart-badge');
+  badge.textContent = count;
+  badge.style.display = count > 0 ? 'flex' : 'none';
+  document.getElementById('cart-total').textContent = total;
+
+  if (isCartOpen) renderCartItems();
+}
+
+let isCartOpen = false;
+
+function openCart() {
+  isCartOpen = true;
+  const overlay = document.getElementById('cart-overlay');
+  const sheet = document.getElementById('cart-sheet');
+  overlay.classList.add('open');
+  requestAnimationFrame(() => {
+    overlay.classList.add('visible');
+    sheet.classList.add('open');
+  });
+  renderCartItems();
+}
+
+function closeCart() {
+  isCartOpen = false;
+  const overlay = document.getElementById('cart-overlay');
+  const sheet = document.getElementById('cart-sheet');
+  overlay.classList.remove('visible');
+  sheet.classList.remove('open');
+  setTimeout(() => overlay.classList.remove('open'), 300);
+}
+
+function renderCartItems() {
+  document.getElementById('cart-title').textContent = tx('cartTitle');
+  document.getElementById('cart-empty-text').textContent = tx('cartEmpty');
+  document.getElementById('total-label').textContent = tx('totalLabel');
+  document.getElementById('order-btn-text').textContent = tx('orderBtn');
+
+  const container = document.getElementById('cart-items');
+  const footer = document.getElementById('cart-footer');
+  const itemCount = Object.keys(cart).length;
+
+  if (itemCount === 0) {
+    container.innerHTML = `
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <div class="cart-empty-text">${tx('cartEmpty')}</div>
+      </div>`;
+    footer.style.display = 'none';
+    return;
+  }
+
+  footer.style.display = 'block';
+  container.innerHTML = Object.entries(cart).map(([id, qty]) => {
+    const p = CATALOG.find(x => x.id === parseInt(id));
+    if (!p) return '';
+    const name = lang === 'ru' ? p.nameRu : p.nameEn;
+    return `
+      <div class="cart-item">
+        <img class="cart-item-img" src="${p.image}" alt="${name}"
+          onerror="this.src='data:image/svg+xml,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'50\\' height=\\'60\\'><text y=\\'40\\' font-size=\\'32\\'>🍾</text></svg>'"
+        />
+        <div class="cart-item-info">
+          <div class="cart-item-name">${name}</div>
+          <div class="cart-item-price">${p.price * qty} ${CONFIG.currency}</div>
+        </div>
+        <div class="cart-item-controls">
+          <button class="qty-btn" onclick="changeQty(${p.id}, -1)">−</button>
+          <span class="qty-num">${qty}</span>
+          <button class="qty-btn" onclick="changeQty(${p.id}, 1)">+</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════
+// ORDER
+// ═══════════════════════════════════════════════
+function placeOrder() {
+  const items = Object.entries(cart).map(([id, qty]) => {
+    const p = CATALOG.find(x => x.id === parseInt(id));
+    return { id: parseInt(id), name: p.nameRu, nameEn: p.nameEn, price: p.price, qty };
+  });
+  const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+  const orderData = { items, total, currency: CONFIG.currency, lang, timestamp: Date.now() };
+
+  // Send to Telegram bot
+  if (tgApp && tgApp.sendData) {
+    tgApp.sendData(JSON.stringify(orderData));
+  } else {
+    // Fallback for testing outside Telegram
+    console.log('Order data:', orderData);
+  }
+
+  // Show success screen
+  closeCart();
+  showSuccess();
+}
+
+function showSuccess() {
+  document.getElementById('success-title').textContent = tx('successTitle');
+  document.getElementById('success-subtitle').textContent = tx('successSubtitle');
+  document.getElementById('eta-label').textContent = tx('etaLabel');
+  document.getElementById('eta-minutes').textContent = CONFIG.estimatedDeliveryMinutes;
+  document.getElementById('eta-unit').textContent = tx('etaUnit');
+  document.getElementById('back-btn').textContent = tx('backBtn');
+
+  const s = document.getElementById('success-screen');
+  s.style.display = 'flex';
+  cart = {};
+  updateCartUI();
+  renderProducts();
+}
+
+function backToCatalog() {
+  document.getElementById('success-screen').style.display = 'none';
+}
+
+// ═══════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+}
+</script>
+</body>
+</html>
