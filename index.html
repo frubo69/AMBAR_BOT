@@ -1,172 +1,860 @@
-function productCard(p) {
-  const name = lang==='ru' ? p.nameRu : p.nameEn;
-  const cat  = lang==='ru' ? p.cat    : p.catEn;
-  const desc = lang==='ru' ? p.descRu : p.descEn;
-  const qty  = cart[p.id] || 0;
-  return `
-  <div class="card${p.inStock?'':' oos'}">
-    <div class="img-wrap">
-      ${!p.inStock ? <span class="oos-tag">${tx('oos')}</span> : ''}
-      ${p.isNew    ? <span class="new-tag">NEW</span> : ''}
-      <img class="prod-img" src="${p.img}" alt="${name}"
-        onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22><text y=%2265%22 font-size=%2260%22>🍾</text></svg>'"/>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>AMBAR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --gold:#C9A96E;--gold2:#E8C98A;--gold3:#F5E0B0;
+  --bg:#08080F;--bg2:#0D0D1A;--bg3:#121224;
+  --card:#13132A;--card2:#181830;
+  --border:rgba(201,169,110,.15);--border2:rgba(255,255,255,.06);
+  --text:#EDE9E0;--sub:#9896AA;--muted:#5A5870;
+  --red:#C05555;--green:#55A878;
+  --r:16px;--r2:12px;--r3:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:0}
+button,input,select{font-family:'Outfit',sans-serif}
+
+/* ── PAGES ── */
+.page{position:fixed;inset:0;overflow-y:auto;display:flex;flex-direction:column;transition:opacity .25s,transform .25s;padding-bottom:80px}
+.page.hidden{opacity:0;pointer-events:none;transform:translateY(12px)}
+
+/* ── HEADER ── */
+.hdr{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(8,8,15,.93);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.hdr-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;letter-spacing:6px;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hdr-sub{font-size:7px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:-2px}
+.hdr-right{display:flex;gap:8px;align-items:center}
+.cart-btn{display:flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--border);border-radius:50px;padding:8px 14px;cursor:pointer;transition:.2s;position:relative}
+.cart-btn:active{transform:scale(.93)}
+.cart-total{font-size:13px;font-weight:600;color:var(--gold2)}
+.cart-badge{position:absolute;top:-5px;right:-5px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#08080F;border-radius:50%;width:18px;height:18px;font-size:9px;font-weight:700;display:none;align-items:center;justify-content:center;border:2px solid var(--bg)}
+.lang-btn{background:var(--card2);border:1px solid var(--border2);border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;transition:.2s}
+.lang-btn:active{transform:scale(.88)}
+
+/* ── BOTTOM NAV ── */
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:50;display:flex;background:rgba(8,8,15,.96);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;padding:10px 4px 8px;cursor:pointer;transition:.2s;border:none;background:transparent;color:var(--muted);gap:3px}
+.bnav-btn.on{color:var(--gold)}
+.bnav-icon{font-size:20px}
+.bnav-lbl{font-size:9px;letter-spacing:.5px;font-weight:500}
+
+/* ── FILTERS ── */
+.filters{display:flex;gap:7px;padding:12px 14px 0;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+.chip{white-space:nowrap;padding:7px 14px;border-radius:50px;border:1px solid var(--border2);background:transparent;color:var(--muted);font-size:11px;cursor:pointer;transition:.2s}
+.chip.on{background:rgba(201,169,110,.1);border-color:var(--gold);color:var(--gold);font-weight:600}
+
+/* ── PRODUCT GRID ── */
+.sec-lbl{padding:16px 14px 10px;font-family:'Cormorant Garamond',serif;font-size:20px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.sec-lbl::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:0 12px 12px}
+.pcard{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.18s}
+.pcard:active{transform:scale(.97)}
+.pimg-wrap{background:linear-gradient(155deg,var(--bg3),var(--bg2));height:155px;display:flex;align-items:center;justify-content:center;padding:10px;position:relative}
+.pimg{max-height:135px;max-width:90%;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6))}
+.pbadge{position:absolute;border-radius:6px;font-size:8px;letter-spacing:1px;text-transform:uppercase;padding:3px 7px;font-weight:700}
+.pbadge.oos{left:8px;top:8px;background:rgba(0,0,0,.8);border:1px solid var(--border2);color:var(--muted)}
+.pbadge.new{right:8px;top:8px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#08080F}
+.pinfo{padding:10px 11px 12px;flex:1;display:flex;flex-direction:column;gap:4px}
+.pcat{font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);font-weight:600}
+.pname{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;line-height:1.2}
+.pdesc{font-size:10px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pfoot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:9px}
+.pprice{font-size:16px;font-weight:700;color:var(--gold2)}
+.pprice small{font-size:9px;color:var(--muted);font-weight:400;margin-left:1px}
+.add-btn{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#08080F;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
+.add-btn:active{transform:scale(.78)}
+.add-btn:disabled{background:var(--card2);color:var(--muted);cursor:not-allowed}
+.qty-ctrl{display:flex;align-items:center;gap:5px}
+.qb{width:28px;height:28px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--gold);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
+.qb:active{transform:scale(.78)}
+.qn{font-size:13px;font-weight:700;min-width:20px;text-align:center;color:var(--gold2)}
+
+/* ── CART PAGE ── */
+#page-cart{padding-bottom:100px}
+.cart-empty{text-align:center;padding:60px 20px;color:var(--muted)}
+.cart-empty-icon{font-size:56px;margin-bottom:16px;opacity:.4}
+.ci{display:flex;align-items:center;gap:11px;padding:13px 16px;border-bottom:1px solid var(--border2)}
+.ci-img{width:52px;height:62px;object-fit:contain;background:var(--card);border-radius:10px;padding:4px;flex-shrink:0;filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
+.ci-info{flex:1;min-width:0}
+.ci-name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci-price{font-size:12px;color:var(--gold);font-weight:600;margin-top:2px}
+.cart-total-bar{padding:16px;border-top:1px solid var(--border);background:var(--bg2)}
+.cart-total-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.cart-total-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cart-total-val{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold2);font-weight:600}
+.btn-primary{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2),var(--gold3));color:#08080F;border:none;border-radius:14px;padding:15px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s;letter-spacing:.3px}
+.btn-primary:active{transform:scale(.98);opacity:.9}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed}
+
+/* ── CHECKOUT PAGE ── */
+#page-checkout{padding-bottom:20px}
+.co-section{padding:16px}
+.co-step{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);margin-bottom:12px;overflow:hidden}
+.co-step-head{padding:14px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border2)}
+.co-step-num{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#08080F;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.co-step-title{font-size:14px;font-weight:600}
+.co-step-body{padding:14px 16px}
+.flabel{display:block;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:7px;font-weight:600}
+.finput{width:100%;background:var(--bg3);border:1.5px solid var(--border2);border-radius:var(--r3);padding:12px 14px;color:var(--text);font-size:14px;outline:none;transition:.22s;margin-bottom:3px}
+.finput:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,169,110,.08)}
+.finput::placeholder{color:var(--muted)}
+.finput.err{border-color:var(--red)}
+.ferr{font-size:11px;color:var(--red);margin-bottom:10px;display:none}
+.ferr.on{display:block}
+.loc-btn{display:flex;align-items:center;gap:10px;width:100%;background:rgba(201,169,110,.08);border:1px solid var(--border);border-radius:var(--r2);padding:13px 15px;cursor:pointer;transition:.2s;color:var(--gold);font-size:13px;font-weight:600}
+.loc-btn:active{transform:scale(.97)}
+.loc-btn .loc-icon{font-size:20px}
+.loc-ok{color:var(--green);font-size:12px;margin-top:6px;display:none}
+.loc-ok.on{display:block}
+.tip-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.tip-chip{padding:8px 14px;border-radius:50px;border:1px solid var(--border2);background:transparent;color:var(--sub);font-size:12px;cursor:pointer;transition:.2s}
+.tip-chip.on{background:rgba(201,169,110,.1);border-color:var(--gold);color:var(--gold);font-weight:700}
+.order-summary{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin:0 16px 16px}
+.os-title{font-family:'Cormorant Garamond',serif;font-size:17px;margin-bottom:10px;color:var(--gold2)}
+.os-line{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-bottom:5px}
+.os-total{display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:var(--gold2);margin-top:8px;padding-top:8px;border-top:1px solid var(--border2)}
+.co-foot{padding:0 16px 16px}
+
+/* ── ORDERS PAGE ── */
+.ocard{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:14px;margin:0 14px 10px}
+.ocard-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ocard-id{font-size:12px;font-weight:700;color:var(--gold2)}
+.ocard-date{font-size:10px;color:var(--muted)}
+.ocard-status{font-size:10px;font-weight:600;padding:4px 10px;border-radius:50px}
+.st-pending{background:rgba(201,169,110,.12);color:var(--gold);border:1px solid rgba(201,169,110,.2)}
+.st-confirmed{background:rgba(85,168,120,.12);color:var(--green);border:1px solid rgba(85,168,120,.2)}
+.st-delivered{background:rgba(85,168,120,.18);color:var(--green);border:1px solid rgba(85,168,120,.25)}
+.st-declined{background:rgba(192,85,85,.12);color:var(--red);border:1px solid rgba(192,85,85,.2)}
+.ocard-items{font-size:12px;color:var(--sub);line-height:1.7;border-top:1px solid var(--border2);padding-top:8px;margin-top:4px}
+.ocard-total{font-size:14px;font-weight:700;color:var(--gold2);margin-top:6px}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--card2);border:1px solid var(--border);color:var(--text);padding:10px 20px;border-radius:50px;font-size:12px;white-space:nowrap;z-index:999;transition:transform .28s cubic-bezier(.34,1.06,.64,1);pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.ok{border-color:var(--green);color:#90e8b8}
+.toast.err{border-color:var(--red);color:#f0a0a0}
+
+@media(min-width:460px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════
+     CATALOG PAGE
+════════════════════════════ -->
+<div id="page-catalog" class="page">
+  <div class="hdr">
+    <div>
+      <div class="hdr-logo">AMBAR</div>
+      <div class="hdr-sub" id="h-sub">Premium Spirits</div>
     </div>
-    <div class="info">
-      <div class="cat">${cat}</div>
-      <div class="name">${name}</div>
-      <div class="desc">${desc}</div>
-      <div class="footer">
-        <div class="price">${p.price}<small>AED</small></div>
-        <div id="ctrl-${p.id}">
-          ${qty===0
-            ? <button class="add-btn" ${!p.inStock?'disabled':''} onclick="addItem(${p.id})">+</button>
-            : `<div class="qty-ctrl">
-                <button class="q-btn" onclick="changeQty(${p.id},-1)">−</button>
-                <span class="q-num">${qty}</span>
-                <button class="q-btn" onclick="changeQty(${p.id},1)">+</button>
-               </div>`
-          }
-        </div>
+    <div class="hdr-right">
+      <div class="cart-btn" onclick="goCart()">
+        🛒 <span class="cart-total" id="h-total">0</span>
+        <span class="cart-badge" id="h-badge">0</span>
+      </div>
+      <div class="lang-btn" onclick="toggleLang()" id="lang-flag">🇷🇺</div>
+    </div>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="sec-lbl" id="cat-lbl">Каталог</div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- ════════════════════════════
+     CART PAGE
+════════════════════════════ -->
+<div id="page-cart" class="page hidden">
+  <div class="hdr">
+    <div>
+      <div class="hdr-logo">AMBAR</div>
+      <div class="hdr-sub" id="cart-hdr-sub">Корзина</div>
+    </div>
+    <div class="hdr-right">
+      <div class="lang-btn" onclick="toggleLang()">🇷🇺</div>
+    </div>
+  </div>
+  <div id="cart-body"></div>
+  <div class="cart-total-bar" id="cart-foot" style="display:none;position:sticky;bottom:60px">
+    <div class="cart-total-row">
+      <span class="cart-total-lbl" id="cart-tot-lbl">ИТОГО</span>
+      <span class="cart-total-val"><span id="cart-tot-n">0</span> AED</span>
+    </div>
+    <button class="btn-primary" id="checkout-btn" onclick="goCheckout()">Оформить заказ →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     CHECKOUT PAGE
+════════════════════════════ -->
+<div id="page-checkout" class="page hidden">
+  <div class="hdr">
+    <div>
+      <div class="hdr-logo">AMBAR</div>
+      <div class="hdr-sub" id="co-hdr-sub">Оформление</div>
+    </div>
+    <div class="hdr-right">
+      <div class="lang-btn" onclick="toggleLang()">🇷🇺</div>
+    </div>
+  </div>
+
+  <div class="co-section">
+
+    <!-- Step 1: Location -->
+    <div class="co-step">
+      <div class="co-step-head">
+        <div class="co-step-num">1</div>
+        <div class="co-step-title" id="co-loc-title">Геолокация</div>
+      </div>
+      <div class="co-step-body">
+        <button class="loc-btn" onclick="getLocation()" id="loc-btn">
+          <span class="loc-icon">📍</span>
+          <span id="loc-btn-txt">Определить мою геолокацию</span>
+        </button>
+        <div class="loc-ok" id="loc-ok">✅ Геолокация получена</div>
       </div>
     </div>
-  </div>`;
+
+    <!-- Step 2: Address -->
+    <div class="co-step">
+      <div class="co-step-head">
+        <div class="co-step-num">2</div>
+        <div class="co-step-title" id="co-addr-title">Адрес доставки</div>
+      </div>
+      <div class="co-step-body">
+        <label class="flabel" id="addr-lbl">УЛИЦА, ДОМ, КВАРТИРА</label>
+        <input class="finput" id="addr-in" type="text" placeholder="ул. Примерная, д. 1, кв. 10">
+        <div class="ferr" id="addr-err"></div>
+      </div>
+    </div>
+
+    <!-- Step 3: Phone -->
+    <div class="co-step">
+      <div class="co-step-head">
+        <div class="co-step-num">3</div>
+        <div class="co-step-title" id="co-phone-title">Номер телефона</div>
+      </div>
+      <div class="co-step-body">
+        <label class="flabel" id="phone-lbl">ТОЛЬКО ЦИФРЫ</label>
+        <input class="finput" id="phone-in" type="tel" inputmode="numeric" placeholder="79001234567">
+        <div class="ferr" id="phone-err"></div>
+      </div>
+    </div>
+
+    <!-- Step 4: Tip -->
+    <div class="co-step">
+      <div class="co-step-head">
+        <div class="co-step-num">4</div>
+        <div class="co-step-title" id="co-tip-title">Чаевые</div>
+      </div>
+      <div class="co-step-body">
+        <div class="tip-row" id="tip-row"></div>
+        <input class="finput" id="tip-custom" type="number" min="0" placeholder="Своя сумма..." style="margin-top:10px;display:none">
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Summary -->
+  <div class="order-summary" id="order-summary">
+    <div class="os-title" id="os-title">Ваш заказ</div>
+    <div id="os-items"></div>
+    <div class="os-line" id="os-tip-row" style="display:none">
+      <span id="os-tip-lbl">Чаевые</span><span id="os-tip-val">0 AED</span>
+    </div>
+    <div class="os-total">
+      <span id="os-tot-lbl">Итого</span>
+      <span id="os-tot-val">0 AED</span>
+    </div>
+  </div>
+
+  <div class="co-foot">
+    <button class="btn-primary" onclick="placeOrder()" id="place-btn">✅ Подтвердить заказ</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     ORDERS PAGE
+════════════════════════════ -->
+<div id="page-orders" class="page hidden">
+  <div class="hdr">
+    <div>
+      <div class="hdr-logo">AMBAR</div>
+      <div class="hdr-sub" id="ord-hdr-sub">Мои заказы</div>
+    </div>
+    <div class="hdr-right">
+      <div class="lang-btn" onclick="toggleLang()">🇷🇺</div>
+    </div>
+  </div>
+  <div class="sec-lbl" id="ord-lbl" style="margin-top:8px">Мои заказы</div>
+  <div id="orders-list"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bnav">
+  <button class="bnav-btn on" id="nb-catalog" onclick="showPage('catalog')">
+    <span class="bnav-icon">🍾</span>
+    <span class="bnav-lbl" id="nb-lbl-cat">Каталог</span>
+  </button>
+  <button class="bnav-btn" id="nb-cart" onclick="showPage('cart')">
+    <span class="bnav-icon">🛒</span>
+    <span class="bnav-lbl" id="nb-lbl-cart">Корзина</span>
+  </button>
+  <button class="bnav-btn" id="nb-orders" onclick="showPage('orders')">
+    <span class="bnav-icon">📦</span>
+    <span class="bnav-lbl" id="nb-lbl-orders">Заказы</span>
+  </button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════
+// CONFIG
+// ══════════════════════════════════════
+const PRODUCTS = [
+  {id:"p1", cat:"Коньяк", catEn:"Cognac", name:"Hennessy VS", price:280, stock:true, isNew:false,
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Hennessy_V.S_cognac.jpg/220px-Hennessy_V.S_cognac.jpg",
+   descRu:"Классический французский коньяк, ноты ванили и дуба",descEn:"Classic French cognac with vanilla and oak notes"},
+  {id:"p2", cat:"Коньяк", catEn:"Cognac", name:"Hennessy VSOP", price:380, stock:true, isNew:false,
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Hennessy_VSOP.jpg/220px-Hennessy_VSOP.jpg",
+   descRu:"Выдержанный коньяк с богатым фруктовым характером",descEn:"Aged cognac with a rich fruity character"},
+  {id:"p3", cat:"Коньяк", catEn:"Cognac", name:"Hennessy XO", price:880, stock:true, isNew:true,
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Hennessy_V.S_cognac.jpg/220px-Hennessy_V.S_cognac.jpg",
+   descRu:"Легендарный XO — роскошь в каждой капле",descEn:"Legendary XO — luxury in every drop"},
+  {id:"p4", cat:"Виски", catEn:"Whisky", name:"Johnnie Walker Black", price:230, stock:true, isNew:false,
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/JohnnieWalkerBlackLabel12Year.jpg/220px-JohnnieWalkerBlackLabel12Year.jpg",
+   descRu:"Дымный шотландский виски 12 лет выдержки",descEn:"Smoky Scotch whisky aged 12 years"},
+  {id:"p5", cat:"Виски", catEn:"Whisky", name:"Johnnie Walker Blue", price:720, stock:true, isNew:false,
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Johnnie_Walker_Blue_Label.jpg/220px-Johnnie_Walker_Blue_Label.jpg",
+   descRu:"Редкий купаж — вершина коллекции Walker",descEn:"Rare blend — the pinnacle of the Walker range"},
+  {id:"p6", cat:"Виски", catEn:"Whisky", name:"Jack Daniel's", price:200, stock:true, isNew:false,
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Jack_Daniel%27s_bottle_2015.jpg/220px-Jack_Daniel%27s_bottle_2015.jpg",
+   descRu:"Легендарный теннессийский виски",descEn:"Legendary Tennessee sour mash whiskey"},
+  {id:"p7", cat:"Водка", catEn:"Vodka", name:"Grey Goose", price:260, stock:true, isNew:false,
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Grey_Goose_vodka.jpg/220px-Grey_Goose_vodka.jpg",
+   descRu:"Премиальная водка из французской пшеницы",descEn:"Premium French wheat vodka"},
+  {id:"p8", cat:"Водка", catEn:"Vodka", name:"Belvedere", price:290, stock:true, isNew:false,
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Belvedere_Vodka.jpg/220px-Belvedere_Vodka.jpg",
+   descRu:"Польская водка высшего класса из ржи",descEn:"Ultra-premium Polish rye vodka"},
+  {id:"p9", cat:"Шампанское", catEn:"Champagne", name:"Moët & Chandon Brut", price:320, stock:true, isNew:false,
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Moet_et_Chandon.jpg/220px-Moet_et_Chandon.jpg",
+   descRu:"Изысканное французское шампанское",descEn:"Iconic French champagne"},
+  {id:"p10", cat:"Шампанское", catEn:"Champagne", name:"Dom Pérignon", price:1200, stock:true, isNew:true,
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Dom_Perignon.jpg/220px-Dom_Perignon.jpg",
+   descRu:"Легендарный миллезимный шампань",descEn:"The legendary vintage prestige cuvée"},
+  {id:"p11", cat:"Текила", catEn:"Tequila", name:"Don Julio Blanco", price:350, stock:true, isNew:false,
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Don_Julio_Blanco.jpg/220px-Don_Julio_Blanco.jpg",
+   descRu:"Мексиканская текила 100% голубая агава",descEn:"100% blue agave premium tequila"},
+  {id:"p12", cat:"Ром", catEn:"Rum", name:"Bacardi Blanca", price:150, stock:true, isNew:false,
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Bacardi_Carta_Blanca.jpg/220px-Bacardi_Carta_Blanca.jpg",
+   descRu:"Классический белый ром с Кубы",descEn:"Classic Cuban white rum"},
+  {id:"p13", cat:"Джин", catEn:"Gin", name:"Bombay Sapphire", price:210, stock:true, isNew:false,
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/BombaySapphire.jpg/220px-BombaySapphire.jpg",
+   descRu:"Английский джин с 10 ботаническими",descEn:"English gin with 10 exotic botanicals"},
+  {id:"p14", cat:"Ликёр", catEn:"Liqueur", name:"Malibu Coconut", price:140, stock:false, isNew:false,
+   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Malibu_Rum.jpg/220px-Malibu_Rum.jpg",
+   descRu:"Кокосовый ликёр на основе рома",descEn:"Coconut flavoured rum liqueur"},
+];
+
+const TIP_OPTIONS = [0, 50, 100, 200, 500];
+
+const TX = {
+  ru:{
+    catalog:"Каталог", cart:"Корзина", orders:"Заказы", checkout:"Оформление",
+    allCats:"Все", total:"ИТОГО", checkoutBtn:"Оформить заказ →",
+    locTitle:"Геолокация", locBtn:"Определить мою геолокацию", locOk:"✅ Геолокация получена",
+    addrTitle:"Адрес доставки", addrLbl:"УЛИЦА, ДОМ, КВАРТИРА", addrPh:"ул. Примерная, д. 1, кв. 10",
+    phoneTitle:"Номер телефона", phoneLbl:"ТОЛЬКО ЦИФРЫ", phonePh:"79001234567",
+    tipTitle:"Чаевые", tipNo:"Без чаевых", tipCustom:"Своя сумма...",
+    orderSummary:"Ваш заказ", tipLbl:"Чаевые", totLbl:"Итого",
+    confirmBtn:"✅ Подтвердить заказ",
+    addrErr:"Адрес слишком короткий (мин. 10 символов)",
+    phoneErr:"Номер должен содержать 10–15 цифр",
+    emptyCart:"Корзина пуста. Добавьте товары в каталоге.",
+    added:"Добавлено в корзину",
+    noOrders:"Заказов пока нет",
+    stPending:"🟡 Ожидает", stConfirmed:"🟢 Принят", stDelivered:"✅ Доставлен", stDeclined:"❌ Отменён",
+    orderPlaced:"✅ Заказ оформлен! Ожидайте звонка оператора.",
+    oos:"НЕТ",
+  },
+  en:{
+    catalog:"Catalog", cart:"Cart", orders:"Orders", checkout:"Checkout",
+    allCats:"All", total:"TOTAL", checkoutBtn:"Checkout →",
+    locTitle:"Geolocation", locBtn:"Share my location", locOk:"✅ Location received",
+    addrTitle:"Delivery address", addrLbl:"STREET, BUILDING, APT", addrPh:"123 Example St, Apt 10",
+    phoneTitle:"Phone number", phoneLbl:"DIGITS ONLY", phonePh:"79001234567",
+    tipTitle:"Tip", tipNo:"No tip", tipCustom:"Custom amount...",
+    orderSummary:"Your order", tipLbl:"Tip", totLbl:"Total",
+    confirmBtn:"✅ Confirm order",
+    addrErr:"Address too short (min. 10 characters)",
+    phoneErr:"Phone must be 10–15 digits",
+    emptyCart:"Cart is empty. Add items from the catalog.",
+    added:"Added to cart",
+    noOrders:"No orders yet",
+    stPending:"🟡 Pending", stConfirmed:"🟢 Confirmed", stDelivered:"✅ Delivered", stDeclined:"❌ Cancelled",
+    orderPlaced:"✅ Order placed! Our operator will call you soon.",
+    oos:"N/A",
+  },
+};
+
+// ══════════════════════════════════════
+// STATE
+// ══════════════════════════════════════
+let lang   = "ru";
+let cart   = {};
+let filter = "all";
+let loc    = null;
+let tip    = 0;
+let orders = JSON.parse(localStorage.getItem("ambar_orders") || "[]");
+let tg     = window.Telegram?.WebApp || null;
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+window.addEventListener("DOMContentLoaded", () => {
+  if (tg) { tg.ready(); tg.expand(); }
+  buildFilters();
+  renderGrid();
+  renderTips();
+  renderOrders();
+  applyLang();
+});
+
+// ══════════════════════════════════════
+// LANGUAGE
+// ══════════════════════════════════════
+function t(k) { return TX[lang][k] || TX.ru[k] || k; }
+
+function toggleLang() {
+  lang = lang === "ru" ? "en" : "ru";
+  applyLang();
+  buildFilters();
+  renderGrid();
+  renderTips();
+  renderOrders();
 }
 
-// ═══════════════════════════════════════════════════
-// CART LOGIC
-// ═══════════════════════════════════════════════════
+function applyLang() {
+  const flag = lang === "ru" ? "🇷🇺" : "🇬🇧";
+  document.querySelectorAll(".lang-btn").forEach(b => b.textContent = flag);
+
+  document.getElementById("h-sub").textContent        = "Premium Spirits";
+  document.getElementById("cat-lbl").textContent      = t("catalog");
+  document.getElementById("cart-hdr-sub").textContent = t("cart");
+  document.getElementById("cart-tot-lbl").textContent = t("total");
+  document.getElementById("checkout-btn").textContent  = t("checkoutBtn");
+  document.getElementById("co-hdr-sub").textContent   = t("checkout");
+  document.getElementById("co-loc-title").textContent  = t("locTitle");
+  document.getElementById("loc-btn-txt").textContent   = t("locBtn");
+  document.getElementById("co-addr-title").textContent = t("addrTitle");
+  document.getElementById("addr-lbl").textContent      = t("addrLbl");
+  document.getElementById("addr-in").placeholder       = t("addrPh");
+  document.getElementById("co-phone-title").textContent= t("phoneTitle");
+  document.getElementById("phone-lbl").textContent     = t("phoneLbl");
+  document.getElementById("phone-in").placeholder      = t("phonePh");
+  document.getElementById("co-tip-title").textContent  = t("tipTitle");
+  document.getElementById("os-title").textContent      = t("orderSummary");
+  document.getElementById("os-tip-lbl").textContent    = t("tipLbl");
+  document.getElementById("os-tot-lbl").textContent    = t("totLbl");
+  document.getElementById("place-btn").textContent     = t("confirmBtn");
+  document.getElementById("ord-hdr-sub").textContent   = t("orders");
+  document.getElementById("ord-lbl").textContent       = t("orders");
+  document.getElementById("nb-lbl-cat").textContent    = t("catalog");
+  document.getElementById("nb-lbl-cart").textContent   = t("cart");
+  document.getElementById("nb-lbl-orders").textContent = t("orders");
+  document.getElementById("loc-ok").textContent        = t("locOk");
+  renderCartBody();
+  updateSummary();
+}
+
+// ══════════════════════════════════════
+// PAGES
+// ══════════════════════════════════════
+let currentPage = "catalog";
+
+function showPage(p) {
+  ["catalog","cart","orders","checkout"].forEach(id => {
+    const el = document.getElementById("page-" + id);
+    if (el) el.classList.toggle("hidden", id !== p);
+  });
+  ["catalog","cart","orders"].forEach(id => {
+    const btn = document.getElementById("nb-" + id);
+    if (btn) btn.classList.toggle("on", id === p);
+  });
+  currentPage = p;
+  if (p === "cart")   renderCartBody();
+  if (p === "orders") renderOrders();
+}
+
+function goCart()     { showPage("cart"); }
+function goCheckout() { showPage("checkout"); updateSummary(); }
+
+// ══════════════════════════════════════
+// FILTERS
+// ══════════════════════════════════════
+function buildFilters() {
+  const cats = ["all", ...new Set(PRODUCTS.map(p => lang === "ru" ? p.cat : p.catEn))];
+  document.getElementById("filters").innerHTML = cats.map(c => {
+    const label = c === "all" ? t("allCats") : c;
+    return `<button class="chip ${c === filter ? "on" : ""}" onclick="setFilter('${c}',this)">${label}</button>`;
+  }).join("");
+}
+
+function setFilter(c, btn) {
+  filter = c;
+  document.querySelectorAll(".chip").forEach(b => b.classList.remove("on"));
+  btn.classList.add("on");
+  renderGrid();
+}
+
+// ══════════════════════════════════════
+// PRODUCT GRID
+// ══════════════════════════════════════
+function renderGrid() {
+  const list = filter === "all"
+    ? PRODUCTS
+    : PRODUCTS.filter(p => (lang === "ru" ? p.cat : p.catEn) === filter);
+
+  document.getElementById("grid").innerHTML = list.map(p => {
+    const qty  = cart[p.id] || 0;
+    const cat  = lang === "ru" ? p.cat : p.catEn;
+    const desc = lang === "ru" ? p.descRu : p.descEn;
+    return `
+    <div class="pcard${p.stock ? "" : " oos-card"}">
+      <div class="pimg-wrap">
+        ${!p.stock ? `<span class="pbadge oos">${t("oos")}</span>` : ""}
+        ${p.isNew  ? `<span class="pbadge new">NEW</span>` : ""}
+        <img class="pimg" src="${p.img}" alt="${p.name}"
+             onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22><text y=%2265%22 font-size=%2260%22>🍾</text></svg>'">
+      </div>
+      <div class="pinfo">
+        <div class="pcat">${cat}</div>
+        <div class="pname">${p.name}</div>
+        <div class="pdesc">${desc}</div>
+        <div class="pfoot">
+          <div class="pprice">${p.price}<small> AED</small></div>
+          <div id="ctrl-${p.id}">
+            ${qty === 0
+              ? `<button class="add-btn" ${!p.stock ? "disabled" : ""} onclick="addItem('${p.id}')">+</button>`
+              : `<div class="qty-ctrl">
+                   <button class="qb" onclick="chgQty('${p.id}',-1)">−</button>
+                   <span class="qn">${qty}</span>
+                   <button class="qb" onclick="chgQty('${p.id}',1)">+</button>
+                 </div>`
+            }
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
 function addItem(id) {
   cart[id] = 1;
-  refreshCtrl(id); updateHeader();
-  const p = CATALOG.find(x=>x.id===id);
-  showToast(`${tx('added')}: ${lang==='ru' ? p.nameRu : p.nameEn} 🥃`);
+  refreshCtrl(id);
+  updateHeader();
+  const p = PRODUCTS.find(x => x.id === id);
+  showToast(`${t("added")}: ${p.name}`, "ok");
 }
 
-function changeQty(id, delta) {
-  const nq = (cart[id]||0) + delta;
-  if (nq<=0) delete cart[id]; else cart[id]=nq;
-  refreshCtrl(id); updateHeader();
-  if (cartOpen) renderCartItems();
+function chgQty(id, d) {
+  const nq = (cart[id] || 0) + d;
+  if (nq <= 0) delete cart[id];
+  else cart[id] = nq;
+  refreshCtrl(id);
+  updateHeader();
+  if (currentPage === "cart") renderCartBody();
 }
 
 function refreshCtrl(id) {
-  const el = document.getElementById(`ctrl-${id}`);
+  const el  = document.getElementById("ctrl-" + id);
   if (!el) return;
-  const p = CATALOG.find(x=>x.id===id);
-  const qty = cart[id]||0;
-  el.innerHTML = qty===0
-    ? <button class="add-btn" ${!p.inStock?'disabled':''} onclick="addItem(${id})">+</button>
+  const p   = PRODUCTS.find(x => x.id === id);
+  const qty = cart[id] || 0;
+  el.innerHTML = qty === 0
+    ? `<button class="add-btn" ${!p.stock ? "disabled" : ""} onclick="addItem('${id}')">+</button>`
     : `<div class="qty-ctrl">
-        <button class="q-btn" onclick="changeQty(${id},-1)">−</button>
-        <span class="q-num">${qty}</span>
-        <button class="q-btn" onclick="changeQty(${id},1)">+</button>
+         <button class="qb" onclick="chgQty('${id}',-1)">−</button>
+         <span class="qn">${qty}</span>
+         <button class="qb" onclick="chgQty('${id}',1)">+</button>
        </div>`;
 }
 
 function updateHeader() {
-  const count = Object.values(cart).reduce((a,b)=>a+b,0);
-  const total = Object.entries(cart).reduce((s,[id,q])=>{
-    const p=CATALOG.find(x=>x.id===parseInt(id)); return s+(p?p.price*q:0);
-  },0);
-  document.getElementById('cart-total-header').textContent = total>0 ? ${total} AED : '0 AED';
-  document.getElementById('total-num').textContent = total;
-  const badge = document.getElementById('cart-badge');
-  badge.textContent = count;
-  badge.style.display = count>0 ? 'flex' : 'none';
+  const cnt = Object.values(cart).reduce((a,b) => a+b, 0);
+  const tot = cartTotal();
+  document.getElementById("h-total").textContent = tot > 0 ? tot + " AED" : "0";
+  const badge = document.getElementById("h-badge");
+  badge.textContent = cnt;
+  badge.style.display = cnt > 0 ? "flex" : "none";
 }
 
-// ═══════════════════════════════════════════════════
-// CART SHEET
-// ═══════════════════════════════════════════════════
-function openCart() {
-  cartOpen = true;
-  renderCartItems();
-  const ov=document.getElementById('overlay'), sh=document.getElementById('sheet');
-  ov.classList.add('open');
-  requestAnimationFrame(()=>{ ov.classList.add('vis'); sh.classList.add('open'); });
+function cartTotal() {
+  return Object.entries(cart).reduce((s, [id, qty]) => {
+    const p = PRODUCTS.find(x => x.id === id);
+    return s + (p ? p.price * qty : 0);
+  }, 0);
 }
 
-function closeCart() {
-  cartOpen = false;
-  const ov=document.getElementById('overlay'), sh=document.getElementById('sheet');
-  ov.classList.remove('vis'); sh.classList.remove('open');
-  setTimeout(()=>ov.classList.remove('open'), 300);
-}
-
-function renderCartItems() {
-  const entries = Object.entries(cart).filter(([,q])=>q>0);
-  const container = document.getElementById('cart-items');
-  const foot      = document.getElementById('cart-foot');
-  const form      = document.getElementById('order-form');
+// ══════════════════════════════════════
+// CART PAGE
+// ══════════════════════════════════════
+function renderCartBody() {
+  const entries = Object.entries(cart).filter(([,q]) => q > 0);
+  const body    = document.getElementById("cart-body");
+  const foot    = document.getElementById("cart-foot");
 
   if (!entries.length) {
-    container.innerHTML = <div class="empty-cart"><div class="empty-icon">🛒</div><div class="empty-text">${tx('empty')}</div></div>;
-    foot.style.display = 'none'; form.style.display = 'none';
+    body.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🛒</div><div>${t("emptyCart")}</div></div>`;
+    foot.style.display = "none";
     return;
   }
 
-
-foot.style.display = 'block'; form.style.display = 'block';
-  container.innerHTML = entries.map(([id,qty])=>{
-    const p=CATALOG.find(x=>x.id===parseInt(id));
-    if(!p) return '';
-    const name = lang==='ru' ? p.nameRu : p.nameEn;
-    return `<div class="ci">
-      <img class="ci-img" src="${p.img}" alt="${name}"
-        onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2258%22><text y=%2244%22 font-size=%2234%22>🍾</text></svg>'"/>
+  body.innerHTML = entries.map(([id, qty]) => {
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p) return "";
+    return `
+    <div class="ci">
+      <img class="ci-img" src="${p.img}" alt="${p.name}"
+           onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 52 62%22><text y=%2248%22 font-size=%2240%22>🍾</text></svg>'">
       <div class="ci-info">
-        <div class="ci-name">${name}</div>
-        <div class="ci-price">${p.price*qty} AED</div>
+        <div class="ci-name">${p.name}</div>
+        <div class="ci-price">${p.price * qty} AED</div>
       </div>
       <div class="qty-ctrl">
-        <button class="q-btn" onclick="changeQty(${p.id},-1)">−</button>
-        <span class="q-num">${qty}</span>
-        <button class="q-btn" onclick="changeQty(${p.id},1)">+</button>
+        <button class="qb" onclick="chgQty('${id}',-1)">−</button>
+        <span class="qn">${qty}</span>
+        <button class="qb" onclick="chgQty('${id}',1)">+</button>
       </div>
     </div>`;
-  }).join('');
+  }).join("");
+
+  document.getElementById("cart-tot-n").textContent = cartTotal();
+  foot.style.display = "block";
 }
 
-// ═══════════════════════════════════════════════════
-// ORDER
-// ═══════════════════════════════════════════════════
-function placeOrder() {
-  const phone = document.getElementById('phone-input').value.trim();
-  if (!phone) { showToast('⚠️ ' + tx('phoneRequired')); return; }
+// ══════════════════════════════════════
+// TIP
+// ══════════════════════════════════════
+function renderTips() {
+  document.getElementById("tip-row").innerHTML = TIP_OPTIONS.map((v,i) => {
+    const last  = i === TIP_OPTIONS.length - 1;
+    const label = last ? (lang === "ru" ? "✏️ Своя" : "✏️ Custom") : (v === 0 ? t("tipNo") : `${v} AED`);
+    return `<button class="tip-chip ${v === tip && !last ? "on" : ""}" onclick="selectTip(${v},${last},this)">${label}</button>`;
+  }).join("");
+  document.getElementById("tip-custom").placeholder = t("tipCustom");
+}
 
-  const items = Object.entries(cart).filter(([,q])=>q>0).map(([id,qty])=>{
-    const p=CATALOG.find(x=>x.id===parseInt(id));
-    return {id:parseInt(id), name:p.nameRu, nameEn:p.nameEn, price:p.price, qty};
-  });
-  const total = items.reduce((s,i)=>s+i.price*i.qty, 0);
-  const note  = document.getElementById('note-input').value.trim();
-
-  const payload = JSON.stringify({ items, total, currency:'AED', phone, note, lang, ts:Date.now() });
-
-  if (tg?.sendData) {
-    tg.sendData(payload);
+function selectTip(v, isCustom, btn) {
+  document.querySelectorAll(".tip-chip").forEach(b => b.classList.remove("on"));
+  btn.classList.add("on");
+  const customInput = document.getElementById("tip-custom");
+  if (isCustom) {
+    customInput.style.display = "block";
+    customInput.focus();
+    customInput.oninput = () => { tip = parseInt(customInput.value) || 0; updateSummary(); };
   } else {
-    console.log('ORDER:', payload);
+    customInput.style.display = "none";
+    tip = v;
+    updateSummary();
+  }
+}
+
+// ══════════════════════════════════════
+// CHECKOUT SUMMARY
+// ══════════════════════════════════════
+function updateSummary() {
+  const entries = Object.entries(cart).filter(([,q]) => q > 0);
+  const sub     = cartTotal();
+  document.getElementById("os-items").innerHTML = entries.map(([id, qty]) => {
+    const p = PRODUCTS.find(x => x.id === id);
+    return p ? `<div class="os-line"><span>${p.name} ×${qty}</span><span>${p.price*qty} AED</span></div>` : "";
+  }).join("");
+  const tipRow = document.getElementById("os-tip-row");
+  if (tip > 0) {
+    tipRow.style.display = "flex";
+    document.getElementById("os-tip-val").textContent = tip + " AED";
+  } else {
+    tipRow.style.display = "none";
+  }
+  document.getElementById("os-tot-val").textContent = (sub + tip) + " AED";
+}
+
+// ══════════════════════════════════════
+// LOCATION
+// ══════════════════════════════════════
+function getLocation() {
+  const btn = document.getElementById("loc-btn");
+  btn.style.opacity = "0.6";
+  document.getElementById("loc-btn-txt").textContent = lang === "ru" ? "Определяем..." : "Getting location...";
+
+  if (!navigator.geolocation) {
+    loc = {lat:0, lon:0};
+    showLocOk();
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      loc = {lat: pos.coords.latitude, lon: pos.coords.longitude};
+      showLocOk();
+    },
+    () => {
+      loc = {lat:0, lon:0};
+      showLocOk();
+    },
+    {timeout:8000}
+  );
+}
+
+function showLocOk() {
+  document.getElementById("loc-btn").style.opacity = "1";
+  document.getElementById("loc-btn-txt").textContent = t("locBtn");
+  document.getElementById("loc-ok").classList.add("on");
+}
+
+// ══════════════════════════════════════
+// PLACE ORDER
+// ══════════════════════════════════════
+function placeOrder() {
+  // Validate cart
+  const entries = Object.entries(cart).filter(([,q]) => q > 0);
+  if (!entries.length) {
+    showToast(t("emptyCart"), "err");
+    return;
   }
 
-  closeCart();
-  showWaiting();
+  // Validate address
+  const addr = document.getElementById("addr-in").value.trim();
+  if (addr.length < 10) {
+    document.getElementById("addr-in").classList.add("err");
+    document.getElementById("addr-err").textContent = t("addrErr");
+    document.getElementById("addr-err").classList.add("on");
+    document.getElementById("addr-in").focus();
+    return;
+  }
+  document.getElementById("addr-in").classList.remove("err");
+  document.getElementById("addr-err").classList.remove("on");
+
+  // Validate phone
+  const rawPhone = document.getElementById("phone-in").value.trim();
+  const digits   = rawPhone.replace(/\D/g, "");
+  if (digits.length < 10 || digits.length > 15) {
+    document.getElementById("phone-in").classList.add("err");
+    document.getElementById("phone-err").textContent = t("phoneErr");
+    document.getElementById("phone-err").classList.add("on");
+    document.getElementById("phone-in").focus();
+    return;
+  }
+  document.getElementById("phone-in").classList.remove("err");
+  document.getElementById("phone-err").classList.remove("on");
+
+  const items = entries.map(([id, qty]) => {
+    const p = PRODUCTS.find(x => x.id === id);
+    return {id, name:p.name, price:p.price, qty, line_total:p.price*qty};
+  });
+  const sub   = cartTotal();
+  const total = sub + tip;
+  const oid   = "AMB" + Date.now().toString().slice(-6);
+
+  const payload = {
+    action:    "order",
+    order_id:  oid,
+    items,
+    subtotal:  sub,
+    tip,
+    total,
+    currency:  "AED",
+    phone:     digits,
+    address:   addr,
+    location:  loc || {lat:0, lon:0},
+    lang,
+  };
+
+  // Save locally for order tracking
+  const localOrder = {
+    order_id:  oid,
+    items,
+    total,
+    address:   addr,
+    status:    "pending",
+    timestamp: new Date().toISOString(),
+  };
+  orders.unshift(localOrder);
+  localStorage.setItem("ambar_orders", JSON.stringify(orders.slice(0,50)));
+
+  // Send to bot
+  if (tg?.sendData) {
+    tg.sendData(JSON.stringify(payload));
+  } else {
+    console.log("ORDER PAYLOAD:", JSON.stringify(payload, null, 2));
+    showToast(t("orderPlaced"), "ok");
+    setTimeout(() => showPage("orders"), 1200);
+  }
+
+  // Reset
+  cart = {};
+  tip  = 0;
+  document.getElementById("addr-in").value  = "";
+  document.getElementById("phone-in").value = "";
+  loc  = null;
+  document.getElementById("loc-ok").classList.remove("on");
+  updateHeader();
+  renderTips();
+
+  showToast(t("orderPlaced"), "ok");
+  setTimeout(() => showPage("orders"), 1200);
 }
 
-function showWaiting() {
-  document.getElementById('waiting').style.display = 'flex';
-  cart = {}; updateHeader(); renderGrid();
+// ══════════════════════════════════════
+// ORDERS
+// ══════════════════════════════════════
+function renderOrders() {
+  const container = document.getElementById("orders-list");
+  if (!orders.length) {
+    container.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">📦</div><div>${t("noOrders")}</div></div>`;
+    return;
+  }
+  const stMap = {
+    pending:   () => `<span class="ocard-status st-pending">${t("stPending")}</span>`,
+    confirmed: () => `<span class="ocard-status st-confirmed">${t("stConfirmed")}</span>`,
+    delivered: () => `<span class="ocard-status st-delivered">${t("stDelivered")}</span>`,
+    declined:  () => `<span class="ocard-status st-declined">${t("stDeclined")}</span>`,
+  };
+  container.innerHTML = orders.map(o => {
+    const ts    = o.timestamp ? o.timestamp.slice(0,16).replace("T"," ") : "";
+    const st    = (stMap[o.status] || stMap.pending)();
+    const iList = o.items.map(i => `${i.name} ×${i.qty}`).join(" · ");
+    return `
+    <div class="ocard">
+      <div class="ocard-head">
+        <div><div class="ocard-id">#${o.order_id}</div><div class="ocard-date">${ts}</div></div>
+        ${st}
+      </div>
+      <div class="ocard-items">${iList}</div>
+      <div class="ocard-total">${o.total} AED</div>
+    </div>`;
+  }).join("");
 }
 
-// ═══════════════════════════════════════════════════
+// ══════════════════════════════════════
 // TOAST
-// ═══════════════════════════════════════════════════
-let toastT;
-function showToast(msg) {
-  const el = document.getElementById('toast');
-  el.textContent = msg; el.classList.add('show');
-  clearTimeout(toastT);
-  toastT = setTimeout(()=>el.classList.remove('show'), 2200);
+// ══════════════════════════════════════
+let toastTimer;
+function showToast(msg, type="") {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.className   = "toast " + type;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
 }
 </script>
 </body>
