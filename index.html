@@ -1,435 +1,3 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>PRESTIGE</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>
-:root{
-  --gold:#C9A96E;--gold2:#E8C98A;--gold3:#F5E0B0;
-  --glow:rgba(201,169,110,0.15);--glow2:rgba(201,169,110,0.08);
-  --bg:#08080D;--bg2:#0D0D15;--bg3:#11111A;
-  --card:#141421;--card2:#1A1A28;--card3:#202030;
-  --border:rgba(201,169,110,0.13);--border2:rgba(255,255,255,0.06);
-  --text:#EDE9DF;--muted:#6A6880;--muted2:#4A4860;
-  --red:#C95A5A;--green:#5AC987;
-  --r:16px;--r2:12px;
-}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
-
-/* ── SCROLLBAR ── */
-::-webkit-scrollbar{width:0;height:0}
-
-/* ── NOISE TEXTURE overlay ── */
-body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.4}
-
-/* ── HEADER ── */
-.header{position:sticky;top:0;z-index:50;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;background:rgba(8,8,13,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
-.logo-wrap{display:flex;flex-direction:column}
-.logo{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;letter-spacing:5px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 50%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.logo-sub{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:-1px}
-.cart-pill{display:flex;align-items:center;gap:7px;background:var(--card2);border:1px solid var(--border);border-radius:50px;padding:8px 15px;cursor:pointer;transition:.2s;position:relative}
-.cart-pill:active{transform:scale(.94);background:var(--card3)}
-.cart-icon{font-size:15px}
-.cart-total-text{font-size:13px;font-weight:600;color:var(--gold2)}
-.cart-badge{position:absolute;top:-5px;right:-5px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#08080D;border-radius:50%;width:17px;height:17px;font-size:9px;font-weight:700;display:none;align-items:center;justify-content:center;border:1.5px solid var(--bg)}
-
-/* ── LANG BAR ── */
-.lang-bar{display:flex;gap:6px;padding:12px 14px 0}
-.lang-btn{padding:5px 13px;border-radius:50px;border:1px solid var(--border2);background:transparent;color:var(--muted);font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:.2s;font-weight:500}
-.lang-btn.active{background:var(--glow);border-color:var(--gold);color:var(--gold);font-weight:600}
-
-/* ── HERO BANNER ── */
-.hero{margin:14px 12px 0;background:linear-gradient(135deg,var(--card2),var(--card3));border:1px solid var(--border);border-radius:var(--r);padding:20px 22px;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;background:radial-gradient(circle,rgba(201,169,110,0.15),transparent 70%);pointer-events:none}
-.hero-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
-.hero-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;line-height:1.2;margin-bottom:4px}
-.hero-sub{font-size:12px;color:var(--muted);line-height:1.5}
-.hero-dec{position:absolute;right:18px;bottom:10px;font-size:44px;opacity:.15}
-
-/* ── FILTERS ── */
-.filters{padding:12px 12px 0;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
-.chip{white-space:nowrap;padding:7px 15px;border-radius:50px;border:1px solid var(--border2);background:transparent;color:var(--muted);font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:5px}
-.chip.active{background:var(--glow);border-color:var(--gold);color:var(--gold);font-weight:600}
-.chip-icon{font-size:13px}
-
-/* ── SECTION TITLE ── */
-.section-title{padding:18px 14px 10px;font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--text);display:flex;align-items:center;gap:8px}
-.section-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
-
-/* ── PRODUCT GRID ── */
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:0 12px 110px}
-
-/* ── PRODUCT CARD ── */
-.card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.18s;position:relative}
-.card:not(.oos):active{transform:scale(.97);border-color:var(--border)}
-.card.oos{opacity:.38;filter:grayscale(.75)}
-.img-wrap{background:linear-gradient(160deg,var(--bg3),var(--bg2));height:155px;display:flex;align-items:center;justify-content:center;padding:12px;position:relative;overflow:hidden}
-.img-wrap::after{content:'';position:absolute;bottom:0;left:0;right:0;height:30px;background:linear-gradient(transparent,var(--card))}
-.prod-img{max-height:135px;max-width:85%;object-fit:contain;position:relative;z-index:1;transition:transform .3s;filter:drop-shadow(0 8px 16px rgba(0,0,0,0.5))}
-.card:not(.oos):hover .prod-img{transform:scale(1.04) translateY(-3px)}
-.oos-tag{position:absolute;top:8px;left:8px;background:rgba(0,0,0,0.8);border:1px solid rgba(255,255,255,0.1);color:var(--muted);font-size:8px;letter-spacing:1.5px;text-transform:uppercase;padding:3px 7px;border-radius:5px;z-index:2}
-.new-tag{position:absolute;top:8px;right:8px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#08080D;font-size:8px;letter-spacing:1px;text-transform:uppercase;padding:3px 7px;border-radius:5px;font-weight:700;z-index:2}
-.info{padding:10px 11px 11px;flex:1;display:flex;flex-direction:column;gap:5px}
-.cat{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
-.name{font-family:'Cormorant Garamond',serif;font-size:15px;line-height:1.25;color:var(--text);font-weight:600}
-.desc{font-size:10px;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px}
-.price{font-size:16px;font-weight:700;color:var(--gold2);letter-spacing:-.3px}
-.price small{font-size:10px;font-weight:400;color:var(--muted);margin-left:1px}
-.add-btn{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;color:#08080D;font-size:22px;font-weight:300;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;flex-shrink:0;line-height:1}
-.add-btn:active{transform:scale(.85)}
-.add-btn:disabled{background:var(--card3);color:var(--muted2);cursor:not-allowed}
-.qty-ctrl{display:flex;align-items:center;gap:5px}
-.q-btn{width:27px;height:27px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--gold);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
-.q-btn:active{transform:scale(.85);background:var(--glow)}
-.q-num{font-size:13px;font-weight:700;min-width:20px;text-align:center;color:var(--gold2)}
-
-/* ── CART SHEET ── */
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:none;opacity:0;transition:opacity .25s;backdrop-filter:blur(4px)}
-.overlay.open{display:block}
-.overlay.vis{opacity:1}
-.sheet{position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--border);border-radius:22px 22px 0 0;z-index:101;transform:translateY(100%);transition:transform .33s cubic-bezier(.34,1.06,.64,1);max-height:88vh;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,12px)}
-.sheet.open{transform:translateY(0)}
-.drag{width:38px;height:4px;background:rgba(255,255,255,.1);border-radius:2px;margin:12px auto 0;flex-shrink:0}
-.sheet-head{padding:14px 18px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border2);flex-shrink:0}
-.sheet-title{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600}
-.close-btn{width:28px;height:28px;border-radius:50%;background:var(--card2);border:none;color:var(--muted);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
-.close-btn:active{transform:scale(.9);background:var(--card3)}
-.items{flex:1;overflow-y:auto;padding:10px 16px}
-.empty-cart{text-align:center;padding:48px 0;color:var(--muted)}
-.empty-icon{font-size:52px;margin-bottom:12px;opacity:.5}
-.empty-text{font-size:14px}
-.ci{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--border2)}
-.ci:last-child{border-bottom:none}
-.ci-img{width:48px;height:58px;object-fit:contain;background:var(--card);border-radius:10px;padding:4px;flex-shrink:0;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.4))}
-.ci-info{flex:1;min-width:0}
-.ci-name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px}
-.ci-price{font-size:12px;color:var(--gold);font-weight:600}
-
-/* ── ORDER FORM ── */
-.order-form{padding:14px 16px 0;flex-shrink:0;border-top:1px solid var(--border2)}
-.form-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:7px;display:block}
-.form-input{width:100%;background:var(--card);border:1px solid var(--border2);border-radius:10px;padding:12px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:.2s;margin-bottom:10px}
-.form-input:focus{border-color:var(--gold);background:var(--card2)}
-.form-input::placeholder{color:var(--muted2)}
-.form-row{display:grid;grid-template-columns:1fr;gap:0}
-
-/* ── CART FOOTER ── */
-.sheet-foot{padding:14px 16px;flex-shrink:0}
-.total-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
-.total-lbl{font-size:12px;color:var(--muted);letter-spacing:.5px}
-.total-val{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold2);font-weight:600}
-.total-val small{font-size:12px;font-family:'DM Sans',sans-serif;color:var(--muted);margin-left:3px;font-weight:400}
-.order-btn{width:100%;background:linear-gradient(135deg,var(--gold) 0%,var(--gold2) 50%,var(--gold3) 100%);background-size:200%;color:#08080D;border:none;border-radius:14px;padding:16px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:.3s;letter-spacing:.3px;position:relative;overflow:hidden}
-.order-btn::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:.2s}
-.order-btn:active::before{background:rgba(255,255,255,.15)}
-.order-btn:active{transform:scale(.98)}
-.order-btn:disabled{opacity:.5;cursor:not-allowed}
-
-/* ── WAITING SCREEN ── */
-.waiting{position:fixed;inset:0;background:var(--bg);z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;padding:36px 28px;text-align:center}
-.pulse-ring{width:90px;height:90px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 28px;position:relative;animation:pulse-ring 2s ease-in-out infinite}
-.pulse-ring::before{content:'';position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(201,169,110,0.3);animation:pulse-ring 2s ease-in-out infinite .3s}
-.pulse-ring::after{content:'';position:absolute;inset:-16px;border-radius:50%;border:1px solid rgba(201,169,110,0.15);animation:pulse-ring 2s ease-in-out infinite .6s}
-@keyframes pulse-ring{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.06);opacity:.7}}
-.pulse-icon{font-size:40px}
-.w-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;margin-bottom:10px;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.w-sub{font-size:14px;color:var(--muted);line-height:1.8;max-width:280px}
-.w-divider{width:40px;height:1px;background:var(--border);margin:22px auto}
-.w-note{font-size:12px;color:var(--muted2);line-height:1.6}
-
-/* ── TOAST ── */
-.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--card3);border:1px solid var(--border);color:var(--text);padding:10px 20px;border-radius:50px;font-size:13px;white-space:nowrap;z-index:400;transition:transform .28s cubic-bezier(.34,1.06,.64,1);pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,0.4)}
-.toast.show{transform:translateX(-50%) translateY(0)}
-
-/* ── SHIMMER ANIMATION ── */
-@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.shimmer{background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:var(--r);height:220px}
-
-@media(min-width:460px){.grid{grid-template-columns:repeat(3,1fr)}.sheet{max-width:460px;left:50%;transform:translateX(-50%) translateY(100%)}.sheet.open{transform:translateX(-50%) translateY(0)}}
-</style>
-</head>
-<body>
-
-<!-- HEADER -->
-<div class="header">
-  <div class="logo-wrap">
-    <div class="logo">PRESTIGE</div>
-    <div class="logo-sub">Premium Spirits</div>
-  </div>
-  <div class="cart-pill" onclick="openCart()">
-    <span class="cart-icon">🛒</span>
-    <span class="cart-total-text" id="cart-total-header">0 AED</span>
-    <span class="cart-badge" id="cart-badge">0</span>
-  </div>
-</div>
-
-<!-- LANG -->
-<div class="lang-bar">
-  <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">🇷🇺 Рус</button>
-  <button class="lang-btn"        id="btn-en" onclick="setLang('en')">🇬🇧 Eng</button>
-</div>
-
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-label" id="hero-label">Эксклюзивная коллекция</div>
-  <div class="hero-title" id="hero-title">Премиальная доставка алкоголя</div>
-  <div class="hero-sub"   id="hero-sub">Отборные напитки от мировых брендов · Доставка по городу</div>
-  <div class="hero-dec">🍾</div>
-</div>
-
-<!-- FILTERS -->
-<div class="filters" id="filters"></div>
-
-<!-- SECTION TITLE -->
-<div class="section-title" id="section-title">Каталог</div>
-
-<!-- GRID -->
-<div class="grid" id="grid">
-  <div class="shimmer"></div><div class="shimmer"></div>
-  <div class="shimmer"></div><div class="shimmer"></div>
-</div>
-
-<!-- CART OVERLAY + SHEET -->
-<div class="overlay" id="overlay" onclick="closeCart()"></div>
-<div class="sheet" id="sheet">
-  <div class="drag"></div>
-  <div class="sheet-head">
-    <span class="sheet-title" id="sheet-title">Ваш заказ</span>
-    <button class="close-btn" onclick="closeCart()">✕</button>
-  </div>
-  <div class="items" id="cart-items"></div>
-
-  <!-- Phone + Note form (shown when cart has items) -->
-  <div class="order-form" id="order-form" style="display:none">
-    <label class="form-label" id="phone-label">НОМЕР ТЕЛЕФОНА</label>
-    <input class="form-input" id="phone-input" type="tel" placeholder="+971 50 000 0000" inputmode="tel">
-    <label class="form-label" id="note-label">ПРИМЕЧАНИЕ (НЕОБЯЗАТЕЛЬНО)</label>
-    <input class="form-input" id="note-input" type="text" placeholder="Адрес, пожелания...">
-  </div>
-
-  <div class="sheet-foot" id="cart-foot" style="display:none">
-    <div class="total-row">
-      <span class="total-lbl" id="total-lbl">ИТОГО</span>
-      <span class="total-val"><span id="total-num">0</span><small>AED</small></span>
-    </div>
-    <button class="order-btn" id="order-btn" onclick="placeOrder()">Оформить заказ</button>
-  </div>
-</div>
-
-<!-- WAITING SCREEN (after order placed) -->
-<div class="waiting" id="waiting">
-  <div class="pulse-ring"><div class="pulse-icon">📞</div></div>
-  <div class="w-title" id="w-title">Заказ принят!</div>
-  <div class="w-sub"   id="w-sub">Наш оператор свяжется с вами в ближайшее время для подтверждения и оплаты.</div>
-  <div class="w-divider"></div>
-  <div class="w-note"  id="w-note">Пожалуйста, держите телефон под рукой.<br>Мы перезвоним вам очень скоро.</div>
-</div>
-
-<!-- TOAST -->
-<div class="toast" id="toast"></div>
-
-<script>
-// ═══════════════════════════════════════════════════
-// CATALOG — edit products here freely
-// inStock: false = grayed out, unorderable
-// isNew: true = shows NEW badge
-// ═══════════════════════════════════════════════════
-const CATALOG = [
-  {id:1,  nameRu:'Hennessy VS',           nameEn:'Hennessy VS',           cat:'Коньяк',     catEn:'Cognac',    price:280, inStock:true,  isNew:false,
-   descRu:'Классический французский коньяк, ноты ванили и дуба',
-   descEn:'Classic French cognac with vanilla and oak notes',
-   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Hennessy_V.S_cognac.jpg/220px-Hennessy_V.S_cognac.jpg'},
-
-  {id:2,  nameRu:'Hennessy VSOP',          nameEn:'Hennessy VSOP',          cat:'Коньяк',     catEn:'Cognac',    price:380, inStock:true,  isNew:false,
-   descRu:'Выдержанный коньяк с богатым фруктовым вкусом',
-   descEn:'Aged cognac with rich fruity character',
-   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Hennessy_VSOP.jpg/220px-Hennessy_VSOP.jpg'},
-
-  {id:3,  nameRu:'Johnnie Walker Black',   nameEn:'Johnnie Walker Black',   cat:'Виски',      catEn:'Whisky',    price:230, inStock:true,  isNew:false,
-   descRu:'Шотландский виски с дымными и пряными нотами',
-   descEn:'Smoky and spicy Scottish blended whisky',
-   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/JohnnieWalkerBlackLabel12Year.jpg/220px-JohnnieWalkerBlackLabel12Year.jpg'},
-
-  {id:4,  nameRu:'Johnnie Walker Blue',    nameEn:'Johnnie Walker Blue',    cat:'Виски',      catEn:'Whisky',    price:720, inStock:true,  isNew:false,
-   descRu:'Редкий купаж — вершина коллекции Johnnie Walker',
-   descEn:'Rare blend — the pinnacle of Johnnie Walker',
-   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Johnnie_Walker_Blue_Label.jpg/220px-Johnnie_Walker_Blue_Label.jpg'},
-
-  {id:5,  nameRu:'Grey Goose',             nameEn:'Grey Goose',             cat:'Водка',      catEn:'Vodka',     price:260, inStock:true,  isNew:false,
-   descRu:'Премиальная водка из французской пшеницы',
-   descEn:'Premium French wheat vodka',
-   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Grey_Goose_vodka.jpg/220px-Grey_Goose_vodka.jpg'},
-
-  {id:6,  nameRu:'Belvedere',              nameEn:'Belvedere',              cat:'Водка',      catEn:'Vodka',     price:290, inStock:true,  isNew:false,
-   descRu:'Польская водка высшего класса из ржи',
-   descEn:'Ultra-premium Polish rye vodka',
-   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Belvedere_Vodka.jpg/220px-Belvedere_Vodka.jpg'},
-
-  {id:7,  nameRu:'Moët & Chandon Brut',   nameEn:'Moët & Chandon Brut',   cat:'Шампанское', catEn:'Champagne', price:320, inStock:true,  isNew:false,
-   descRu:'Изысканное французское шампанское, цветочные ноты',
-   descEn:'Iconic French champagne with floral notes',
-   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Moet_et_Chandon.jpg/220px-Moet_et_Chandon.jpg'},
-
-  {id:8,  nameRu:'Dom Pérignon',           nameEn:'Dom Pérignon',           cat:'Шампанское', catEn:'Champagne', price:1200, inStock:true, isNew:true,
-   descRu:'Легендарный миллезимный шампань',
-   descEn:'The legendary vintage prestige cuvée',
-   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Dom_Perignon.jpg/220px-Dom_Perignon.jpg'},
-
-  {id:9,  nameRu:'Don Julio Blanco',       nameEn:'Don Julio Blanco',       cat:'Текила',     catEn:'Tequila',   price:350, inStock:true,  isNew:false,
-   descRu:'Мексиканская текила из голубой агавы',
-   descEn:'100% blue agave premium tequila',
-   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Don_Julio_Blanco.jpg/220px-Don_Julio_Blanco.jpg'},
-
-  {id:10, nameRu:"Jack Daniel's",          nameEn:"Jack Daniel's",          cat:'Виски',      catEn:'Whisky',    price:200, inStock:true,  isNew:false,
-   descRu:'Легендарный теннессийский виски',
-   descEn:'Legendary Tennessee sour mash whiskey',
-   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Jack_Daniel%27s_bottle_2015.jpg/220px-Jack_Daniel%27s_bottle_2015.jpg'},
-
-  {id:11, nameRu:'Bacardi Carta Blanca',   nameEn:'Bacardi Carta Blanca',   cat:'Ром',        catEn:'Rum',       price:150, inStock:true,  isNew:false,
-   descRu:'Классический белый ром с Кубы',
-   descEn:'Classic Cuban white rum',
-   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Bacardi_Carta_Blanca.jpg/220px-Bacardi_Carta_Blanca.jpg'},
-
-  {id:12, nameRu:'Bombay Sapphire',        nameEn:'Bombay Sapphire',        cat:'Джин',       catEn:'Gin',       price:210, inStock:true,  isNew:false,
-   descRu:'Английский джин с 10 ботаническими добавками',
-   descEn:'English gin with 10 exotic botanicals',
-   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/BombaySapphire.jpg/220px-BombaySapphire.jpg'},
-
-  {id:13, nameRu:'Malibu Coconut',         nameEn:'Malibu Coconut',         cat:'Ликёр',      catEn:'Liqueur',   price:140, inStock:false, isNew:false,
-   descRu:'Кокосовый ликёр',
-   descEn:'Coconut flavoured rum liqueur',
-   img:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Malibu_Rum.jpg/220px-Malibu_Rum.jpg'},
-];
-
-const CAT_ICONS = {
-  'Коньяк':'🥃','Cognac':'🥃',
-  'Виски':'🥃','Whisky':'🥃',
-  'Водка':'🍸','Vodka':'🍸',
-  'Шампанское':'🍾','Champagne':'🍾',
-  'Текила':'🌵','Tequila':'🌵',
-  'Ром':'🏝','Rum':'🏝',
-  'Джин':'🌿','Gin':'🌿',
-  'Ликёр':'🍹','Liqueur':'🍹',
-};
-
-// ═══════════════════════════════════════════════════
-// STATE
-// ═══════════════════════════════════════════════════
-let lang = 'ru';
-let cart = {};
-let activeFilter = 'all';
-let cartOpen = false;
-let tg = null;
-
-// ═══════════════════════════════════════════════════
-// I18N
-// ═══════════════════════════════════════════════════
-const T = {
-  ru:{
-    all:'Все', oos:'НЕТ В НАЛ.', cartTitle:'Ваш заказ', empty:'Корзина пуста',
-    total:'ИТОГО', orderBtn:'Оформить заказ', added:'Добавлено',
-    heroLabel:'Эксклюзивная коллекция', heroTitle:'Премиальная доставка алкоголя',
-    heroSub:'Отборные напитки от мировых брендов · Доставка по городу',
-    section:'Каталог', phoneLabel:'НОМЕР ТЕЛЕФОНА', noteLabel:'ПРИМЕЧАНИЕ (НЕОБЯЗАТЕЛЬНО)',
-    phonePh:'+971 50 000 0000', notePh:'Адрес, пожелания...',
-    wTitle:'Заказ принят!',
-    wSub:'Наш оператор свяжется с вами в ближайшее время для подтверждения и оплаты.',
-    wNote:'Пожалуйста, держите телефон под рукой.\nМы перезвоним вам очень скоро.',
-    phoneRequired:'Укажите номер телефона для подтверждения заказа',
-  },
-  en:{
-    all:'All', oos:'OUT OF STOCK', cartTitle:'Your Order', empty:'Cart is empty',
-    total:'TOTAL', orderBtn:'Place Order', added:'Added',
-    heroLabel:'Exclusive Collection', heroTitle:'Premium Spirits Delivery',
-    heroSub:'World-class spirits · Delivered to your door',
-    section:'Catalog', phoneLabel:'PHONE NUMBER', noteLabel:'NOTE (OPTIONAL)',
-    phonePh:'+971 50 000 0000', notePh:'Address, requests...',
-    wTitle:'Order Received!',
-    wSub:'Our operator will contact you shortly to confirm your order and arrange payment.',
-    wNote:'Please keep your phone nearby.\nWe will call you very soon.',
-    phoneRequired:'Please enter your phone number to confirm the order',
-  },
-};
-const tx = k => T[lang][k] || k;
-
-// ═══════════════════════════════════════════════════
-// INIT
-// ═══════════════════════════════════════════════════
-window.addEventListener('DOMContentLoaded', () => {
-  if (window.Telegram?.WebApp) {
-    tg = window.Telegram.WebApp;
-    tg.ready(); tg.expand();
-    try { tg.setHeaderColor('#08080D'); tg.setBackgroundColor('#08080D'); } catch(e){}
-  }
-  buildFilters();
-  renderGrid();
-  updateTexts();
-});
-
-// ═══════════════════════════════════════════════════
-// LANGUAGE
-// ═══════════════════════════════════════════════════
-function setLang(l) {
-  lang = l;
-  document.getElementById('btn-ru').classList.toggle('active', l==='ru');
-  document.getElementById('btn-en').classList.toggle('active', l==='en');
-  updateTexts(); buildFilters(); renderGrid();
-  if (cartOpen) renderCartItems();
-}
-
-function updateTexts() {
-  document.getElementById('hero-label').textContent = tx('heroLabel');
-  document.getElementById('hero-title').textContent = tx('heroTitle');
-  document.getElementById('hero-sub').textContent   = tx('heroSub');
-  document.getElementById('section-title').textContent = tx('section');
-  document.getElementById('sheet-title').textContent   = tx('cartTitle');
-  document.getElementById('total-lbl').textContent     = tx('total');
-  document.getElementById('order-btn').textContent     = tx('orderBtn');
-  document.getElementById('phone-label').textContent   = tx('phoneLabel');
-  document.getElementById('note-label').textContent    = tx('noteLabel');
-  document.getElementById('phone-input').placeholder   = tx('phonePh');
-  document.getElementById('note-input').placeholder    = tx('notePh');
-  document.getElementById('w-title').textContent = tx('wTitle');
-  document.getElementById('w-sub').textContent   = tx('wSub');
-  document.getElementById('w-note').textContent  = tx('wNote');
-}
-
-// ═══════════════════════════════════════════════════
-// FILTERS
-// ═══════════════════════════════════════════════════
-function buildFilters() {
-  const cats = ['all', ...new Set(CATALOG.map(p => lang==='ru' ? p.cat : p.catEn))];
-  document.getElementById('filters').innerHTML = cats.map(c => {
-    const icon = c==='all' ? '✨' : (CAT_ICONS[c] || '🍶');
-    const label = c==='all' ? tx('all') : c;
-    return `<button class="chip ${c===activeFilter?'active':''}" onclick="filterBy('${c}',this)">
-      <span class="chip-icon">${icon}</span>${label}
-    </button>`;
-  }).join('');
-}
-
-function filterBy(cat, btn) {
-  activeFilter = cat;
-  document.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderGrid();
-}
-
-// ═══════════════════════════════════════════════════
-// GRID
-// ═══════════════════════════════════════════════════
-function renderGrid() {
-  const list = activeFilter==='all' ? CATALOG
-    : CATALOG.filter(p => (lang==='ru' ? p.cat : p.catEn) === activeFilter);
-  document.getElementById('grid').innerHTML = list.map(productCard).join('');
-}
-
 function productCard(p) {
   const name = lang==='ru' ? p.nameRu : p.nameEn;
   const cat  = lang==='ru' ? p.cat    : p.catEn;
@@ -438,8 +6,8 @@ function productCard(p) {
   return `
   <div class="card${p.inStock?'':' oos'}">
     <div class="img-wrap">
-      ${!p.inStock ? `<span class="oos-tag">${tx('oos')}</span>` : ''}
-      ${p.isNew    ? `<span class="new-tag">NEW</span>` : ''}
+      ${!p.inStock ? <span class="oos-tag">${tx('oos')}</span> : ''}
+      ${p.isNew    ? <span class="new-tag">NEW</span> : ''}
       <img class="prod-img" src="${p.img}" alt="${name}"
         onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22><text y=%2265%22 font-size=%2260%22>🍾</text></svg>'"/>
     </div>
@@ -451,7 +19,7 @@ function productCard(p) {
         <div class="price">${p.price}<small>AED</small></div>
         <div id="ctrl-${p.id}">
           ${qty===0
-            ? `<button class="add-btn" ${!p.inStock?'disabled':''} onclick="addItem(${p.id})">+</button>`
+            ? <button class="add-btn" ${!p.inStock?'disabled':''} onclick="addItem(${p.id})">+</button>
             : `<div class="qty-ctrl">
                 <button class="q-btn" onclick="changeQty(${p.id},-1)">−</button>
                 <span class="q-num">${qty}</span>
@@ -487,7 +55,7 @@ function refreshCtrl(id) {
   const p = CATALOG.find(x=>x.id===id);
   const qty = cart[id]||0;
   el.innerHTML = qty===0
-    ? `<button class="add-btn" ${!p.inStock?'disabled':''} onclick="addItem(${id})">+</button>`
+    ? <button class="add-btn" ${!p.inStock?'disabled':''} onclick="addItem(${id})">+</button>
     : `<div class="qty-ctrl">
         <button class="q-btn" onclick="changeQty(${id},-1)">−</button>
         <span class="q-num">${qty}</span>
@@ -500,7 +68,7 @@ function updateHeader() {
   const total = Object.entries(cart).reduce((s,[id,q])=>{
     const p=CATALOG.find(x=>x.id===parseInt(id)); return s+(p?p.price*q:0);
   },0);
-  document.getElementById('cart-total-header').textContent = total>0 ? `${total} AED` : '0 AED';
+  document.getElementById('cart-total-header').textContent = total>0 ? ${total} AED : '0 AED';
   document.getElementById('total-num').textContent = total;
   const badge = document.getElementById('cart-badge');
   badge.textContent = count;
@@ -532,12 +100,13 @@ function renderCartItems() {
   const form      = document.getElementById('order-form');
 
   if (!entries.length) {
-    container.innerHTML = `<div class="empty-cart"><div class="empty-icon">🛒</div><div class="empty-text">${tx('empty')}</div></div>`;
+    container.innerHTML = <div class="empty-cart"><div class="empty-icon">🛒</div><div class="empty-text">${tx('empty')}</div></div>;
     foot.style.display = 'none'; form.style.display = 'none';
     return;
   }
 
-  foot.style.display = 'block'; form.style.display = 'block';
+
+foot.style.display = 'block'; form.style.display = 'block';
   container.innerHTML = entries.map(([id,qty])=>{
     const p=CATALOG.find(x=>x.id===parseInt(id));
     if(!p) return '';
