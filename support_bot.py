@@ -8,7 +8,6 @@ from telegram.ext import (
 )
 
 from config import BOT_TOKEN, ADMIN_IDS
-from db import upsert_user, increment_support_ticket
 
 
 # map: forwarded_message_id -> user_id
@@ -77,10 +76,6 @@ async def handle_user_message(update: Update, context: ContextTypes.DEFAULT_TYPE
     # Ignore admins here
     if is_admin(user.id):
         return
-
-    # Track user in MongoDB
-    upsert_user(user)
-    increment_support_ticket(user.id)
 
     # Friendly confirmation
     if msg.text:
@@ -157,4 +152,6 @@ def main():
 
 
 if __name__ == "__main__":
+    import asyncio
+    asyncio.set_event_loop(asyncio.new_event_loop())
     main()

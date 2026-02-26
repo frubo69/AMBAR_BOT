@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 """AMBAR Customer Bot — opens mini app, receives orders, ban check"""
-import os, json, time, asyncio, logging
+import os, json, time, logging
 from datetime import datetime
 from pathlib import Path
 from dotenv import load_dotenv
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, KeyboardButton, ReplyKeyboardMarkup, WebAppInfo
 from telegram.ext import Application, CommandHandler, MessageHandler, CallbackQueryHandler, ContextTypes, filters
-
-from db import upsert_user, save_order as db_save_order
 
 load_dotenv()
 BOT_TOKEN          = os.getenv("BOT_TOKEN", "")
@@ -103,7 +101,6 @@ async def cmd_start(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         return
     lang = ctx.user_data.get("lang", "ru")
     name = update.effective_user.first_name
-    upsert_user(update.effective_user, lang=lang)
     text = (
         f"👋 Привет, {name}!\n\n"
         f"Добро пожаловать в *AMBAR* — премиальная доставка spirits прямо к вашей двери.\n\n"
@@ -176,14 +173,6 @@ async def handle_webapp(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         "status": "pending", "timestamp": datetime.now().isoformat(),
     })
 
-    db_save_order({
-        "order_id": oid, "customer_id": uid,
-        "customer_name": u.full_name, "username": u.username or "—",
-        "phone": phone, "address": address, "location": loc,
-        "items": items, "tip": tip, "total": total, "lang": lang,
-        "office_id": office_id, "office_name": office_nm,
-        "comment": comment, "status": "pending",
-    })
 
     if lang == "ru":
         item_lines_str = "\n".join(f"  • {i['name']} ×{i['qty']} = {i.get('line_total', i['price']*i['qty'])} AED" for i in items)
@@ -280,4 +269,6 @@ def main():
     app.run_polling(allowed_updates=Update.ALL_TYPES)
 
 if __name__ == "__main__":
+    import asyncio
+    asyncio.set_event_loop(asyncio.new_event_loop())
     main()
