@@ -15,6 +15,8 @@ from dotenv import load_dotenv
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, ReplyKeyboardMarkup, KeyboardButton
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, ContextTypes, MessageHandler, filters
 
+from db import update_order_status, ban_user_db, unban_user_db
+
 load_dotenv()
 OPERATOR_BOT_TOKEN = os.getenv("OPERATOR_BOT_TOKEN", "")
 BOT_TOKEN          = os.getenv("BOT_TOKEN", "")
@@ -156,6 +158,7 @@ def order_card(o, full=True):
             f"📞 Телефон: `{o.get('phone','—')}`",
             f"🔗 @{o.get('username','—')}  |  ID: `{o.get('customer_id','—')}`",
             f"🏠 Адрес: {o.get('address','—')}",
+            (f"📝 Комментарий: {o.get('comment','').strip()}" if (o.get('comment') or '').strip() else ""),
         ]
         loc = o.get("location", {})
         if loc.get("lat"):
@@ -184,10 +187,10 @@ def recalc_order(order):
 
 # ── Customer notification via main bot ───────────────────────────────────────
 async def notify(cid, text, reply_markup=None):
+    from telegram import Bot as TGBot
     try:
-        app = Application.builder().token(BOT_TOKEN).build()
-        async with app:
-            await app.bot.send_message(cid, text, parse_mode="Markdown", reply_markup=reply_markup)
+        async with TGBot(token=BOT_TOKEN) as bot:
+            await bot.send_message(cid, text, parse_mode="Markdown", reply_markup=reply_markup)
     except Exception as e:
         log.error(f"notify {cid}: {e}")
 
@@ -206,9 +209,9 @@ async def run_countdown(cid, eta_min, lang):
                "d": "🏁 *Courier arrived!*\n\nThank you 🥂\n\nRate our service:"},
     }
     tx = T.get(lang, T["ru"])
-    app = Application.builder().token(BOT_TOKEN).build()
-    async with app:
-        try: msg = await app.bot.send_message(cid, tx["s"], parse_mode="Markdown")
+    from telegram import Bot as TGBot
+    async with TGBot(token=BOT_TOKEN) as bot:
+        try: msg = await bot.send_message(cid, tx["s"], parse_mode="Markdown")
         except: return
         end = tm.time() + eta_min * 60
         while True:
@@ -216,13 +219,13 @@ async def run_countdown(cid, eta_min, lang):
             rem = int(end - tm.time())
             if rem <= 0: break
             try:
-                await app.bot.edit_message_text(
+                await bot.edit_message_text(
                     tx["t"].format(m=rem//60, s=rem%60),
                     chat_id=cid, message_id=msg.message_id, parse_mode="Markdown")
             except: break
-        try: await app.bot.delete_message(cid, msg.message_id)
+        try: await bot.delete_message(cid, msg.message_id)
         except: pass
-        try: await app.bot.send_message(cid, tx["d"], parse_mode="Markdown", reply_markup=review_kb)
+        try: await bot.send_message(cid, tx["d"], parse_mode="Markdown", reply_markup=review_kb)
         except Exception as e: log.error(f"countdown done: {e}")
 
 # ── Menu handler (ReplyKeyboard buttons) ──────────────────────────────────────
@@ -338,6 +341,7 @@ async def cb(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         parts = data.split("_")
         eta, oid, cid = int(parts[1]), parts[2], int(parts[3])
         update_order(oid, status="approved", eta=eta, operator_id=op, updated_at=datetime.now().isoformat())
+        update_order_status(oid, "approved", operator_id=op)
         order = get_order(oid)
         lang  = order.get("lang","ru") if order else "ru"
         name  = order.get("customer_name","") if order else ""
@@ -356,6 +360,7 @@ async def cb(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     elif data.startswith("dec_"):
         _, oid, cid = data.split("_", 2); cid = int(cid)
         update_order(oid, status="declined", updated_at=datetime.now().isoformat())
+        update_order_status(oid, "declined", operator_id=op)
         order = get_order(oid); lang = order.get("lang","ru") if order else "ru"
         tx = {"ru": f"❌ *Заказ #{oid} отменён.*", "en": f"❌ *Order #{oid} cancelled.*"}
         await notify(cid, tx.get(lang, tx["ru"]))
@@ -366,6 +371,7 @@ async def cb(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     elif data.startswith("done_"):
         parts = data.split("_"); oid, cid = parts[1], int(parts[2])
         update_order(oid, status="delivered", updated_at=datetime.now().isoformat())
+        update_order_status(oid, "delivered", operator_id=op)
         order = get_order(oid); lang = order.get("lang","ru") if order else "ru"
         review_kb = InlineKeyboardMarkup([[
             InlineKeyboardButton(str(i), callback_data=f"rev_{i}_{cid}_{lang}") for i in range(1,6)
@@ -395,6 +401,25 @@ async def cb(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         if not order: return
         await q.edit_message_text(order_card(order), parse_mode="Markdown",
                                   reply_markup=kb_order_actions(order))
+        # Notify customer about updated order
+        cid  = order.get("customer_id")
+        lang = order.get("lang", "ru")
+        items = order.get("items", [])
+        item_lines_str = "\n".join(f"  • {i['name']} ×{i['qty']} = {i.get('line_total', i['price']*i['qty'])} AED" for i in items)
+        if lang == "ru":
+            msg = (
+                f"✏️ *Ваш заказ #{oid} был изменён оператором*\n\n"
+                f"🛒 *Обновлённый состав:*\n{item_lines_str}\n\n"
+                f"💰 *Итого: {order.get('total', 0)} AED*"
+            )
+        else:
+            msg = (
+                f"✏️ *Your order #{oid} was updated by the operator*\n\n"
+                f"🛒 *Updated items:*\n{item_lines_str}\n\n"
+                f"💰 *Total: {order.get('total', 0)} AED*"
+            )
+        if cid:
+            await notify(cid, msg)
 
     elif data.startswith("edit_"):
         oid   = data[5:]
@@ -474,21 +499,34 @@ async def cb(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     elif data.startswith("ban_confirm_"):
         parts = data.split("_"); cid = int(parts[2]); oid = parts[3]
         ban_user(cid, reason="Заблокирован оператором", by=op)
+        ban_user_db(cid, reason="Заблокирован оператором", banned_by=op)
         # Notify customer
         try:
-            app2 = Application.builder().token(BOT_TOKEN).build()
-            async with app2:
-                await app2.bot.send_message(cid, "🚫 *Ваш аккаунт заблокирован.*\n\nОбратитесь в поддержку.", parse_mode="Markdown")
+            from telegram import Bot as TGBot
+            async with TGBot(token=BOT_TOKEN) as bot:
+                await bot.send_message(cid, "🚫 *Ваш аккаунт заблокирован.*\n\nОбратитесь в поддержку.", parse_mode="Markdown")
         except: pass
-        await q.edit_message_reply_markup(reply_markup=None)
-        await q.message.reply_text(f"🚫 Пользователь `{cid}` заблокирован.", parse_mode="Markdown")
+        await q.edit_message_text(
+            f"🚫 *Пользователь заблокирован*\n\n"
+            f"ID: `{cid}`\n"
+            f"Заказ: `#{oid}`\n"
+            f"Заблокировал: оператор `{op}`",
+            parse_mode="Markdown"
+        )
 
     elif data.startswith("ban_cancel_"):
         oid = data[len("ban_cancel_"):]
         order = get_order(oid)
-        if order:
-            try: await q.edit_message_reply_markup(reply_markup=kb_order_actions(order))
-            except: pass
+        try:
+            if order:
+                await q.edit_message_text(
+                    f"❌ *Блокировка отменена*\n\nПользователь НЕ заблокирован. Заказ `#{oid}` остался без изменений.",
+                    parse_mode="Markdown",
+                    reply_markup=kb_order_actions(order)
+                )
+            else:
+                await q.edit_message_text("❌ Блокировка отменена.", parse_mode="Markdown")
+        except: pass
 
     elif data.startswith("ban_"):
         parts = data.split("_"); oid = parts[1]; cid = int(parts[2])
@@ -500,6 +538,7 @@ async def cb(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     elif data.startswith("unban_"):
         uid_str = data[6:]
         unban_user(uid_str)
+        unban_user_db(int(uid_str))
         await q.edit_message_text(f"✅ Пользователь `{uid_str}` разблокирован.", parse_mode="Markdown")
 
 def main():

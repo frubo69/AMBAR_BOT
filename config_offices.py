@@ -9,6 +9,7 @@ DEFAULT_OPERATORS = [int(x.strip()) for x in os.getenv("OPERATOR_IDS","").split(
 
 # Map office_id → list of operator Telegram IDs
 OFFICE_OPERATORS = {
-    "office_central": [982022772],   # Ambar — Центр
+    "office_central": [686932322],   # Ambar — Центр
     "office_north":   [686932322],   # Ambar — Север
+    "office_south":   [686932322],   # Ambar — Юг (same as central, change if needed)
 }

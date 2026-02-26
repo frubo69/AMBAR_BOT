@@ -21,13 +21,9 @@
 html,body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;height:100%;overflow:hidden}
 button,input{font-family:'Outfit',sans-serif;outline:none}
 img{display:block}
-
-/* ── PAGES ── */
 .page{position:fixed;inset:0;bottom:calc(60px + var(--safe-bottom));overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;opacity:1;transition:opacity .2s,transform .2s}
 .page.hidden{opacity:0;pointer-events:none;transform:translateY(8px)}
-
-/* ── HEADER ── */
-.hdr{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(7,7,14,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);flex-shrink:0}
+.hdr{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(7,7,14,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);flex-shrink:0}
 .logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;letter-spacing:7px;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .logo-sub{font-size:7px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-top:-2px}
 .hdr-right{display:flex;gap:8px;align-items:center}
@@ -38,27 +34,43 @@ img{display:block}
 .lang-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--border2);background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;transition:.15s}
 .lang-btn:active{transform:scale(.85)}
 
-/* ── BOTTOM NAV ── */
+/* Active address pill on catalog */
+.addr-pill{display:flex;align-items:center;gap:7px;background:var(--bg3);border:1px solid var(--border2);border-radius:50px;padding:6px 12px;cursor:pointer;transition:.15s;max-width:200px}
+.addr-pill:active{border-color:var(--gold)}
+.addr-pill-txt{font-size:11px;font-weight:500;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+.addr-pill-dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0}
+
+/* Address selector modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-overlay.show{opacity:1;pointer-events:all}
+.modal-sheet{width:100%;background:var(--bg2);border-radius:20px 20px 0 0;padding:0 0 calc(16px + var(--safe-bottom));max-height:70vh;overflow-y:auto;transform:translateY(60px);transition:transform .25s cubic-bezier(.34,1,.64,1)}
+.modal-overlay.show .modal-sheet{transform:translateY(0)}
+.modal-handle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:12px auto 16px}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--gold2);padding:0 16px 12px;border-bottom:1px solid var(--border2)}
+.modal-addr-item{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--border2);cursor:pointer;transition:.15s}
+.modal-addr-item:active{background:rgba(255,255,255,.03)}
+.modal-addr-item.active{background:rgba(201,169,110,.06)}
+.mai-icon{font-size:22px;flex-shrink:0}
+.mai-info{flex:1;min-width:0}
+.mai-label{font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mai-addr{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mai-check{color:var(--gold);font-size:18px;flex-shrink:0}
+.modal-add-btn{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;color:var(--gold);font-size:13px;font-weight:600}
+
 .bnav{position:fixed;bottom:0;left:0;right:0;z-index:40;display:flex;background:rgba(7,7,14,.97);border-top:1px solid var(--border);padding-bottom:var(--safe-bottom)}
 .nb{flex:1;display:flex;flex-direction:column;align-items:center;padding:9px 4px 7px;gap:3px;border:none;background:transparent;color:var(--muted);cursor:pointer;transition:.15s}
 .nb.on{color:var(--gold)}
 .nb i{font-size:20px;line-height:1}
 .nb span{font-size:9px;letter-spacing:.5px;font-weight:500}
 
-/* ── CHIPS ── */
-.chips{display:flex;gap:7px;padding:12px 14px 6px;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+.chips{display:flex;gap:7px;padding:8px 14px 6px;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
 .chips::-webkit-scrollbar{display:none}
 .chip{white-space:nowrap;padding:7px 14px;border-radius:50px;border:1px solid var(--border2);background:transparent;color:var(--muted);font-size:11px;font-weight:500;cursor:pointer;transition:.15s}
 .chip.on{background:rgba(201,169,110,.1);border-color:var(--gold);color:var(--gold);font-weight:700}
-
-/* ── SECTION HEADING ── */
-.sec-h{padding:14px 14px 10px;font-family:'Cormorant Garamond',serif;font-size:20px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.sec-h{padding:10px 14px 8px;font-family:'Cormorant Garamond',serif;font-size:20px;display:flex;align-items:center;gap:10px;flex-shrink:0}
 .sec-h::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent)}
-
-/* ── GRID ── */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:2px 12px 16px}
 @media(min-width:460px){.grid{grid-template-columns:repeat(3,1fr)}}
-
 .pcard{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.15s}
 .pcard:active{transform:scale(.97)}
 .pimg-box{height:148px;background:linear-gradient(155deg,#0E0E1E,#090916);display:flex;align-items:center;justify-content:center;padding:10px;position:relative;overflow:hidden}
@@ -80,19 +92,13 @@ img{display:block}
 .qb{width:28px;height:28px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--gold);font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.12s}
 .qb:active{transform:scale(.75)}
 .qn{font-size:13px;font-weight:700;min-width:20px;text-align:center;color:var(--gold2)}
-
-/* ── EMPTY STATE ── */
 .empty{text-align:center;padding:60px 20px;color:var(--muted)}
 .empty-icon{font-size:54px;margin-bottom:14px;opacity:.3}
-
-/* ── CART ITEMS ── */
 .ci{display:flex;align-items:center;gap:11px;padding:13px 16px;border-bottom:1px solid var(--border2)}
 .ci-img{width:50px;height:60px;object-fit:contain;background:var(--card);border-radius:10px;padding:5px;flex-shrink:0}
 .ci-info{flex:1;min-width:0}
 .ci-name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ci-price{font-size:12px;color:var(--gold);font-weight:600;margin-top:2px}
-
-/* ── TIP ── */
 .tip-wrap{padding:14px 16px;border-top:1px solid var(--border2)}
 .tip-label{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:10px}
 .tip-row{display:flex;flex-wrap:wrap;gap:7px}
@@ -100,8 +106,6 @@ img{display:block}
 .tip-chip.on{background:rgba(201,169,110,.1);border-color:var(--gold);color:var(--gold);font-weight:700}
 .tip-input{width:100%;margin-top:10px;background:var(--bg3);border:1.5px solid var(--border2);border-radius:var(--r3);padding:11px 14px;color:var(--text);font-size:14px;display:none;transition:.2s}
 .tip-input:focus{border-color:var(--gold)}
-
-/* ── CART FOOTER ── */
 .cart-foot{padding:14px 16px;background:var(--bg2);border-top:1px solid var(--border)}
 .total-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
 .total-lbl{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);font-weight:600}
@@ -112,82 +116,132 @@ img{display:block}
 .btn-outline{width:100%;background:transparent;border:1.5px solid var(--border);color:var(--sub);border-radius:14px;padding:13px;font-size:14px;font-weight:500;cursor:pointer;margin-top:8px;transition:.15s}
 .btn-outline:active{border-color:var(--gold);color:var(--gold)}
 
-/* ── CHECKOUT ── */
-.co-body{padding:14px 16px}
-.co-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);margin-bottom:12px;overflow:hidden}
-.co-head{padding:13px 15px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border2)}
-.co-num{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#07070E;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.co-num.done{background:var(--green)}
-.co-title{font-size:14px;font-weight:600}
-.co-inner{padding:14px 15px}
+/* Cart active address banner */
+.cart-addr-bar{margin:12px 16px 0;background:var(--card);border:1px solid var(--border2);border-radius:var(--r2);padding:11px 14px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.cart-addr-bar:active{border-color:var(--gold)}
+.cab-icon{font-size:18px;flex-shrink:0}
+.cab-info{flex:1;min-width:0}
+.cab-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:600}
+.cab-addr{font-size:13px;font-weight:600;color:var(--text);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cab-change{font-size:11px;color:var(--gold);font-weight:600;flex-shrink:0}
+
+/* ADDRESS PAGE */
+.addr-page-body{padding:14px 16px}
+.addr-form-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);overflow:hidden;margin-bottom:14px}
+.addr-form-head{padding:13px 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border2)}
+.addr-form-title{font-size:14px;font-weight:600}
+.addr-form-body{padding:14px 15px}
 .flabel{display:block;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:7px;font-weight:600}
 .finput{width:100%;background:var(--bg3);border:1.5px solid var(--border2);border-radius:var(--r3);padding:12px 14px;color:var(--text);font-size:14px;transition:.2s}
 .finput:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,169,110,.07)}
 .finput::placeholder{color:var(--muted)}
-.finput.err{border-color:var(--red)!important;box-shadow:0 0 0 3px rgba(224,85,85,.07)!important}
-.ferr{font-size:11px;color:var(--red);margin-top:5px;display:none}
+.finput.err{border-color:var(--red)!important}
+.ferr{font-size:11px;color:var(--red);margin-top:6px;display:none}
 .ferr.on{display:block}
 
-/* Location button */
-.loc-btn{display:flex;align-items:center;gap:10px;width:100%;background:rgba(201,169,110,.07);border:1.5px solid rgba(201,169,110,.2);border-radius:var(--r2);padding:13px 15px;cursor:pointer;color:var(--gold);font-size:13px;font-weight:600;transition:.2s}
-.loc-btn:active{transform:scale(.97)}
-.loc-btn .li{font-size:22px}
-.loc-state{margin-top:8px;font-size:12px;padding:9px 12px;border-radius:9px;display:none}
-.loc-state.ok{display:block;background:rgba(76,175,125,.1);color:var(--green);border:1px solid rgba(76,175,125,.2)}
-.loc-state.fail{display:block;background:rgba(224,85,85,.08);color:var(--red);border:1px solid rgba(224,85,85,.18)}
-.office-badge{margin-top:7px;display:none;font-size:11px;color:var(--sub);background:var(--bg3);padding:8px 12px;border-radius:8px;line-height:1.5}
-.office-badge.on{display:block}
+/* Method tabs */
+.mtabs{display:flex;gap:8px;margin-bottom:14px}
+.mtab{flex:1;padding:10px 6px;background:var(--bg3);border:1.5px solid var(--border2);border-radius:var(--r2);cursor:pointer;color:var(--muted);font-size:11px;font-weight:600;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;transition:.15s}
+.mtab i{font-size:20px}
+.mtab.on{border-color:var(--gold);background:rgba(201,169,110,.08);color:var(--gold)}
+.mtab:active{transform:scale(.95)}
+.mpanel{display:none}
+.mpanel.show{display:block}
+.gps-btn{display:flex;align-items:center;gap:10px;width:100%;background:rgba(201,169,110,.07);border:1.5px solid rgba(201,169,110,.25);border-radius:var(--r2);padding:14px 15px;cursor:pointer;color:var(--gold);font-size:13px;font-weight:600;transition:.2s;margin-bottom:10px}
+.gps-btn:active{transform:scale(.97)}
+.gps-status{font-size:12px;padding:9px 12px;border-radius:9px;display:none;margin-bottom:10px}
+.gps-status.ok{display:block;background:rgba(76,175,125,.1);color:var(--green);border:1px solid rgba(76,175,125,.2)}
+.gps-status.fail{display:block;background:rgba(224,85,85,.08);color:var(--red);border:1px solid rgba(224,85,85,.18)}
+.type-chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.type-chip{padding:8px 13px;border-radius:50px;border:1px solid var(--border2);background:transparent;color:var(--sub);font-size:12px;cursor:pointer;transition:.15s}
+.type-chip.on{background:rgba(201,169,110,.1);border-color:var(--gold);color:var(--gold);font-weight:600}
+.frow{display:flex;gap:8px;margin-bottom:10px}
+.frow>div{flex:1;min-width:0}
+.opill{font-size:11px;font-weight:600;color:var(--gold);background:rgba(201,169,110,.08);border:1px solid rgba(201,169,110,.2);padding:8px 12px;border-radius:8px;margin-top:10px;display:none}
+.opill.on{display:block}
 
-/* Summary */
+/* Saved addr cards */
+.saved-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r2);padding:13px 14px;margin-bottom:10px;display:flex;align-items:center;gap:10px;position:relative}
+.saved-card.active-addr{border-color:var(--gold);background:rgba(201,169,110,.04)}
+.sc-icon{font-size:22px;flex-shrink:0}
+.sc-info{flex:1;min-width:0}
+.sc-label{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-addr{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-office{font-size:10px;color:var(--gold);margin-top:3px}
+.sc-actions{display:flex;gap:6px;flex-shrink:0}
+.sc-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--border2);background:var(--bg3);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;transition:.15s}
+.sc-btn:active{transform:scale(.85)}
+.sc-btn.del{border-color:rgba(224,85,85,.3);background:rgba(224,85,85,.08);color:var(--red)}
+.sc-btn.sel{border-color:rgba(201,169,110,.3);background:rgba(201,169,110,.08);color:var(--gold)}
+.active-badge{position:absolute;top:-6px;right:10px;font-size:8px;font-weight:700;letter-spacing:1px;padding:2px 7px;border-radius:50px;background:var(--gold);color:#07070E}
+
+/* Confirm modal */
+.confirm-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:300;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .2s}
+.confirm-overlay.show{opacity:1;pointer-events:all}
+.confirm-box{background:var(--card2);border:1px solid var(--border);border-radius:var(--r);padding:24px;width:100%;max-width:320px}
+.confirm-icon{font-size:36px;text-align:center;margin-bottom:12px}
+.confirm-title{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--gold2);text-align:center;margin-bottom:8px}
+.confirm-msg{font-size:13px;color:var(--sub);text-align:center;line-height:1.5;margin-bottom:20px}
+.confirm-btns{display:flex;gap:10px}
+.confirm-btns button{flex:1;padding:12px;border-radius:var(--r3);border:none;font-size:13px;font-weight:700;cursor:pointer;transition:.15s}
+.confirm-yes{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#07070E}
+.confirm-no{background:var(--bg3);border:1px solid var(--border)!important;color:var(--sub)}
+
+/* Orders */
+.co-body{padding:14px 16px}
+.co-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);margin-bottom:12px;overflow:hidden}
+.co-head{padding:13px 15px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border2)}
+.co-num{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#07070E;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.co-title{font-size:14px;font-weight:600}
+.co-inner{padding:14px 15px}
 .sum-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin:0 16px 14px}
 .sum-title{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--gold2);margin-bottom:10px}
 .sum-line{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-bottom:5px}
 .sum-div{height:1px;background:var(--border2);margin:8px 0}
 .sum-total{display:flex;justify-content:space-between;font-size:15px;font-weight:700;color:var(--gold2)}
 .co-foot{padding:0 16px 16px}
-
-/* ── ORDER CARDS ── */
 .ocard{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:14px;margin:0 14px 10px}
 .ocard-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
 .o-id{font-size:12px;font-weight:700;color:var(--gold2)}
 .o-date{font-size:10px;color:var(--muted);margin-top:2px}
 .o-status{font-size:10px;font-weight:600;padding:4px 10px;border-radius:50px}
 .sp{background:rgba(201,169,110,.1);color:var(--gold);border:1px solid rgba(201,169,110,.2)}
-.sc{background:rgba(76,175,125,.1);color:var(--green);border:1px solid rgba(76,175,125,.2)}
+.sc2{background:rgba(76,175,125,.1);color:var(--green);border:1px solid rgba(76,175,125,.2)}
 .sd{background:rgba(76,175,125,.15);color:var(--green);border:1px solid rgba(76,175,125,.25)}
 .sx{background:rgba(224,85,85,.1);color:var(--red);border:1px solid rgba(224,85,85,.2)}
 .o-items{font-size:12px;color:var(--sub);line-height:1.75;border-top:1px solid var(--border2);padding-top:8px;margin-top:4px}
 .o-total{font-size:14px;font-weight:700;color:var(--gold2);margin-top:6px}
-
-/* ── PROFILE ── */
 .profile-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:20px;margin:14px}
 .profile-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 12px;font-family:'Cormorant Garamond',serif;color:#07070E;font-weight:700}
 .profile-name{text-align:center;font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold2)}
-.profile-stat{display:flex;gap:0;border-top:1px solid var(--border2);margin-top:14px}
+.profile-stat{display:flex;border-top:1px solid var(--border2);margin-top:14px}
 .ps{flex:1;text-align:center;padding:12px 6px;border-right:1px solid var(--border2)}
 .ps:last-child{border-right:none}
 .ps-n{font-size:20px;font-weight:700;color:var(--gold2)}
 .ps-l{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:2px}
-
-/* ── TOAST ── */
-.toast{position:fixed;bottom:calc(68px + var(--safe-bottom));left:50%;transform:translateX(-50%) translateY(60px);background:var(--card2);border:1px solid var(--border);color:var(--text);padding:10px 20px;border-radius:50px;font-size:12px;white-space:nowrap;z-index:999;transition:transform .28s cubic-bezier(.34,1.06,.64,1);pointer-events:none;box-shadow:0 8px 28px rgba(0,0,0,.55)}
-.toast.show{transform:translateX(-50%) translateY(0)}
+/* Toast */
+.toast{position:fixed;bottom:calc(70px + var(--safe-bottom));left:50%;transform:translateX(-50%);background:var(--card2);border:1px solid var(--border);color:var(--text);padding:10px 20px;border-radius:50px;font-size:12px;white-space:nowrap;z-index:500;pointer-events:none;box-shadow:0 8px 28px rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
+.toast.show{opacity:1;visibility:visible}
 .toast.ok{border-color:var(--green);color:#90e8b8}
 .toast.err{border-color:var(--red);color:#f0a0a0}
 </style>
 </head>
 <body>
 
-<!-- ═══════════ CATALOG PAGE ═══════════ -->
+<!-- ═══ CATALOG ═══ -->
 <div id="pg-catalog" class="page">
   <div class="hdr">
     <div><div class="logo">AMBAR</div><div class="logo-sub">Premium Spirits</div></div>
     <div class="hdr-right">
-      <div class="cart-pill" onclick="go('cart')">
-        🛒 <span class="cart-txt" id="hdr-tot">0 AED</span>
-        <span class="cart-dot" id="hdr-dot">0</span>
-      </div>
+      <div class="cart-pill" onclick="go('cart')">🛒 <span class="cart-txt" id="hdr-tot">0 AED</span><span class="cart-dot" id="hdr-dot">0</span></div>
       <button class="lang-btn" onclick="flipLang()" id="lbtn">🇷🇺</button>
+    </div>
+  </div>
+  <!-- Active address selector -->
+  <div style="padding:8px 14px 0">
+    <div class="addr-pill" onclick="openAddrModal()" id="addr-pill">
+      <span class="addr-pill-dot" id="addr-pill-dot" style="background:var(--muted)"></span>
+      <span class="addr-pill-txt" id="addr-pill-txt">Добавьте адрес доставки</span>
     </div>
   </div>
   <div class="chips" id="cat-chips"></div>
@@ -195,11 +249,20 @@ img{display:block}
   <div class="grid" id="p-grid"></div>
 </div>
 
-<!-- ═══════════ CART PAGE ═══════════ -->
+<!-- ═══ CART ═══ -->
 <div id="pg-cart" class="page hidden">
   <div class="hdr">
     <div><div class="logo">AMBAR</div><div class="logo-sub" id="ls-cart">Корзина</div></div>
     <div class="hdr-right"><button class="lang-btn" onclick="flipLang()">🇷🇺</button></div>
+  </div>
+  <!-- Active addr banner -->
+  <div class="cart-addr-bar" onclick="openAddrModal()" id="cab">
+    <span class="cab-icon">📍</span>
+    <div class="cab-info">
+      <div class="cab-label" id="cab-label">АДРЕС ДОСТАВКИ</div>
+      <div class="cab-addr" id="cab-addr">Не выбран — нажмите чтобы добавить</div>
+    </div>
+    <span class="cab-change" id="cab-change">Изменить</span>
   </div>
   <div id="cart-list"></div>
   <div id="tip-section" style="display:none">
@@ -211,88 +274,75 @@ img{display:block}
   </div>
   <div id="cart-foot" style="display:none">
     <div class="cart-foot">
-      <div class="total-row">
-        <span class="total-lbl" id="tot-lbl">ИТОГО</span>
-        <span class="total-val"><span id="tot-n">0</span> AED</span>
-      </div>
-      <button class="btn-main" id="co-btn" onclick="go('checkout')">Оформить заказ →</button>
+      <div class="total-row"><span class="total-lbl" id="tot-lbl">ИТОГО</span><span class="total-val"><span id="tot-n">0</span> AED</span></div>
+      <button class="btn-main" id="co-btn" onclick="tryOrder()">Оформить заказ →</button>
       <button class="btn-outline" id="clear-btn" onclick="clearCart()">🗑 Очистить корзину</button>
     </div>
   </div>
 </div>
 
-<!-- ═══════════ CHECKOUT PAGE ═══════════ -->
-<div id="pg-checkout" class="page hidden">
+<!-- ═══ ADDRESS PAGE ═══ -->
+<div id="pg-address" class="page hidden">
   <div class="hdr">
-    <div><div class="logo">AMBAR</div><div class="logo-sub" id="ls-co">Оформление</div></div>
+    <div><div class="logo">AMBAR</div><div class="logo-sub" id="ls-addr">Адреса</div></div>
     <div class="hdr-right"><button class="lang-btn" onclick="flipLang()">🇷🇺</button></div>
   </div>
-  <div class="co-body">
+  <div class="addr-page-body">
+    <!-- Saved addresses list -->
+    <div class="sec-h" id="sh-saved-addr">Сохранённые адреса</div>
+    <div id="saved-cards"></div>
 
-    <!-- Step 1: Location -->
-    <div class="co-card">
-      <div class="co-head">
-        <div class="co-num" id="n1">1</div>
-        <div class="co-title" id="ct1">Геолокация</div>
+    <!-- Add new address form -->
+    <div class="addr-form-card">
+      <div class="addr-form-head">
+        <span class="addr-form-title" id="add-form-title">➕ Добавить адрес</span>
       </div>
-      <div class="co-inner">
-        <button class="loc-btn" onclick="grabLocation()" id="loc-btn">
-          <span class="li">📍</span>
-          <span id="loc-btn-txt">Нажмите чтобы определить местоположение</span>
-        </button>
-        <div class="loc-state" id="loc-state"></div>
-        <div class="office-badge" id="office-badge"></div>
+      <div class="addr-form-body">
+        <!-- Method tabs -->
+        <div class="mtabs">
+          <button class="mtab on" id="mtab-gps" onclick="switchMethod('gps')"><i>📍</i><span id="mtl-gps">GPS</span></button>
+          <button class="mtab" id="mtab-manual" onclick="switchMethod('manual')"><i>✏️</i><span id="mtl-manual">Вручную</span></button>
+        </div>
+
+        <!-- GPS panel -->
+        <div class="mpanel show" id="mpanel-gps">
+          <button class="gps-btn" onclick="grabGPS()" id="gps-btn"><span style="font-size:22px">📍</span><span id="gps-lbl">Поделиться геолокацией</span></button>
+          <div class="gps-status" id="gps-status"></div>
+          <div id="gps-extra" style="display:none">
+            <label class="flabel" id="lbl-type-gps">ТИП АДРЕСА</label>
+            <div class="type-chips" id="tchips-gps"></div>
+            <div id="tfields-gps"></div>
+          </div>
+        </div>
+
+        <!-- Manual panel -->
+        <div class="mpanel" id="mpanel-manual">
+          <label class="flabel" id="lbl-area">РАЙОН / ЗОНА</label>
+          <div class="type-chips" id="area-chips" style="margin-bottom:12px"></div>
+          <label class="flabel" id="lbl-street">УЛИЦА / ЗДАНИЕ</label>
+          <input class="finput" id="man-street" type="text" style="margin-bottom:12px" placeholder="JVC Bloom Tower / Jumeirah St">
+          <label class="flabel" id="lbl-type-man">ТИП АДРЕСА</label>
+          <div class="type-chips" id="tchips-man"></div>
+          <div id="tfields-man"></div>
+        </div>
+
+        <div class="opill" id="opill"></div>
+        <div class="ferr" id="addr-form-err"></div>
+
+        <!-- Name label -->
+        <label class="flabel" style="margin-top:14px" id="lbl-addr-name">НАЗВАНИЕ АДРЕСА</label>
+        <input class="finput" id="addr-name-in" type="text" placeholder="Дом / Офис / JVC...">
+
+        <label class="flabel" style="margin-top:14px" id="lbl-addr-comment">КОММЕНТАРИЙ ДЛЯ КУРЬЕРА</label>
+        <textarea class="finput" id="addr-comment-in" rows="3" placeholder="" style="resize:none;height:76px;padding-top:10px"></textarea>
+
+        <button class="btn-main" style="margin-top:14px" onclick="saveNewAddress()" id="save-addr-btn">💾 Сохранить адрес</button>
       </div>
     </div>
-
-    <!-- Step 2: Address -->
-    <div class="co-card">
-      <div class="co-head">
-        <div class="co-num" id="n2">2</div>
-        <div class="co-title" id="ct2">Адрес доставки</div>
-      </div>
-      <div class="co-inner">
-        <label class="flabel" id="addr-lbl">УЛИЦА, ДОМ, КВАРТИРА / ОФИС</label>
-        <input class="finput" id="addr-in" type="text" placeholder="ул. Ленина, д. 5, кв. 12" oninput="clearErr('addr')">
-        <div class="ferr" id="addr-err"></div>
-      </div>
-    </div>
-
-    <!-- Step 3: Phone -->
-    <div class="co-card">
-      <div class="co-head">
-        <div class="co-num" id="n3">3</div>
-        <div class="co-title" id="ct3">Номер телефона</div>
-      </div>
-      <div class="co-inner">
-        <label class="flabel" id="phone-lbl">ТОЛЬКО ЦИФРЫ, 10–15 ЗНАКОВ</label>
-        <input class="finput" id="phone-in" type="tel" inputmode="numeric" placeholder="79001234567" oninput="clearErr('phone')">
-        <div class="ferr" id="phone-err"></div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Summary -->
-  <div class="sum-card" id="sum-card">
-    <div class="sum-title" id="sum-title">Ваш заказ</div>
-    <div id="sum-items"></div>
-    <div class="sum-div"></div>
-    <div class="sum-line" id="sum-tip-row" style="display:none">
-      <span id="sum-tip-lbl">Чаевые</span><span id="sum-tip-val">0 AED</span>
-    </div>
-    <div class="sum-total">
-      <span id="sum-tot-lbl">Итого</span>
-      <span id="sum-tot-val">0 AED</span>
-    </div>
-  </div>
-
-  <div class="co-foot">
-    <button class="btn-main" id="place-btn" onclick="placeOrder()">✅ Подтвердить заказ</button>
   </div>
 </div>
 
-<!-- ═══════════ ORDERS PAGE ═══════════ -->
+<!-- ═══ ORDERS ═══ -->
 <div id="pg-orders" class="page hidden">
   <div class="hdr">
     <div><div class="logo">AMBAR</div><div class="logo-sub" id="ls-ord">История</div></div>
@@ -302,7 +352,7 @@ img{display:block}
   <div id="orders-list"></div>
 </div>
 
-<!-- ═══════════ PROFILE PAGE ═══════════ -->
+<!-- ═══ PROFILE ═══ -->
 <div id="pg-profile" class="page hidden">
   <div class="hdr">
     <div><div class="logo">AMBAR</div><div class="logo-sub" id="ls-prof">Профиль</div></div>
@@ -323,561 +373,801 @@ img{display:block}
   </div>
 </div>
 
-<!-- BOTTOM NAV -->
-<div class="bnav">
-  <button class="nb on" id="nb-catalog" onclick="go('catalog')">
-    <i>🍾</i><span id="nbl-cat">Каталог</span>
-  </button>
-  <button class="nb" id="nb-cart" onclick="go('cart')">
-    <i>🛒</i><span id="nbl-cart">Корзина</span>
-  </button>
-  <button class="nb" id="nb-checkout" onclick="go('checkout');buildSummary()">
-    <i>📋</i><span id="nbl-co">Заказ</span>
-  </button>
-  <button class="nb" id="nb-orders" onclick="go('orders')">
-    <i>📦</i><span id="nbl-ord">История</span>
-  </button>
-  <button class="nb" id="nb-profile" onclick="go('profile');buildProfile()">
-    <i>👤</i><span id="nbl-prof">Профиль</span>
-  </button>
+<!-- CHECKOUT (hidden, used by placeOrder) -->
+<div id="pg-checkout" class="page hidden">
+  <div class="hdr">
+    <div><div class="logo">AMBAR</div><div class="logo-sub" id="ls-co">Оформление</div></div>
+    <div class="hdr-right"><button class="lang-btn" onclick="flipLang()">🇷🇺</button></div>
+  </div>
+  <div class="co-body">
+    <div class="co-card">
+      <div class="co-head"><div class="co-num">1</div><div class="co-title" id="co-addr-title">Адрес доставки</div></div>
+      <div class="co-inner" id="co-addr-preview" style="font-size:13px;color:var(--sub);line-height:1.6"></div>
+    </div>
+    <div class="co-card">
+      <div class="co-head"><div class="co-num">2</div><div class="co-title" id="ct2">Номер телефона</div></div>
+      <div class="co-inner">
+        <label class="flabel" id="phone-lbl">ТОЛЬКО ЦИФРЫ, 10–15 ЗНАКОВ</label>
+        <input class="finput" id="phone-in" type="tel" inputmode="numeric" placeholder="971501234567" oninput="this.classList.remove('err');el('phone-err').classList.remove('on')">
+        <div class="ferr" id="phone-err"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sum-card">
+    <div class="sum-title" id="sum-title">Ваш заказ</div>
+    <div id="sum-items"></div>
+    <div class="sum-div"></div>
+    <div class="sum-line" id="sum-tip-row" style="display:none"><span id="sum-tip-lbl">Чаевые</span><span id="sum-tip-val">0 AED</span></div>
+    <div class="sum-total"><span id="sum-tot-lbl">Итого</span><span id="sum-tot-val">0 AED</span></div>
+  </div>
+  <div class="co-foot"><button class="btn-main" id="place-btn" onclick="placeOrder()">✅ Подтвердить заказ</button></div>
 </div>
 
-<div class="toast" id="toast"></div>
+<!-- NAV -->
+<div class="bnav">
+  <button class="nb on" id="nb-catalog" onclick="go('catalog')"><i>🍾</i><span id="nbl-cat">Каталог</span></button>
+  <button class="nb" id="nb-cart" onclick="go('cart')"><i>🛒</i><span id="nbl-cart">Корзина</span></button>
+  <button class="nb" id="nb-address" onclick="go('address')"><i>📍</i><span id="nbl-addr">Адреса</span></button>
+  <button class="nb" id="nb-orders" onclick="go('orders')"><i>📦</i><span id="nbl-ord">История</span></button>
+  <button class="nb" id="nb-profile" onclick="go('profile');buildProfile()"><i>👤</i><span id="nbl-prof">Профиль</span></button>
+</div>
+
+<!-- Address selector modal -->
+<div class="modal-overlay" id="addr-modal" onclick="closeAddrModal(event)">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="modal-title">Адрес доставки</div>
+    <div id="modal-addr-list"></div>
+    <div class="modal-add-btn" onclick="closeAddrModal();go('address')">
+      <span style="font-size:20px">➕</span><span id="modal-add-lbl">Добавить новый адрес</span>
+    </div>
+  </div>
+</div>
+
+<!-- Location mismatch confirm -->
+<div class="confirm-overlay" id="loc-confirm">
+  <div class="confirm-box">
+    <div class="confirm-icon">📍</div>
+    <div class="confirm-title" id="lc-title">Вы там?</div>
+    <div class="confirm-msg" id="lc-msg">Похоже, вы находитесь далеко от выбранного адреса. Оформить заказ туда?</div>
+    <div class="confirm-btns">
+      <button class="confirm-yes" onclick="confirmLocYes()" id="lc-yes">Да, заказать</button>
+      <button class="confirm-no" onclick="confirmLocNo()" id="lc-no">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toasts (two elements to avoid stuck animation) -->
+<div class="toast" id="toast0"></div>
+<div class="toast" id="toast1"></div>
 
 <script>
-// ══════════════════════════════════════
-// OFFICES + HAVERSINE ROUTING
-// ══════════════════════════════════════
+// ── OFFICES ───────────────────────────────────────────────────────────────────
 const OFFICES=[
-  {id:"office_central", name:"Ambar — Центр",   lat:55.7558, lon:37.6173},
-  {id:"office_north",   name:"Ambar — Север",   lat:55.8200, lon:37.5900},
-  {id:"office_south",   name:"Ambar — Юг",      lat:55.6900, lon:37.6400},
+  {id:'office_central',name:'Ambar Central',lat:25.0969,lon:55.1587},
+  {id:'office_north',  name:'Ambar North',  lat:25.0474,lon:55.2386},
 ];
+const AREAS={
+  ru:[
+    {lbl:'Центр / Downtown',   office:'office_central'},
+    {lbl:'Дейра / Бур-Дубай', office:'office_central'},
+    {lbl:'Марина / JBR',       office:'office_north'},
+    {lbl:'JLT / Jumeirah',     office:'office_north'},
+    {lbl:'Бизнес Бэй',         office:'office_central'},
+    {lbl:'JVC / JVT',          office:'office_north'},
+    {lbl:'Другой район',       office:'office_central'},
+  ],
+  en:[
+    {lbl:'Downtown / DIFC',   office:'office_central'},
+    {lbl:'Deira / Bur Dubai', office:'office_central'},
+    {lbl:'Marina / JBR',      office:'office_north'},
+    {lbl:'JLT / Jumeirah',    office:'office_north'},
+    {lbl:'Business Bay',      office:'office_central'},
+    {lbl:'JVC / JVT',         office:'office_north'},
+    {lbl:'Other area',        office:'office_central'},
+  ],
+};
+const TYPES={
+  ru:[
+    {id:'home',  icon:'🏠',lbl:'Дом / Вилла',fields:[
+      {k:'villa',   l:'ВИЛЛА / ДОМ',       p:'Вилла 54  или  Mimosa Cluster, Villa 63',req:true},
+      {k:'street',  l:'УЛИЦА / ОРИЕНТИР',   p:'Jumeirah St, рядом с парком',            req:false},
+    ]},
+    {id:'apt',   icon:'🏢',lbl:'Квартира',fields:[
+      {k:'complex', l:'ЖК / ЗДАНИЕ',        p:'Marina Heights',                         req:true},
+      {k:'apt',     l:'НОМЕР КВАРТИРЫ',     p:'702',                                    req:true},
+      {k:'floor',   l:'ЭТАЖ',              p:'7',                                      req:false},
+      {k:'entrance',l:'ПОДЪЕЗД / ВХОД',    p:'B',                                      req:false},
+    ]},
+    {id:'office',icon:'💼',lbl:'Офис',fields:[
+      {k:'building',l:'БЦ / ЗДАНИЕ',        p:'DIFC Gate Building',                     req:true},
+      {k:'floor',   l:'ЭТАЖ',              p:'12',                                     req:false},
+      {k:'room',    l:'ОФИС',              p:'305',                                    req:false},
+    ]},
+    {id:'other', icon:'📌',lbl:'Другое',fields:[
+      {k:'details', l:'ОПИСАНИЕ / ОРИЕНТИР',p:'Любые детали...',                        req:true},
+    ]},
+  ],
+  en:[
+    {id:'home',  icon:'🏠',lbl:'House / Villa',fields:[
+      {k:'villa',   l:'VILLA / HOUSE',      p:'Villa 54  or  Mimosa Cluster, Villa 63', req:true},
+      {k:'street',  l:'STREET / LANDMARK',  p:'Jumeirah St, near the park',             req:false},
+    ]},
+    {id:'apt',   icon:'🏢',lbl:'Apartment',fields:[
+      {k:'complex', l:'BUILDING / COMPLEX', p:'Marina Heights',                         req:true},
+      {k:'apt',     l:'APARTMENT NO.',      p:'702',                                    req:true},
+      {k:'floor',   l:'FLOOR',             p:'7',                                      req:false},
+      {k:'entrance',l:'ENTRANCE / GATE',   p:'B',                                      req:false},
+    ]},
+    {id:'office',icon:'💼',lbl:'Office',fields:[
+      {k:'building',l:'BUILDING / TOWER',   p:'DIFC Gate Building',                     req:true},
+      {k:'floor',   l:'FLOOR',             p:'12',                                     req:false},
+      {k:'room',    l:'OFFICE / UNIT',     p:'305',                                    req:false},
+    ]},
+    {id:'other', icon:'📌',lbl:'Other',fields:[
+      {k:'details', l:'DESCRIPTION',        p:'Any details, landmarks...',              req:true},
+    ]},
+  ],
+};
 
-function haversine(a,b,c,d){
-  const R=6371,dl=(c-a)*Math.PI/180,dm=(d-b)*Math.PI/180;
-  const e=Math.sin(dl/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dm/2)**2;
-  return R*2*Math.atan2(Math.sqrt(e),Math.sqrt(1-e));
+function hav(a,b,c,d){const R=6371,dl=(c-a)*Math.PI/180,dm=(d-b)*Math.PI/180,e=Math.sin(dl/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dm/2)**2;return R*2*Math.atan2(Math.sqrt(e),Math.sqrt(1-e));}
+function nearestOffice(lat,lon){return OFFICES.reduce((b,o)=>{const d=hav(lat,lon,o.lat,o.lon);return(!b||d<b._d)?{...o,_d:d}:b;},null);}
+
+// ── CATALOG ───────────────────────────────────────────────────────────────────
+const CATALOG_FALLBACK=[{"id": "p1", "cat": "Водка", "catE": "Vodka", "name": "Absolut 1 ltr", "nameE": "Absolut 1 ltr", "price": 280, "stock": true, "isNew": false, "img": "https://raw.githubusercontent.com/frubo69/Ambar_Pictures/refs/heads/main/photo_2026-02-25%2023.48.27.jpeg", "desc": "Шведская водка с чистым, мягким вкусом и лёгкими зерновыми нотами.", "descE": "Swedish vodka with a clean, smooth profile and subtle grain notes."}, {"id": "p2", "cat": "Водка", "catE": "Vodka", "name": "Stolichnaya 1 ltr", "nameE": "Stolichnaya 1 ltr", "price": 230, "stock": true, "isNew": false, "img": "https://raw.githubusercontent.com/frubo69/Ambar_Pictures/refs/heads/main/photo_2026-02-25%2023.48.40.jpeg", "desc": "Классическая водка в русском стиле: мягкая, нейтральная и очень универсальная.", "descE": "Classic Russian-style vodka: smooth, neutral and highly versatile."}, {"id": "p3", "cat": "Водка", "catE": "Vodka", "name": "Russian Standard 1 ltr", "nameE": "Russian Standard 1 ltr", "price": 260, "stock": true, "isNew": false, "img": "", "desc": "Премиальная русская водка с холодной чистотой и аккуратным, сухим финишем.", "descE": "Premium Russian vodka with icy clarity and a crisp, dry finish."}, {"id": "p4", "cat": "Водка", "catE": "Vodka", "name": "Skyy Vodka 1 ltr", "nameE": "Skyy Vodka 1 ltr", "price": 320, "stock": true, "isNew": false, "img": "", "desc": "Американская водка с подчёркнутой мягкостью — идеально для коктейлей.", "descE": "American vodka known for extra smoothness—ideal for cocktails."}, {"id": "p5", "cat": "Водка", "catE": "Vodka", "name": "Smirnoff Vodka 1 ltr", "nameE": "Smirnoff Vodka 1 ltr", "price": 350, "stock": true, "isNew": false, "img": "", "desc": "Лёгкая и сбалансированная водка с чистым финишем для миксов и шотов.", "descE": "Light, well-balanced vodka with a clean finish for mixes and shots."}, {"id": "p6", "cat": "Водка", "catE": "Vodka", "name": "Beluga 0.7 ltr", "nameE": "Beluga 0.7 ltr", "price": 140, "stock": false, "isNew": false, "img": "", "desc": "Элитная водка с бархатистой текстурой и деликатными солодовыми нюансами.", "descE": "Elite vodka with a velvety texture and delicate malt nuances."}, {"id": "p7", "cat": "Водка", "catE": "Vodka", "name": "Grey Goose 1 ltr", "nameE": "Grey Goose 1 ltr", "price": 160, "stock": true, "isNew": false, "img": "", "desc": "Французская премиум‑водка с шелковистой текстурой и мягкой сладостью зерна.", "descE": "French premium vodka with a silky texture and gentle grain sweetness."}, {"id": "p8", "cat": "Водка", "catE": "Vodka", "name": "Belvedere 1 ltr", "nameE": "Belvedere 1 ltr", "price": 200, "stock": true, "isNew": false, "img": "", "desc": "Польская ржаная водка с пряными акцентами и долгим, чистым послевкусием.", "descE": "Polish rye vodka with subtle spice and a long, clean finish."}, {"id": "p9", "cat": "Водка", "catE": "Vodka", "name": "Ciroc 1 ltr", "nameE": "Ciroc 1 ltr", "price": 150, "stock": true, "isNew": false, "img": "", "desc": "Французская водка на основе винограда с мягким фруктовым характером.", "descE": "French grape-based vodka with a smooth, lightly fruity character."}, {"id": "p10", "cat": "Виски", "catE": "Whisky", "name": "Red Label 1 ltr", "nameE": "Red Label 1 ltr", "price": 210, "stock": true, "isNew": false, "img": "", "desc": "Знаменитый шотландский купаж с нотами карамели, специй и лёгкого дыма.", "descE": "Iconic Scotch blend with caramel, spice and a touch of smoke."}, {"id": "p11", "cat": "Виски", "catE": "Whisky", "name": "Black Label 1 ltr", "nameE": "Black Label 1 ltr", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Шотландский купаж 12-летней выдержки: тёплые специи, ваниль и лёгкий дым.", "descE": "Aged 12-year Scotch blend with warm spice, vanilla and gentle smoke."}, {"id": "p12", "cat": "Виски", "catE": "Whisky", "name": "Jack Daniels 1 ltr", "nameE": "Jack Daniels 1 ltr", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Легендарный теннессийский виски, смягчённый угольной фильтрацией, с нотами ванили и дуба.", "descE": "Legendary Tennessee whiskey, charcoal mellowed, with vanilla and oak notes."}, {"id": "p13", "cat": "Виски", "catE": "Whisky", "name": "Chivas Regal 12Y 1 ltr", "nameE": "Chivas Regal 12Y 1 ltr", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Классический 12-летний купаж: мёд, спелые яблоки и сливочная мягкость.", "descE": "Classic 12-year blend with honey, ripe apple and creamy smoothness."}, {"id": "p14", "cat": "Виски", "catE": "Whisky", "name": "Jameson 1 ltr", "nameE": "Jameson 1 ltr", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Мягкий ирландский виски тройной дистилляции с лёгкими цветочными и ореховыми нотами.", "descE": "Smooth triple-distilled Irish whiskey with light floral and nutty notes."}, {"id": "p15", "cat": "Виски", "catE": "Whisky", "name": "Ballantines Finest 1 ltr", "nameE": "Ballantines Finest 1 ltr", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Лёгкий и дружелюбный скотч‑бленд с ванилью, мёдом и мягким дымком.", "descE": "Easy-drinking Scotch blend with vanilla, honey and a soft hint of smoke."}, {"id": "p16", "cat": "Виски", "catE": "Whisky", "name": "Double Black 1 ltr", "nameE": "Double Black 1 ltr", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Более насыщенный и дымный стиль: обжаренный дуб, специи и тёмный шоколад.", "descE": "Richer, smokier style with toasted oak, spice and dark chocolate."}, {"id": "p17", "cat": "Виски", "catE": "Whisky", "name": "Gold Label 1 ltr", "nameE": "Gold Label 1 ltr", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Элегантный купаж с кремовой текстурой, мёдом и нотами сухофруктов.", "descE": "Elegant blend with a creamy texture, honey and dried-fruit notes."}, {"id": "p18", "cat": "Виски", "catE": "Whisky", "name": "Chivas Regal 18Y 1 ltr", "nameE": "Chivas Regal 18Y 1 ltr", "price": 100, "stock": true, "isNew": false, "img": "", "desc": "Премиальный 18-летний купаж: сухофрукты, тёмный шоколад и мягкий дуб.", "descE": "Premium 18-year blend with dried fruit, dark chocolate and soft oak."}, {"id": "p19", "cat": "Виски", "catE": "Whisky", "name": "Jack Daniels Honey 1 ltr", "nameE": "Jack Daniels Honey 1 ltr", "price": 200, "stock": true, "isNew": false, "img": "", "desc": "Теннессийский виски с натуральным мёдом: сладкий, мягкий и ароматный.", "descE": "Tennessee whiskey with real honey—sweet, smooth and aromatic."}, {"id": "p20", "cat": "Виски", "catE": "Whisky", "name": "Gentleman Jack 1 ltr", "nameE": "Gentleman Jack 1 ltr", "price": 200, "stock": true, "isNew": false, "img": "", "desc": "Дважды смягчённый теннессийский виски с особенно мягким, округлым вкусом.", "descE": "Double-mellowed Tennessee whiskey with an exceptionally smooth, rounded taste."}, {"id": "p21", "cat": "Виски", "catE": "Whisky", "name": "Blue Label 1 ltr", "nameE": "Blue Label 1 ltr", "price": 250, "stock": true, "isNew": false, "img": "", "desc": "Коллекционный купаж с глубиной: сухофрукты, дым, пряности и долгий финиш.", "descE": "Collectible blend with depth—dried fruit, smoke, spice and a long finish."}, {"id": "p22", "cat": "Виски", "catE": "Whisky", "name": "Chivas Royal Salute 21Y 1 ltr", "nameE": "Chivas Royal Salute 21Y 1 ltr", "price": 350, "stock": true, "isNew": false, "img": "", "desc": "Королевский 21-летний купаж: мёд, фрукты, орехи и благородные древесные ноты.", "descE": "Royal 21-year blend with honey, fruit, nuts and refined oak."}, {"id": "p23", "cat": "Виски", "catE": "Whisky", "name": "J&B 1 ltr", "nameE": "J&B 1 ltr", "price": 400, "stock": true, "isNew": false, "img": "", "desc": "Лёгкий шотландский купаж с нотами цитруса, ванили и свежего зерна.", "descE": "Light Scotch blend with citrus, vanilla and fresh-grain notes."}, {"id": "p24", "cat": "Виски", "catE": "Whisky", "name": "Chivas Regal 25Y 0.7 ltr", "nameE": "Chivas Regal 25Y 0.7 ltr", "price": 250, "stock": true, "isNew": false, "img": "", "desc": "Редкий 25-летний купаж: густые сухофрукты, шоколад и шелковистая текстура.", "descE": "Rare 25-year blend with dense dried fruit, chocolate and a silky texture."}, {"id": "p25", "cat": "Виски", "catE": "Whisky", "name": "Glenfiddich 12Y 1 ltr", "nameE": "Glenfiddich 12Y 1 ltr", "price": 1400, "stock": true, "isNew": false, "img": "", "desc": "Односолодовый виски с яркой грушей, зелёным яблоком и мягкой дубовой ванилью.", "descE": "Single malt with bright pear, green apple and gentle oaky vanilla."}, {"id": "p26", "cat": "Виски", "catE": "Whisky", "name": "Glenfiddich 15Y 1 ltr", "nameE": "Glenfiddich 15Y 1 ltr", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Выдержка в разных бочках дарит ноты мёда, пряностей и спелых фруктов.", "descE": "Multi-cask maturation brings honey, spice and ripe fruit notes."}, {"id": "p27", "cat": "Виски", "catE": "Whisky", "name": "Glenfiddich 18Y 0.75 ltr", "nameE": "Glenfiddich 18Y 0.75 ltr", "price": 300, "stock": true, "isNew": false, "img": "", "desc": "Глубокий односолодовый: сухофрукты, тёмный дуб и аккуратные специи.", "descE": "Deep single malt with dried fruit, dark oak and refined spice."}, {"id": "p28", "cat": "Виски", "catE": "Whisky", "name": "Macallan 12Y 0.7 ltr", "nameE": "Macallan 12Y 0.7 ltr", "price": 400, "stock": true, "isNew": false, "img": "", "desc": "Односолодовый виски с оттенками шери, ванили и мягких специй.", "descE": "Single malt with sherry tones, vanilla and gentle spice."}, {"id": "p29", "cat": "Виски", "catE": "Whisky", "name": "Macallan 15Y 0.7 ltr", "nameE": "Macallan 15Y 0.7 ltr", "price": 500, "stock": true, "isNew": false, "img": "", "desc": "Богатый профиль: сухофрукты, апельсиновая цедра и тёплый дуб.", "descE": "Rich profile with dried fruit, orange peel and warm oak."}, {"id": "p30", "cat": "Виски", "catE": "Whisky", "name": "Macallan 18Y 0.75 ltr", "nameE": "Macallan 18Y 0.75 ltr", "price": 150, "stock": true, "isNew": false, "img": "", "desc": "Премиальный односолодовый с глубокой шери‑сладостью и долгим пряным финишем.", "descE": "Premium single malt with deep sherry sweetness and a long spicy finish."}, {"id": "p31", "cat": "Пиво", "catE": "Beer", "name": "Heineken 0.33 can – 12 pcs", "nameE": "Heineken 0.33 can – 12 pcs", "price": 150, "stock": true, "isNew": false, "img": "", "desc": "Нидерландский лагер с хрустящей свежестью и лёгкой хмелевой горчинкой. Упаковка 12 шт.", "descE": "Dutch lager with crisp freshness and a light hoppy bitterness. Pack of 12."}, {"id": "p32", "cat": "Пиво", "catE": "Beer", "name": "Heineken 0.33 can – 24 pcs", "nameE": "Heineken 0.33 can – 24 pcs", "price": 200, "stock": true, "isNew": false, "img": "", "desc": "Нидерландский лагер с хрустящей свежестью и лёгкой хмелевой горчинкой. Упаковка 24 шт.", "descE": "Dutch lager with crisp freshness and a light hoppy bitterness. Pack of 24."}, {"id": "p33", "cat": "Пиво", "catE": "Beer", "name": "Budweiser 0.33 can – 12 pcs", "nameE": "Budweiser 0.33 can – 12 pcs", "price": 1100, "stock": true, "isNew": false, "img": "", "desc": "Американский лагер с чистым, мягким вкусом и лёгкой сладостью солода. Упаковка 12 шт.", "descE": "American lager with a clean, smooth taste and light malt sweetness. Pack of 12."}, {"id": "p34", "cat": "Пиво", "catE": "Beer", "name": "Budweiser 0.33 can – 24 pcs", "nameE": "Budweiser 0.33 can – 24 pcs", "price": 500, "stock": true, "isNew": false, "img": "", "desc": "Американский лагер с чистым, мягким вкусом и лёгкой сладостью солода. Упаковка 24 шт.", "descE": "American lager with a clean, smooth taste and light malt sweetness. Pack of 24."}, {"id": "p35", "cat": "Пиво", "catE": "Beer", "name": "Carlsberg 0.5 can – 12 pcs", "nameE": "Carlsberg 0.5 can – 12 pcs", "price": 750, "stock": true, "isNew": false, "img": "", "desc": "Датский лагер со сбалансированным солодовым телом и сухим финишем. Упаковка 12 шт.", "descE": "Danish lager with balanced malt body and a dry finish. Pack of 12."}, {"id": "p36", "cat": "Пиво", "catE": "Beer", "name": "Carlsberg 0.5 can – 24 pcs", "nameE": "Carlsberg 0.5 can – 24 pcs", "price": 2000, "stock": true, "isNew": false, "img": "", "desc": "Датский лагер со сбалансированным солодовым телом и сухим финишем. Упаковка 24 шт.", "descE": "Danish lager with balanced malt body and a dry finish. Pack of 24."}, {"id": "p37", "cat": "Пиво", "catE": "Beer", "name": "Red Horse 0.5 can – 12 pcs", "nameE": "Red Horse 0.5 can – 12 pcs", "price": 350, "stock": true, "isNew": false, "img": "", "desc": "Филиппинское крепкое пиво с насыщенным солодовым вкусом и выраженным характером. Упаковка 12 шт.", "descE": "Filipino strong beer with bold malt flavor and a distinctive character. Pack of 12."}, {"id": "p38", "cat": "Пиво", "catE": "Beer", "name": "Red Horse 0.5 can – 24 pcs", "nameE": "Red Horse 0.5 can – 24 pcs", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Филиппинское крепкое пиво с насыщенным солодовым вкусом и выраженным характером. Упаковка 24 шт.", "descE": "Filipino strong beer with bold malt flavor and a distinctive character. Pack of 24."}, {"id": "p39", "cat": "Пиво", "catE": "Beer", "name": "Stella Artois 0.33 can – 12 pcs", "nameE": "Stella Artois 0.33 can – 12 pcs", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Бельгийский лагер с благородной горчинкой и аккуратным зерновым ароматом. Упаковка 12 шт.", "descE": "Belgian lager with a refined bitterness and clean grain aroma. Pack of 12."}, {"id": "p40", "cat": "Пиво", "catE": "Beer", "name": "Stella Artois 0.33 can – 24 pcs", "nameE": "Stella Artois 0.33 can – 24 pcs", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Бельгийский лагер с благородной горчинкой и аккуратным зерновым ароматом. Упаковка 24 шт.", "descE": "Belgian lager with a refined bitterness and clean grain aroma. Pack of 24."}, {"id": "p41", "cat": "Пиво", "catE": "Beer", "name": "Amstel Light 0.33 can – 12 pcs", "nameE": "Amstel Light 0.33 can – 12 pcs", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Лёгкий лагер с освежающим вкусом и пониженной калорийностью. Упаковка 12 шт.", "descE": "Light lager with a refreshing taste and reduced calories. Pack of 12."}, {"id": "p42", "cat": "Пиво", "catE": "Beer", "name": "Amstel Light 0.33 can – 24 pcs", "nameE": "Amstel Light 0.33 can – 24 pcs", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Лёгкий лагер с освежающим вкусом и пониженной калорийностью. Упаковка 24 шт.", "descE": "Light lager with a refreshing taste and reduced calories. Pack of 24."}, {"id": "p43", "cat": "Пиво", "catE": "Beer", "name": "Guinness 0.44 can – 12 pcs", "nameE": "Guinness 0.44 can – 12 pcs", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Ирландский стаут с кремовой пеной и нотами кофе, какао и поджаренного солода. Упаковка 12 шт.", "descE": "Irish stout with a creamy head and notes of coffee, cocoa and roasted malt. Pack of 12."}, {"id": "p44", "cat": "Пиво", "catE": "Beer", "name": "Guinness 0.44 can – 24 pcs", "nameE": "Guinness 0.44 can – 24 pcs", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Ирландский стаут с кремовой пеной и нотами кофе, какао и поджаренного солода. Упаковка 24 шт.", "descE": "Irish stout with a creamy head and notes of coffee, cocoa and roasted malt. Pack of 24."}, {"id": "p45", "cat": "Пиво", "catE": "Beer", "name": "XXL Vodka 0.25 can – 12 pcs", "nameE": "XXL Vodka 0.25 can – 12 pcs", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Готовый напиток на основе водки: яркий, сладковатый и удобный для вечеринок. Упаковка 12 шт.", "descE": "Ready-to-drink vodka mix: bold, slightly sweet and party-friendly. Pack of 12."}, {"id": "p46", "cat": "Пиво", "catE": "Beer", "name": "XXL Vodka 0.25 can – 24 pcs", "nameE": "XXL Vodka 0.25 can – 24 pcs", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Готовый напиток на основе водки: яркий, сладковатый и удобный для вечеринок. Упаковка 24 шт.", "descE": "Ready-to-drink vodka mix: bold, slightly sweet and party-friendly. Pack of 24."}, {"id": "p47", "cat": "Пиво", "catE": "Beer", "name": "Asahi Super Dry 0.33 bottle – 12 pcs", "nameE": "Asahi Super Dry 0.33 bottle – 12 pcs", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Японский лагер в стиле «super dry»: чистый, сухой и очень освежающий. Упаковка 12 шт.", "descE": "Japanese 'super dry' lager: clean, dry and highly refreshing. Pack of 12."}, {"id": "p48", "cat": "Пиво", "catE": "Beer", "name": "Asahi Super Dry 0.33 bottle – 24 pcs", "nameE": "Asahi Super Dry 0.33 bottle – 24 pcs", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Японский лагер в стиле «super dry»: чистый, сухой и очень освежающий. Упаковка 24 шт.", "descE": "Japanese 'super dry' lager: clean, dry and highly refreshing. Pack of 24."}, {"id": "p49", "cat": "Пиво", "catE": "Beer", "name": "Hoegaarden 0.33 bottle – 12 pcs", "nameE": "Hoegaarden 0.33 bottle – 12 pcs", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Бельгийское пшеничное нефильтрованное пиво с апельсином и кориандром. Упаковка 12 шт.", "descE": "Belgian unfiltered wheat beer with orange peel and coriander. Pack of 12."}, {"id": "p50", "cat": "Пиво", "catE": "Beer", "name": "Hoegaarden 0.33 bottle – 24 pcs", "nameE": "Hoegaarden 0.33 bottle – 24 pcs", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Бельгийское пшеничное нефильтрованное пиво с апельсином и кориандром. Упаковка 24 шт.", "descE": "Belgian unfiltered wheat beer with orange peel and coriander. Pack of 24."}, {"id": "p51", "cat": "Пиво", "catE": "Beer", "name": "Corona Extra 0.355 bottle – 12 pcs", "nameE": "Corona Extra 0.355 bottle – 12 pcs", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Мексиканский светлый лагер — лучше всего с долькой лайма. Упаковка 12 шт.", "descE": "Mexican pale lager—best enjoyed with a wedge of lime. Pack of 12."}, {"id": "p52", "cat": "Пиво", "catE": "Beer", "name": "Corona Extra 0.355 bottle – 24 pcs", "nameE": "Corona Extra 0.355 bottle – 24 pcs", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Мексиканский светлый лагер — лучше всего с долькой лайма. Упаковка 24 шт.", "descE": "Mexican pale lager—best enjoyed with a wedge of lime. Pack of 24."}, {"id": "p53", "cat": "Пиво", "catE": "Beer", "name": "Peroni Nastro Azzurro 0.33 bottle – 12 pcs", "nameE": "Peroni Nastro Azzurro 0.33 bottle – 12 pcs", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Итальянский лагер с лёгкими цитрусовыми нотами и сухим, чистым послевкусием. Упаковка 12 шт.", "descE": "Italian lager with light citrus notes and a dry, clean finish. Pack of 12."}, {"id": "p54", "cat": "Пиво", "catE": "Beer", "name": "Peroni Nastro Azzurro 0.33 bottle – 24 pcs", "nameE": "Peroni Nastro Azzurro 0.33 bottle – 24 pcs", "price": 100, "stock": true, "isNew": false, "img": "", "desc": "Итальянский лагер с лёгкими цитрусовыми нотами и сухим, чистым послевкусием. Упаковка 24 шт.", "descE": "Italian lager with light citrus notes and a dry, clean finish. Pack of 24."}, {"id": "p55", "cat": "Пиво", "catE": "Beer", "name": "Smirnoff Ice 0.275 bottle – 12 pcs", "nameE": "Smirnoff Ice 0.275 bottle – 12 pcs", "price": 100, "stock": true, "isNew": false, "img": "", "desc": "Слабоалкогольный микс со сладко‑цитрусовым вкусом, подаётся хорошо охлаждённым. Упаковка 12 шт.", "descE": "Light alcopop with a sweet citrus taste, best served well chilled. Pack of 12."}, {"id": "p56", "cat": "Пиво", "catE": "Beer", "name": "Smirnoff Ice 0.275 bottle – 24 pcs", "nameE": "Smirnoff Ice 0.275 bottle – 24 pcs", "price": 150, "stock": true, "isNew": false, "img": "", "desc": "Слабоалкогольный микс со сладко‑цитрусовым вкусом, подаётся хорошо охлаждённым. Упаковка 24 шт.", "descE": "Light alcopop with a sweet citrus taste, best served well chilled. Pack of 24."}, {"id": "p57", "cat": "Пиво", "catE": "Beer", "name": "Bacardi Breezer Melon 0.275 bottle – 12 pcs", "nameE": "Bacardi Breezer Melon 0.275 bottle – 12 pcs", "price": 150, "stock": true, "isNew": false, "img": "", "desc": "Фруктовый слабоалкогольный микс со вкусом дыни — лёгкий и освежающий. Упаковка 12 шт.", "descE": "Fruity alcopop with melon flavor—light and refreshing. Pack of 12."}, {"id": "p58", "cat": "Пиво", "catE": "Beer", "name": "Bacardi Breezer Melon 0.275 bottle – 24 pcs", "nameE": "Bacardi Breezer Melon 0.275 bottle – 24 pcs", "price": 150, "stock": true, "isNew": false, "img": "", "desc": "Фруктовый слабоалкогольный микс со вкусом дыни — лёгкий и освежающий. Упаковка 24 шт.", "descE": "Fruity alcopop with melon flavor—light and refreshing. Pack of 24."}, {"id": "p59", "cat": "Пиво", "catE": "Beer", "name": "Heineken 0.33 bottle – 12 pcs", "nameE": "Heineken 0.33 bottle – 12 pcs", "price": 100, "stock": true, "isNew": false, "img": "", "desc": "Нидерландский лагер с хрустящей свежестью и лёгкой хмелевой горчинкой. Упаковка 12 шт. (2)", "descE": "Dutch lager with crisp freshness and a light hoppy bitterness. Pack of 12. (2)"}, {"id": "p60", "cat": "Пиво", "catE": "Beer", "name": "Heineken 0.33 bottle – 24 pcs", "nameE": "Heineken 0.33 bottle – 24 pcs", "price": 100, "stock": true, "isNew": false, "img": "", "desc": "Нидерландский лагер с хрустящей свежестью и лёгкой хмелевой горчинкой. Упаковка 24 шт. (2)", "descE": "Dutch lager with crisp freshness and a light hoppy bitterness. Pack of 24. (2)"}, {"id": "p61", "cat": "Пиво", "catE": "Beer", "name": "Budweiser 0.33 bottle – 12 pcs", "nameE": "Budweiser 0.33 bottle – 12 pcs", "price": 250, "stock": true, "isNew": false, "img": "", "desc": "Американский лагер с чистым, мягким вкусом и лёгкой сладостью солода. Упаковка 12 шт. (2)", "descE": "American lager with a clean, smooth taste and light malt sweetness. Pack of 12. (2)"}, {"id": "p62", "cat": "Пиво", "catE": "Beer", "name": "Budweiser 0.33 bottle – 24 pcs", "nameE": "Budweiser 0.33 bottle – 24 pcs", "price": 150, "stock": true, "isNew": false, "img": "", "desc": "Американский лагер с чистым, мягким вкусом и лёгкой сладостью солода. Упаковка 24 шт. (2)", "descE": "American lager with a clean, smooth taste and light malt sweetness. Pack of 24. (2)"}, {"id": "p63", "cat": "Пиво", "catE": "Beer", "name": "Stella Artois 0.33 bottle – 12 pcs", "nameE": "Stella Artois 0.33 bottle – 12 pcs", "price": 200, "stock": true, "isNew": false, "img": "", "desc": "Бельгийский лагер с благородной горчинкой и аккуратным зерновым ароматом. Упаковка 12 шт. (2)", "descE": "Belgian lager with a refined bitterness and clean grain aroma. Pack of 12. (2)"}, {"id": "p64", "cat": "Пиво", "catE": "Beer", "name": "Stella Artois 0.33 bottle – 24 pcs", "nameE": "Stella Artois 0.33 bottle – 24 pcs", "price": 350, "stock": true, "isNew": false, "img": "", "desc": "Бельгийский лагер с благородной горчинкой и аккуратным зерновым ароматом. Упаковка 24 шт. (2)", "descE": "Belgian lager with a refined bitterness and clean grain aroma. Pack of 24. (2)"}, {"id": "p65", "cat": "Ром", "catE": "Rum", "name": "Bacardi White 1 ltr", "nameE": "Bacardi White 1 ltr", "price": 250, "stock": true, "isNew": false, "img": "", "desc": "Лёгкий белый ром для коктейлей: чистый вкус и сухой финиш.", "descE": "Light white rum for cocktails with a clean taste and dry finish."}, {"id": "p66", "cat": "Ром", "catE": "Rum", "name": "Bacardi Black 1 ltr", "nameE": "Bacardi Black 1 ltr", "price": 300, "stock": true, "isNew": false, "img": "", "desc": "Тёмный ром с насыщенными нотами карамели, дуба и лёгкого дыма.", "descE": "Dark rum with rich caramel, oak and a faint smoky touch."}, {"id": "p67", "cat": "Ром", "catE": "Rum", "name": "Bacardi Gold 1 ltr", "nameE": "Bacardi Gold 1 ltr", "price": 250, "stock": true, "isNew": false, "img": "", "desc": "Золотой ром средней выдержки с мягкой ванилью и карамельным оттенком.", "descE": "Medium-aged golden rum with soft vanilla and caramel notes."}, {"id": "p68", "cat": "Ром", "catE": "Rum", "name": "Captain Morgan Black 1 ltr", "nameE": "Captain Morgan Black 1 ltr", "price": 100, "stock": true, "isNew": false, "img": "", "desc": "Тёмный ром с пряным характером: карамель, тёплые специи и оттенки дуба.", "descE": "Dark rum with a spicy profile—caramel, warm spices and oak notes."}, {"id": "p69", "cat": "Ром", "catE": "Rum", "name": "Captain Morgan Gold 1 ltr", "nameE": "Captain Morgan Gold 1 ltr", "price": 100, "stock": true, "isNew": false, "img": "", "desc": "Золотой ром со сбалансированной сладостью, ванилью и мягкими древесными нотами.", "descE": "Golden rum with balanced sweetness, vanilla and gentle woody notes."}, {"id": "p70", "cat": "Ром", "catE": "Rum", "name": "Malibu 1 ltr", "nameE": "Malibu 1 ltr", "price": 200, "stock": true, "isNew": false, "img": "", "desc": "Карибский ромовый ликёр с натуральным кокосовым вкусом для тропических коктейлей.", "descE": "Caribbean rum liqueur with natural coconut flavor for tropical cocktails."}, {"id": "p71", "cat": "Вермут", "catE": "Vermouth", "name": "Martini Bianco 1 ltr", "nameE": "Martini Bianco 1 ltr", "price": 300, "stock": true, "isNew": false, "img": "", "desc": "Качественный напиток с гармоничным вкусом и характерным ароматом.", "descE": "A quality drink with a balanced taste and distinctive aroma."}, {"id": "p72", "cat": "Джин", "catE": "Gin", "name": "Gordon's 1 ltr", "nameE": "Gordon's 1 ltr", "price": 350, "stock": true, "isNew": false, "img": "", "desc": "Классический лондонский сухой джин с можжевельником и цитрусом.", "descE": "Classic London Dry Gin with juniper and citrus."}, {"id": "p73", "cat": "Джин", "catE": "Gin", "name": "Bombay Sapphire 1 ltr", "nameE": "Bombay Sapphire 1 ltr", "price": 350, "stock": true, "isNew": false, "img": "", "desc": "Сухой джин с ярким можжевельником и цитрусовыми оттенками из ботаникалов.", "descE": "Dry gin with bold juniper and citrus tones from classic botanicals."}, {"id": "p74", "cat": "Джин", "catE": "Gin", "name": "Hendrick's 1 ltr", "nameE": "Hendrick's 1 ltr", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Шотландский джин с фирменными нотами огурца и розы — идеально с тоником.", "descE": "Scottish gin with signature cucumber and rose notes—perfect with tonic."}, {"id": "p75", "cat": "Джин", "catE": "Gin", "name": "Gordon Pink 0.7 ltr", "nameE": "Gordon Pink 0.7 ltr", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Розовый джин с ягодным акцентом и лёгкой сладостью для освежающих миксов.", "descE": "Pink gin with a berry-forward note and light sweetness for refreshing mixes."}, {"id": "p76", "cat": "Джин", "catE": "Gin", "name": "Tanqueray 1 ltr", "nameE": "Tanqueray 1 ltr", "price": 1500, "stock": true, "isNew": false, "img": "", "desc": "Премиальный лондонский джин с выразительным можжевельником и сухим финишем.", "descE": "Premium London gin with pronounced juniper and a dry finish."}, {"id": "p77", "cat": "Джин", "catE": "Gin", "name": "Monkey 47 0.5 ltr", "nameE": "Monkey 47 0.5 ltr", "price": 1700, "stock": true, "isNew": false, "img": "", "desc": "Немецкий джин из 47 ботаникалов со сложным ароматом трав и цитруса.", "descE": "German gin crafted from 47 botanicals with complex herbal and citrus aroma."}, {"id": "p78", "cat": "Джин", "catE": "Gin", "name": "Malfy Con Arancia 0.7 ltr", "nameE": "Malfy Con Arancia 0.7 ltr", "price": 450, "stock": true, "isNew": false, "img": "", "desc": "Итальянский джин с сицилийской апельсиновой цедрой — яркий и солнечный профиль.", "descE": "Italian gin infused with Sicilian orange peel for a bright, sunny profile."}, {"id": "p79", "cat": "Джин", "catE": "Gin", "name": "Malfy Rosa 0.7 ltr", "nameE": "Malfy Rosa 0.7 ltr", "price": 1600, "stock": true, "isNew": false, "img": "", "desc": "Итальянский розовый джин с грейпфрутом и ревенем — свежий и ароматный.", "descE": "Italian pink gin with grapefruit and rhubarb—fresh and aromatic."}, {"id": "p80", "cat": "Джин", "catE": "Gin", "name": "Drumshanbo Gunpowder 0.7 ltr", "nameE": "Drumshanbo Gunpowder 0.7 ltr", "price": 400, "stock": true, "isNew": false, "img": "", "desc": "Ирландский джин с нотами «gunpowder» чая, цитруса и специй — необычный и свежий.", "descE": "Irish gin with gunpowder tea, citrus and spice notes—distinctive and fresh."}, {"id": "p81", "cat": "Текила", "catE": "Tequila", "name": "Jose Cuervo Silver 1 ltr", "nameE": "Jose Cuervo Silver 1 ltr", "price": 150, "stock": true, "isNew": false, "img": "", "desc": "Классическая серебряная текила: чистый агавовый вкус и свежий, сухой финиш.", "descE": "Classic silver tequila with pure agave flavor and a crisp, dry finish."}, {"id": "p82", "cat": "Текила", "catE": "Tequila", "name": "Jose Cuervo Gold 1 ltr", "nameE": "Jose Cuervo Gold 1 ltr", "price": 150, "stock": true, "isNew": false, "img": "", "desc": "Золотая текила с мягкой сладостью, карамелью и лёгкими древесными нотами.", "descE": "Gold tequila with gentle sweetness, caramel and light woody notes."}, {"id": "p83", "cat": "Текила", "catE": "Tequila", "name": "Patron XO Cafe 0.75 ltr", "nameE": "Patron XO Cafe 0.75 ltr", "price": 200, "stock": true, "isNew": false, "img": "", "desc": "Кофейный ликёр на основе текилы с насыщенным эспрессо‑вкусом и лёгкой горчинкой.", "descE": "Tequila-based coffee liqueur with rich espresso flavor and a gentle bitterness."}, {"id": "p84", "cat": "Текила", "catE": "Tequila", "name": "Patron Silver 0.75 ltr", "nameE": "Patron Silver 0.75 ltr", "price": 250, "stock": true, "isNew": false, "img": "", "desc": "Премиальная бланко‑текила 100% агавы: свежая, цитрусовая и перечная.", "descE": "Premium 100% agave blanco tequila: fresh, citrusy and peppery."}, {"id": "p85", "cat": "Текила", "catE": "Tequila", "name": "Patron Gold 0.75 ltr", "nameE": "Patron Gold 0.75 ltr", "price": 150, "stock": true, "isNew": false, "img": "", "desc": "Выдержанная текила с округлым вкусом, ванилью и тёплыми дубовыми акцентами.", "descE": "Aged tequila with a rounded taste, vanilla and warm oak accents."}, {"id": "p86", "cat": "Текила", "catE": "Tequila", "name": "Don Julio Blanco 70/75cl", "nameE": "Don Julio Blanco 70/75cl", "price": 100, "stock": true, "isNew": false, "img": "", "desc": "Премиальная бланко‑текила: чистая агава, цитрус и мягкий перечный финиш.", "descE": "Premium blanco tequila: clean agave, citrus and a soft peppery finish."}, {"id": "p87", "cat": "Текила", "catE": "Tequila", "name": "Don Julio Reposado 70/75cl", "nameE": "Don Julio Reposado 70/75cl", "price": 150, "stock": true, "isNew": false, "img": "", "desc": "Репосадо‑текила с нотами ванили, карамели и аккуратного дуба после выдержки.", "descE": "Reposado tequila with vanilla, caramel and gentle oak from maturation."}, {"id": "p88", "cat": "Текила", "catE": "Tequila", "name": "Don Julio Anejo 70/75cl", "nameE": "Don Julio Anejo 70/75cl", "price": 300, "stock": true, "isNew": false, "img": "", "desc": "Аньехо‑текила с глубокой карамелью, дубом и тёплыми пряностями в послевкусии.", "descE": "Añejo tequila with deep caramel, oak and warm spice on the finish."}, {"id": "p89", "cat": "Текила", "catE": "Tequila", "name": "Don Julio 1942 70/75cl", "nameE": "Don Julio 1942 70/75cl", "price": 400, "stock": true, "isNew": false, "img": "", "desc": "Ультрапремиальная аньехо‑текила: ваниль, тостированный дуб и долгий шёлковый финиш.", "descE": "Ultra-premium añejo: vanilla, toasted oak and a long silky finish."}, {"id": "p90", "cat": "Текила", "catE": "Tequila", "name": "Clase Azul Reposado 70/75cl", "nameE": "Clase Azul Reposado 70/75cl", "price": 500, "stock": true, "isNew": false, "img": "", "desc": "Иконная репосадо‑текила с бархатистой сладостью, ванилью и богатым дубовым профилем.", "descE": "Iconic reposado tequila with velvety sweetness, vanilla and rich oak character."}, {"id": "p91", "cat": "Коньяк", "catE": "Cognac", "name": "Hennessy VS 1 ltr", "nameE": "Hennessy VS 1 ltr", "price": 450, "stock": true, "isNew": false, "img": "", "desc": "Классический VS с яркими фруктовыми нотами и лёгкой древесной пряностью.", "descE": "Classic VS with lively fruit notes and a touch of woody spice."}, {"id": "p92", "cat": "Коньяк", "catE": "Cognac", "name": "Hennessy VSOP 1 ltr", "nameE": "Hennessy VSOP 1 ltr", "price": 1500, "stock": true, "isNew": false, "img": "", "desc": "Коньяк VSOP с гармонией дуба и фруктов: ваниль, специи и мягкое тепло.", "descE": "VSOP cognac balancing oak and fruit with vanilla, spice and gentle warmth."}, {"id": "p93", "cat": "Коньяк", "catE": "Cognac", "name": "Hennessy XO 1 ltr", "nameE": "Hennessy XO 1 ltr", "price": 800, "stock": true, "isNew": false, "img": "", "desc": "Выразительный XO: сухофрукты, тёмные специи и длительное бархатное послевкусие.", "descE": "Bold XO with dried fruit, dark spice and a long velvety finish."}, {"id": "p94", "cat": "Коньяк", "catE": "Cognac", "name": "Remy Martin VSOP 1 ltr", "nameE": "Remy Martin VSOP 1 ltr", "price": 150, "stock": true, "isNew": false, "img": "", "desc": "Элегантный VSOP с цветочными и фруктовыми нюансами и мягкой дубовой ванилью.", "descE": "Elegant VSOP with floral-fruity nuances and soft oaky vanilla."}, {"id": "p95", "cat": "Ликёр", "catE": "Liqueur", "name": "Baileys 1 ltr", "nameE": "Baileys 1 ltr", "price": 200, "stock": true, "isNew": false, "img": "", "desc": "Сливочный ирландский ликёр с нотами какао, кофе и мягкого виски.", "descE": "Irish cream liqueur with cocoa, coffee and smooth whiskey notes."}, {"id": "p96", "cat": "Ликёр", "catE": "Liqueur", "name": "Amarula 1 ltr", "nameE": "Amarula 1 ltr", "price": 250, "stock": true, "isNew": false, "img": "", "desc": "Сливочный ликёр из марулы с карамельными и тропическими фруктовыми оттенками.", "descE": "Cream liqueur from marula fruit with caramel and tropical fruit notes."}, {"id": "p97", "cat": "Ликёр", "catE": "Liqueur", "name": "Jagermeister 1 ltr", "nameE": "Jagermeister 1 ltr", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Немецкий травяной ликёр на смеси специй и трав: пряный, насыщенный и согревающий.", "descE": "German herbal liqueur of herbs and spices—spicy, bold and warming."}, {"id": "p98", "cat": "Ликёр", "catE": "Liqueur", "name": "Aperol 1 ltr", "nameE": "Aperol 1 ltr", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Итальянский аперитив с горько‑сладким апельсином и лёгкой травяной свежестью.", "descE": "Italian aperitivo with bittersweet orange and a light herbal freshness."}, {"id": "p99", "cat": "Арак", "catE": "Arak", "name": "Arak Touma 0.75 ltr", "nameE": "Arak Touma 0.75 ltr", "price": 100, "stock": true, "isNew": false, "img": "", "desc": "Ливанский арак с выраженным анисовым ароматом — традиционно подают с водой и льдом.", "descE": "Lebanese arak with pronounced anise aroma—traditionally served with water and ice."}, {"id": "p100", "cat": "Арак", "catE": "Arak", "name": "Efe Raki 1 ltr", "nameE": "Efe Raki 1 ltr", "price": 100, "stock": true, "isNew": false, "img": "", "desc": "Турецкий ракы с насыщенным анисовым вкусом и мягким, согревающим послевкусием.", "descE": "Turkish raki with rich anise flavor and a smooth warming finish."}, {"id": "p101", "cat": "Шампанское", "catE": "Champagne", "name": "Moet Brut 0.75", "nameE": "Moet Brut 0.75", "price": 200, "stock": true, "isNew": false, "img": "", "desc": "Классическое брют‑шампанское: яблоко, цитрус и тонкие дрожжевые оттенки.", "descE": "Classic brut champagne with apple, citrus and subtle yeasty notes."}, {"id": "p102", "cat": "Шампанское", "catE": "Champagne", "name": "Moet Rose 0.75", "nameE": "Moet Rose 0.75", "price": 100, "stock": true, "isNew": false, "img": "", "desc": "Розовое шампанское с нотами клубники, малины и свежих цветов.", "descE": "Rosé champagne with strawberry, raspberry and fresh floral notes."}, {"id": "p103", "cat": "Шампанское", "catE": "Champagne", "name": "Moet Ice 0.75", "nameE": "Moet Ice 0.75", "price": 250, "stock": true, "isNew": false, "img": "", "desc": "Шампанское, созданное для льда: сочные фрукты, мягкая сладость и свежесть.", "descE": "Champagne designed for ice: juicy fruit, gentle sweetness and freshness."}, {"id": "p104", "cat": "Шампанское", "catE": "Champagne", "name": "Veuve Clicquot 0.75", "nameE": "Veuve Clicquot 0.75", "price": 100, "stock": true, "isNew": false, "img": "", "desc": "Знаменитый дом: структурное брют‑шампанское с цитрусом, бриошью и минеральностью.", "descE": "Iconic house: structured brut champagne with citrus, brioche and minerality."}, {"id": "p105", "cat": "Шампанское", "catE": "Champagne", "name": "Ruinart Blanc 0.75", "nameE": "Ruinart Blanc 0.75", "price": 250, "stock": true, "isNew": false, "img": "", "desc": "Элегантный Blanc de Blancs: белые цветы, цитрус и чистая минеральная линия.", "descE": "Elegant Blanc de Blancs with white flowers, citrus and a clean mineral line."}, {"id": "p106", "cat": "Шампанское", "catE": "Champagne", "name": "Dom Perignon 0.75", "nameE": "Dom Perignon 0.75", "price": 200, "stock": true, "isNew": false, "img": "", "desc": "Винтажное шампанское с глубиной: тост, цитрус, миндаль и долгий финиш.", "descE": "Vintage champagne with depth—toast, citrus, almond and a long finish."}, {"id": "p107", "cat": "Просекко", "catE": "Prosecco", "name": "Bottega Prosecco 0.75", "nameE": "Bottega Prosecco 0.75", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Итальянское просекко: свежая груша, белые цветы и лёгкая минеральность.", "descE": "Italian prosecco with fresh pear, white flowers and light minerality."}, {"id": "p108", "cat": "Просекко", "catE": "Prosecco", "name": "Bottega Rose 0.75", "nameE": "Bottega Rose 0.75", "price": 200, "stock": true, "isNew": false, "img": "", "desc": "Розовое просекко с ягодными нотами и мягкой кремовой текстурой пузырьков.", "descE": "Rosé prosecco with berry notes and a softly creamy mousse."}, {"id": "p109", "cat": "Просекко", "catE": "Prosecco", "name": "Bottega Gold 0.75", "nameE": "Bottega Gold 0.75", "price": 100, "stock": true, "isNew": false, "img": "", "desc": "Просекко в культовой золотой бутылке: яблоко, цитрус и цветочная свежесть.", "descE": "Prosecco in the iconic gold bottle with apple, citrus and floral freshness."}, {"id": "p110", "cat": "Просекко", "catE": "Prosecco", "name": "Martini Asti 0.75", "nameE": "Martini Asti 0.75", "price": 200, "stock": true, "isNew": false, "img": "", "desc": "Сладкое игристое Asti: мускат, персик и нежная медовая сладость.", "descE": "Sweet Asti sparkling wine with Muscat, peach and gentle honeyed sweetness."}, {"id": "p111", "cat": "Просекко", "catE": "Prosecco", "name": "Zonin Prosecco 0.75", "nameE": "Zonin Prosecco 0.75", "price": 150, "stock": true, "isNew": false, "img": "", "desc": "Сухое просекко с чистым цветочно‑фруктовым ароматом и освежающим финишем.", "descE": "Dry prosecco with clean floral-fruit aroma and a refreshing finish."}, {"id": "p112", "cat": "Вино", "catE": "Wine", "name": "Jacob Creek Chardonnay 0.75", "nameE": "Jacob Creek Chardonnay 0.75", "price": 150, "stock": true, "isNew": false, "img": "", "desc": "Белое вино Шардоне с нотами тропических фруктов, цитруса и лёгкого дуба.", "descE": "Chardonnay with tropical fruit, citrus notes and a touch of oak."}, {"id": "p113", "cat": "Вино", "catE": "Wine", "name": "Pinot Grigio Cesari 0.75", "nameE": "Pinot Grigio Cesari 0.75", "price": 200, "stock": true, "isNew": false, "img": "", "desc": "Лёгкое Пино Гриджо с зелёным яблоком, грушей и свежей минеральностью.", "descE": "Light Pinot Grigio with green apple, pear and a fresh mineral edge."}, {"id": "p114", "cat": "Вино", "catE": "Wine", "name": "Le Grand Noir Sauvignon Blanc 0.75", "nameE": "Le Grand Noir Sauvignon Blanc 0.75", "price": 200, "stock": true, "isNew": false, "img": "", "desc": "Совиньон Блан с ярким цитрусом, свежей травой и хрустящим финишем.", "descE": "Sauvignon Blanc with bright citrus, fresh herbs and a crisp finish."}, {"id": "p115", "cat": "Вино", "catE": "Wine", "name": "Rimapere Sauvignon Blanc 0.75", "nameE": "Rimapere Sauvignon Blanc 0.75", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Совиньон Блан с ярким цитрусом, свежей травой и хрустящим финишем. (2)", "descE": "Sauvignon Blanc with bright citrus, fresh herbs and a crisp finish. (2)"}, {"id": "p116", "cat": "Вино", "catE": "Wine", "name": "Calvet Sancerre 0.75", "nameE": "Calvet Sancerre 0.75", "price": 100, "stock": true, "isNew": false, "img": "", "desc": "Элегантное белое с минеральностью, цитрусом и чистой кислотностью.", "descE": "Elegant white with minerality, citrus and clean acidity."}, {"id": "p117", "cat": "Вино", "catE": "Wine", "name": "Louis Moreau Chablis 0.75", "nameE": "Louis Moreau Chablis 0.75", "price": 100, "stock": true, "isNew": false, "img": "", "desc": "Элегантное белое с минеральностью, цитрусом и чистой кислотностью. (2)", "descE": "Elegant white with minerality, citrus and clean acidity. (2)"}, {"id": "p118", "cat": "Вино", "catE": "Wine", "name": "Bourgogne Louis Jadot 0.75", "nameE": "Bourgogne Louis Jadot 0.75", "price": 250, "stock": true, "isNew": false, "img": "", "desc": "Вино с гармоничным вкусом и выразительным сортовым характером.", "descE": "A well-balanced wine with a clear varietal character."}, {"id": "p119", "cat": "Вино", "catE": "Wine", "name": "Gavi Di Gavi 0.75", "nameE": "Gavi Di Gavi 0.75", "price": 150, "stock": true, "isNew": false, "img": "", "desc": "Элегантное белое с минеральностью, цитрусом и чистой кислотностью. (3)", "descE": "Elegant white with minerality, citrus and clean acidity. (3)"}, {"id": "p120", "cat": "Вино", "catE": "Wine", "name": "Oyster Bay Sauvignon Blanc 0.75", "nameE": "Oyster Bay Sauvignon Blanc 0.75", "price": 200, "stock": true, "isNew": false, "img": "", "desc": "Совиньон Блан с ярким цитрусом, свежей травой и хрустящим финишем. (3)", "descE": "Sauvignon Blanc with bright citrus, fresh herbs and a crisp finish. (3)"}, {"id": "p121", "cat": "Вино", "catE": "Wine", "name": "Jacob Creek Shiraz 0.75", "nameE": "Jacob Creek Shiraz 0.75", "price": 800, "stock": true, "isNew": false, "img": "", "desc": "Красный Шираз с чёрными ягодами, перцем и тёплыми пряностями.", "descE": "Shiraz with dark berries, black pepper and warm spice."}, {"id": "p122", "cat": "Вино", "catE": "Wine", "name": "Le Grand Noir Merlot 0.75", "nameE": "Le Grand Noir Merlot 0.75", "price": 250, "stock": true, "isNew": false, "img": "", "desc": "Мерло с сочной сливой, вишней и мягкими бархатистыми танинами.", "descE": "Merlot with juicy plum, cherry and soft velvety tannins."}, {"id": "p123", "cat": "Вино", "catE": "Wine", "name": "Castel Barreyres 0.75", "nameE": "Castel Barreyres 0.75", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Вино с гармоничным вкусом и выразительным сортовым характером. (2)", "descE": "A well-balanced wine with a clear varietal character. (2)"}, {"id": "p124", "cat": "Вино", "catE": "Wine", "name": "Chateau Perron 0.75", "nameE": "Chateau Perron 0.75", "price": 100, "stock": true, "isNew": false, "img": "", "desc": "Классическое красное с нотами красных ягод, дуба и благородной структуры.", "descE": "Classic red with red-berry notes, oak and a structured finish."}, {"id": "p125", "cat": "Вино", "catE": "Wine", "name": "Chateau Saint Leon 0.75", "nameE": "Chateau Saint Leon 0.75", "price": 200, "stock": true, "isNew": false, "img": "", "desc": "Классическое красное с нотами красных ягод, дуба и благородной структуры. (2)", "descE": "Classic red with red-berry notes, oak and a structured finish. (2)"}, {"id": "p126", "cat": "Вино", "catE": "Wine", "name": "Campo Viejo Reserva 0.75", "nameE": "Campo Viejo Reserva 0.75", "price": 150, "stock": true, "isNew": false, "img": "", "desc": "Вино с гармоничным вкусом и выразительным сортовым характером. (3)", "descE": "A well-balanced wine with a clear varietal character. (3)"}, {"id": "p127", "cat": "Вино", "catE": "Wine", "name": "Chateau Des Laurets 0.75", "nameE": "Chateau Des Laurets 0.75", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Классическое красное с нотами красных ягод, дуба и благородной структуры. (3)", "descE": "Classic red with red-berry notes, oak and a structured finish. (3)"}, {"id": "p128", "cat": "Вино", "catE": "Wine", "name": "La Celia Malbec 0.75", "nameE": "La Celia Malbec 0.75", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Мальбек с нотами ежевики, спелой сливы и лёгкими дубовыми специями.", "descE": "Malbec with blackberry, ripe plum and gentle oak spice."}, {"id": "p129", "cat": "Вино", "catE": "Wine", "name": "Campo Viejo Gran Reserva 0.75", "nameE": "Campo Viejo Gran Reserva 0.75", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Вино с гармоничным вкусом и выразительным сортовым характером. (4)", "descE": "A well-balanced wine with a clear varietal character. (4)"}, {"id": "p130", "cat": "Вино", "catE": "Wine", "name": "Chateau Lagrange 0.75", "nameE": "Chateau Lagrange 0.75", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Классическое красное с нотами красных ягод, дуба и благородной структуры. (4)", "descE": "Classic red with red-berry notes, oak and a structured finish. (4)"}, {"id": "p131", "cat": "Вино", "catE": "Wine", "name": "Mateus Rose 0.75", "nameE": "Mateus Rose 0.75", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Освежающее розе с ягодными нотами, белыми цветами и сухим финишем.", "descE": "Refreshing rosé with berry notes, white florals and a dry finish."}, {"id": "p132", "cat": "Вино", "catE": "Wine", "name": "Minuty Rose 0.75", "nameE": "Minuty Rose 0.75", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Освежающее розе с ягодными нотами, белыми цветами и сухим финишем. (2)", "descE": "Refreshing rosé with berry notes, white florals and a dry finish. (2)"}, {"id": "p133", "cat": "Вино", "catE": "Wine", "name": "Chateau Ksara Rose 0.75", "nameE": "Chateau Ksara Rose 0.75", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Классическое красное с нотами красных ягод, дуба и благородной структуры. (5)", "descE": "Classic red with red-berry notes, oak and a structured finish. (5)"}, {"id": "p134", "cat": "Вино", "catE": "Wine", "name": "Whispering Angel 0.75", "nameE": "Whispering Angel 0.75", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Вино с гармоничным вкусом и выразительным сортовым характером. (5)", "descE": "A well-balanced wine with a clear varietal character. (5)"}, {"id": "p135", "cat": "Вино", "catE": "Wine", "name": "Saint Maur Rose 0.75", "nameE": "Saint Maur Rose 0.75", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Освежающее розе с ягодными нотами, белыми цветами и сухим финишем. (3)", "descE": "Refreshing rosé with berry notes, white florals and a dry finish. (3)"}, {"id": "p136", "cat": "Вино", "catE": "Wine", "name": "MiP Collection Rose 0.75", "nameE": "MiP Collection Rose 0.75", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Освежающее розе с ягодными нотами, белыми цветами и сухим финишем. (4)", "descE": "Refreshing rosé with berry notes, white florals and a dry finish. (4)"}, {"id": "p137", "cat": "Вино", "catE": "Wine", "name": "Drostdy Hof Premier Grand Cru 5 ltr", "nameE": "Drostdy Hof Premier Grand Cru 5 ltr", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Вино с гармоничным вкусом и выразительным сортовым характером. (6)", "descE": "A well-balanced wine with a clear varietal character. (6)"}, {"id": "p138", "cat": "Вино", "catE": "Wine", "name": "Drostdy Hof Claret Select 5 ltr", "nameE": "Drostdy Hof Claret Select 5 ltr", "price": 0, "stock": true, "isNew": false, "img": "", "desc": "Вино с гармоничным вкусом и выразительным сортовым характером. (7)", "descE": "A well-balanced wine with a clear varietal character. (7)"}];
+let P=[];
+async function loadCatalog(){
+  try{
+    const r=await fetch('https://frubo69.github.io/AMBMINIAPP/catalog.json?t='+Date.now());
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    P=await r.json();
+  }catch(e){
+    console.warn('Catalog fetch failed, using embedded fallback');
+    P=CATALOG_FALLBACK;
+  }
+  buildChips();renderGrid();
 }
-
-function nearestOffice(lat,lon){
-  return OFFICES.reduce((best,o)=>{
-    const d=haversine(lat,lon,o.lat,o.lon);
-    return(!best||d<best._d)?{...o,_d:d}:best;
-  },null);
-}
-
-// ══════════════════════════════════════
-// PRODUCTS
-// ══════════════════════════════════════
-const P=[
-  {id:"p1",  cat:"Коньяк",      catE:"Cognac",    name:"Hennessy VS",          price:280, stock:true,  isNew:false,
-   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Hennessy_V.S_cognac.jpg/220px-Hennessy_V.S_cognac.jpg",
-   dRu:"Классический французский коньяк, ноты ванили и дуба",
-   dEn:"Classic French cognac with vanilla and oak notes"},
-  {id:"p2",  cat:"Коньяк",      catE:"Cognac",    name:"Hennessy VSOP",        price:380, stock:true,  isNew:false,
-   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Hennessy_VSOP.jpg/220px-Hennessy_VSOP.jpg",
-   dRu:"Выдержанный коньяк с богатым фруктовым характером",
-   dEn:"Aged cognac with rich fruity character"},
-  {id:"p3",  cat:"Коньяк",      catE:"Cognac",    name:"Hennessy XO",          price:880, stock:true,  isNew:true,
-   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Hennessy_V.S_cognac.jpg/220px-Hennessy_V.S_cognac.jpg",
-   dRu:"Легендарный XO — роскошь в каждой капле",
-   dEn:"Legendary XO — luxury in every drop"},
-  {id:"p4",  cat:"Виски",       catE:"Whisky",    name:"Johnnie Walker Black", price:230, stock:true,  isNew:false,
-   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/JohnnieWalkerBlackLabel12Year.jpg/220px-JohnnieWalkerBlackLabel12Year.jpg",
-   dRu:"Дымный шотландский виски 12 лет выдержки",
-   dEn:"Smoky Scotch whisky aged 12 years"},
-  {id:"p5",  cat:"Виски",       catE:"Whisky",    name:"Johnnie Walker Blue",  price:720, stock:true,  isNew:false,
-   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Johnnie_Walker_Blue_Label.jpg/220px-Johnnie_Walker_Blue_Label.jpg",
-   dRu:"Редкий купаж — вершина коллекции",
-   dEn:"Rare blend — the pinnacle of the range"},
-  {id:"p6",  cat:"Виски",       catE:"Whisky",    name:"Jack Daniel's",        price:200, stock:true,  isNew:false,
-   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Jack_Daniel%27s_bottle_2015.jpg/220px-Jack_Daniel%27s_bottle_2015.jpg",
-   dRu:"Легендарный теннессийский виски",
-   dEn:"Legendary Tennessee whiskey"},
-  {id:"p7",  cat:"Водка",       catE:"Vodka",     name:"Grey Goose",           price:260, stock:true,  isNew:false,
-   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Grey_Goose_vodka.jpg/220px-Grey_Goose_vodka.jpg",
-   dRu:"Премиальная водка из французской пшеницы",
-   dEn:"Premium French wheat vodka"},
-  {id:"p8",  cat:"Водка",       catE:"Vodka",     name:"Belvedere",            price:290, stock:true,  isNew:false,
-   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Belvedere_Vodka.jpg/220px-Belvedere_Vodka.jpg",
-   dRu:"Польская водка высшего класса из ржи",
-   dEn:"Ultra-premium Polish rye vodka"},
-  {id:"p9",  cat:"Шампанское",  catE:"Champagne", name:"Moët & Chandon Brut",  price:320, stock:true,  isNew:false,
-   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Moet_et_Chandon.jpg/220px-Moet_et_Chandon.jpg",
-   dRu:"Изысканное французское шампанское",
-   dEn:"Iconic French champagne"},
-  {id:"p10", cat:"Шампанское",  catE:"Champagne", name:"Dom Pérignon",         price:1200,stock:true,  isNew:true,
-   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Dom_Perignon.jpg/220px-Dom_Perignon.jpg",
-   dRu:"Легендарный миллезимный шампань",
-   dEn:"The legendary vintage prestige cuvée"},
-  {id:"p11", cat:"Текила",      catE:"Tequila",   name:"Don Julio Blanco",     price:350, stock:true,  isNew:false,
-   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Don_Julio_Blanco.jpg/220px-Don_Julio_Blanco.jpg",
-   dRu:"100% голубая агава, Мексика",
-   dEn:"100% blue agave premium tequila"},
-  {id:"p12", cat:"Ром",         catE:"Rum",       name:"Bacardi Blanca",       price:150, stock:true,  isNew:false,
-   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Bacardi_Carta_Blanca.jpg/220px-Bacardi_Carta_Blanca.jpg",
-   dRu:"Классический белый ром, Куба",
-   dEn:"Classic Cuban white rum"},
-  {id:"p13", cat:"Джин",        catE:"Gin",       name:"Bombay Sapphire",      price:210, stock:true,  isNew:false,
-   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/BombaySapphire.jpg/220px-BombaySapphire.jpg",
-   dRu:"Английский джин с 10 ботаническими",
-   dEn:"English gin with 10 botanicals"},
-  {id:"p14", cat:"Ликёр",       catE:"Liqueur",   name:"Malibu Coconut",       price:140, stock:false, isNew:false,
-   img:"https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Malibu_Rum.jpg/220px-Malibu_Rum.jpg",
-   dRu:"Кокосовый ликёр на основе рома",
-   dEn:"Coconut flavoured rum liqueur"},
-];
-
 const TIP_OPTS=[0,50,100,200,500];
 
-// ══════════════════════════════════════
-// TRANSLATIONS
-// ══════════════════════════════════════
+// ── TRANSLATIONS ──────────────────────────────────────────────────────────────
 const TX={
 ru:{
-  catalog:"Каталог",cart:"Корзина",co:"Заказ",orders:"История",profile:"Профиль",
-  all:"Все",total:"ИТОГО",tip:"ЧАЕВЫЕ",noTip:"Без чаевых",customTip:"✏️ Своя",
-  coBtn:"Оформить заказ →",clearCart:"🗑 Очистить корзину",
-  ct1:"Геолокация",ct2:"Адрес доставки",ct3:"Номер телефона",
-  locBtn:"📍 Нажмите для определения местоположения",
-  locGetting:"⏳ Определяем...",
-  locOk:"✅ Местоположение определено",
-  locFail:"⚠️ Не удалось получить геолокацию. Продолжите без неё.",
-  officeLabel:"🏢 Ближайший офис:",
-  addrLbl:"УЛИЦА, ДОМ, КВАРТИРА / ОФИС",
-  addrPh:"ул. Ленина, д. 5, кв. 12",
-  addrErr:"❌ Адрес слишком короткий — минимум 10 символов",
-  phoneLbl:"ТОЛЬКО ЦИФРЫ, 10–15 ЗНАКОВ",
-  phonePh:"79001234567",
-  phoneErr:"❌ Введите корректный номер телефона (10–15 цифр, только цифры)",
-  sumTitle:"Ваш заказ",tipLbl:"Чаевые",totLbl:"Итого",
-  placeBtn:"✅ Подтвердить заказ",
-  noOrders:"Заказов пока нет",noActive:"Нет активных заказов",
-  stP:"🟡 Ожидает",stC:"🟢 Принят",stD:"✅ Доставлен",stX:"❌ Отменён",
-  added:"Добавлено в корзину",emptyCart:"Корзина пуста — добавьте товары из каталога",
-  placed:"✅ Заказ оформлен! Ожидайте звонка.",
-  activeOrders:"Активные заказы",oos:"НЕТ",
-  statOrders:"ЗАКАЗОВ",statActive:"АКТИВНЫХ",statSpent:"ПОТРАЧЕНО",
+  catalog:'Каталог',cart:'Корзина',addrPage:'Адреса',orders:'История',profile:'Профиль',
+  all:'Все',total:'ИТОГО',tip:'ЧАЕВЫЕ',noTip:'Без чаевых',customTip:'✏️ Своя',
+  coBtn:'Оформить заказ →',clearCart:'🗑 Очистить корзину',
+  addrPill:'Добавьте адрес доставки',addrPillChange:'Изменить',
+  modalTitle:'Адрес доставки',modalAdd:'Добавить новый адрес',
+  cabLabel:'АДРЕС ДОСТАВКИ',cabNoAddr:'Не выбран — нажмите чтобы добавить',cabChange:'Изменить',
+  shSaved:'Сохранённые адреса',addFormTitle:'➕ Добавить адрес',
+  lblArea:'РАЙОН / ЗОНА',lblStreet:'УЛИЦА / ЗДАНИЕ',lblTypeGps:'ТИП АДРЕСА',lblTypeMan:'ТИП АДРЕСА',
+  gpsBtn:'📍 Поделиться геолокацией',gpsBtnLoading:'⏳ Определяем...',
+  gpsOk:'✅ Геолокация получена — введите название адреса',gpsFail:'⚠️ Не удалось получить геолокацию',
+  addrLabelReq:'❌ Введите название адреса',
+  lblAddrName:'НАЗВАНИЕ АДРЕСА',saveAddrBtn:'💾 Сохранить адрес',
+  addrSaved:'Адрес сохранён ✓',addrDeleted:'Адрес удалён',addrSelected:'Адрес выбран',
+  nearOffice:'Ближайший офис',
+  addrFormErr:'❌ Заполните обязательные поля',areaErr:'❌ Выберите район',
+  noSaved:'Нет сохранённых адресов — добавьте первый!',
+  activeAddrLabel:'АКТИВНЫЙ',
+  ct2:'Номер телефона',phoneLbl:'ТОЛЬКО ЦИФРЫ, 10–15 ЗНАКОВ',phoneErr:'❌ Введите корректный номер (10–15 цифр)',
+  sumTitle:'Ваш заказ',tipLbl:'Чаевые',totLbl:'Итого',placeBtn:'✅ Подтвердить заказ',
+  coAddrTitle:'Адрес доставки',
+  noOrders:'Заказов пока нет',noActive:'Нет активных заказов',
+  stP:'🟡 Ожидает',stC:'🟢 Принят',stD:'✅ Доставлен',stX:'❌ Отменён',
+  added:'Добавлено',emptyCart:'Корзина пуста',
+  placed:'✅ Заказ оформлен! Ожидайте звонка.',
+  activeOrders:'Активные заказы',oos:'НЕТ',
+  statOrders:'ЗАКАЗОВ',statActive:'АКТИВНЫХ',statSpent:'ПОТРАЧЕНО',
+  noAddrWarning:'Сначала добавьте адрес доставки',
+  lcTitle:'Вы там?',
+  lcMsg:'Похоже, вы сейчас далеко от выбранного адреса. Всё равно оформить заказ туда?',
+  lcYes:'Да, оформить',lcNo:'Отмена',
 },
 en:{
-  catalog:"Catalog",cart:"Cart",co:"Order",orders:"History",profile:"Profile",
-  all:"All",total:"TOTAL",tip:"TIP",noTip:"No tip",customTip:"✏️ Custom",
-  coBtn:"Checkout →",clearCart:"🗑 Clear cart",
-  ct1:"Geolocation",ct2:"Delivery address",ct3:"Phone number",
-  locBtn:"📍 Tap to share location",
-  locGetting:"⏳ Getting location...",
-  locOk:"✅ Location received",
-  locFail:"⚠️ Could not get location. Continue without it.",
-  officeLabel:"🏢 Nearest office:",
-  addrLbl:"STREET, BUILDING, APARTMENT",
-  addrPh:"123 Example St, Apt 12",
-  addrErr:"❌ Address too short — minimum 10 characters",
-  phoneLbl:"DIGITS ONLY, 10–15 DIGITS",
-  phonePh:"79001234567",
-  phoneErr:"❌ Enter a valid phone number (10–15 digits, numbers only)",
-  sumTitle:"Your order",tipLbl:"Tip",totLbl:"Total",
-  placeBtn:"✅ Confirm order",
-  noOrders:"No orders yet",noActive:"No active orders",
-  stP:"🟡 Pending",stC:"🟢 Confirmed",stD:"✅ Delivered",stX:"❌ Cancelled",
-  added:"Added to cart",emptyCart:"Cart is empty — add items from the catalog",
-  placed:"✅ Order placed! Our operator will call you.",
-  activeOrders:"Active orders",oos:"N/A",
-  statOrders:"ORDERS",statActive:"ACTIVE",statSpent:"SPENT AED",
+  catalog:'Catalog',cart:'Cart',addrPage:'Addresses',orders:'History',profile:'Profile',
+  all:'All',total:'TOTAL',tip:'TIP',noTip:'No tip',customTip:'✏️ Custom',
+  coBtn:'Checkout →',clearCart:'🗑 Clear cart',
+  addrPill:'Add delivery address',addrPillChange:'Change',
+  modalTitle:'Delivery address',modalAdd:'Add new address',
+  cabLabel:'DELIVERY ADDRESS',cabNoAddr:'Not set — tap to add',cabChange:'Change',
+  shSaved:'Saved addresses',addFormTitle:'➕ Add address',
+  lblArea:'AREA / ZONE',lblStreet:'STREET / BUILDING',lblTypeGps:'ADDRESS TYPE',lblTypeMan:'ADDRESS TYPE',
+  gpsBtn:'📍 Share my location',gpsBtnLoading:'⏳ Getting location...',
+  gpsOk:'✅ Location received — enter address label',gpsFail:'⚠️ Could not get location',
+  addrLabelReq:'❌ Enter address label',
+  lblAddrName:'ADDRESS LABEL',saveAddrBtn:'💾 Save address',
+  addrSaved:'Address saved ✓',addrDeleted:'Address removed',addrSelected:'Address selected',
+  nearOffice:'Nearest office',
+  addrFormErr:'❌ Fill in required fields',areaErr:'❌ Select an area',
+  noSaved:'No saved addresses — add your first one!',
+  activeAddrLabel:'ACTIVE',
+  ct2:'Phone Number',phoneLbl:'DIGITS ONLY, 10–15 DIGITS',phoneErr:'❌ Enter a valid phone (10–15 digits)',
+  sumTitle:'Your order',tipLbl:'Tip',totLbl:'Total',placeBtn:'✅ Confirm order',
+  coAddrTitle:'Delivery address',
+  noOrders:'No orders yet',noActive:'No active orders',
+  stP:'🟡 Pending',stC:'🟢 Confirmed',stD:'✅ Delivered',stX:'❌ Cancelled',
+  added:'Added',emptyCart:'Cart is empty',
+  placed:'✅ Order placed! We\'ll call you.',
+  activeOrders:'Active orders',oos:'N/A',
+  statOrders:'ORDERS',statActive:'ACTIVE',statSpent:'SPENT AED',
+  noAddrWarning:'Please add a delivery address first',
+  lcTitle:'Are you there?',
+  lcMsg:'It looks like you\'re not near the selected address. Order there anyway?',
+  lcYes:'Yes, order',lcNo:'Cancel',
 },
 };
 
-// ══════════════════════════════════════
-// STATE
-// ══════════════════════════════════════
-let lang="ru", cart={}, catF="all", tip=0, locInfo=null;
-let orders=JSON.parse(localStorage.getItem("ambar_orders")||"[]");
+// ── STATE ─────────────────────────────────────────────────────────────────────
+let lang='ru',cart={},catF='all',tip=0;
+let curMethod='gps',selTypeGps=null,selTypeMan=null,selArea=null;
+let locInfo=null;    // GPS result {lat,lon,office_id,office_name}
+let activeAddrIdx=null; // index into getSaved() — the selected delivery address
+let orders=JSON.parse(localStorage.getItem('ambar_orders')||'[]');
+let curPg='catalog';
+let pendingOrderConfirmed=false; // for location mismatch flow
 const tg=window.Telegram?.WebApp||null;
 
-// ══════════════════════════════════════
-// BOOT
-// ══════════════════════════════════════
-window.addEventListener("DOMContentLoaded",()=>{
-  if(tg){tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor("#07070E");tg.setBackgroundColor&&tg.setBackgroundColor("#07070E");}
-  buildChips();renderGrid();buildTips();renderOrders();applyLang();
+// ── BOOT ──────────────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded',()=>{
+  if(tg){tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#07070E');tg.setBackgroundColor&&tg.setBackgroundColor('#07070E');}
+  // Restore active address index
+  const saved=localStorage.getItem('ambar_active_addr');
+  if(saved!==null) activeAddrIdx=parseInt(saved);
+  // Validate it still exists
+  if(activeAddrIdx!==null&&!getSaved()[activeAddrIdx]) activeAddrIdx=null;
+  buildTips();renderOrders();applyLang();loadCatalog();
+  updateAddrPill();updateCartAddrBar();
 });
 
-// ══════════════════════════════════════
-// LANG
-// ══════════════════════════════════════
+// ── HELPERS ───────────────────────────────────────────────────────────────────
 function t(k){return TX[lang][k]||TX.ru[k]||k;}
-function flipLang(){
-  lang=lang==="ru"?"en":"ru";
-  document.querySelectorAll(".lang-btn").forEach(b=>b.textContent=lang==="ru"?"🇷🇺":"🇬🇧");
-  applyLang();buildChips();renderGrid();buildTips();renderOrders();renderCart();buildSummary();buildProfile();
-}
-function applyLang(){
-  const f=lang==="ru"?"🇷🇺":"🇬🇧";
-  document.querySelectorAll(".lang-btn").forEach(b=>b.textContent=f);
-  set("sh-catalog",t("catalog")); set("ls-cart",t("cart")); set("ls-co",t("co"));
-  set("ls-ord",t("orders")); set("ls-prof",t("profile"));
-  set("sh-orders",t("orders")); set("sh-active",t("activeOrders"));
-  set("nbl-cat",t("catalog")); set("nbl-cart",t("cart")); set("nbl-co",t("co"));
-  set("nbl-ord",t("orders")); set("nbl-prof",t("profile"));
-  set("tot-lbl",t("total")); set("co-btn",t("coBtn")); set("clear-btn",t("clearCart"));
-  set("ct1",t("ct1")); set("ct2",t("ct2")); set("ct3",t("ct3"));
-  set("loc-btn-txt",t("locBtn"));
-  set("addr-lbl",t("addrLbl")); el("addr-in").placeholder=t("addrPh");
-  set("phone-lbl",t("phoneLbl")); el("phone-in").placeholder=t("phonePh");
-  set("sum-title",t("sumTitle")); set("sum-tip-lbl",t("tipLbl")); set("sum-tot-lbl",t("totLbl"));
-  set("place-btn",t("placeBtn")); set("tip-lbl",t("tip"));
-  el("tip-input").placeholder=lang==="ru"?"Введите сумму...":"Enter amount...";
-}
 function el(id){return document.getElementById(id);}
 function set(id,v){const e=el(id);if(e)e.textContent=v;}
 
-// ══════════════════════════════════════
-// PAGES
-// ══════════════════════════════════════
-let curPg="catalog";
-const PAGES=["catalog","cart","checkout","orders","profile"];
+// ── LANGUAGE ──────────────────────────────────────────────────────────────────
+function flipLang(){
+  lang=lang==='ru'?'en':'ru';
+  applyLang();buildChips();renderGrid();buildTips();renderOrders();renderCart();buildSummary();buildProfile();
+  buildTypeChips('gps');buildTypeChips('man');buildAreaChips();renderSavedCards();updateAddrPill();updateCartAddrBar();
+}
+function applyLang(){
+  const f=lang==='ru'?'🇷🇺':'🇬🇧';
+  document.querySelectorAll('.lang-btn').forEach(b=>b.textContent=f);
+  set('sh-catalog',t('catalog'));set('ls-cart',t('cart'));set('ls-addr',t('addrPage'));
+  set('ls-ord',t('orders'));set('ls-prof',t('profile'));
+  set('sh-orders',t('orders'));set('sh-active',t('activeOrders'));
+  set('nbl-cat',t('catalog'));set('nbl-cart',t('cart'));set('nbl-addr',t('addrPage'));
+  set('nbl-ord',t('orders'));set('nbl-prof',t('profile'));
+  set('tot-lbl',t('total'));set('co-btn',t('coBtn'));set('clear-btn',t('clearCart'));
+  set('modal-title',t('modalTitle'));set('modal-add-lbl',t('modalAdd'));
+  set('sh-saved-addr',t('shSaved'));set('add-form-title',t('addFormTitle'));
+  set('lbl-area',t('lblArea'));set('lbl-street',t('lblStreet'));
+  set('lbl-type-gps',t('lblTypeGps'));set('lbl-type-man',t('lblTypeMan'));
+  set('gps-lbl',t('gpsBtn'));
+  set('lbl-addr-name',t('lblAddrName'));set('save-addr-btn',t('saveAddrBtn'));
+  set('cab-label',t('cabLabel'));set('cab-change',t('cabChange'));
+  set('ct2',t('ct2'));set('phone-lbl',t('phoneLbl'));
+  el('phone-in').placeholder=lang==='ru'?'79001234567':'971501234567';
+  el('man-street').placeholder=lang==='ru'?'JVC Bloom Tower / Jumeirah St':'JVC Bloom Tower / Jumeirah St';
+  el('addr-name-in').placeholder=lang==='ru'?'Дом / Офис / JVC...':'Home / Office / JVC...';
+  set('lbl-addr-comment',lang==='ru'?'КОММЕНТАРИЙ ДЛЯ КУРЬЕРА':'COMMENT FOR COURIER');
+  el('addr-comment-in').placeholder = lang==='ru' ? 'Например: проедьте чуть дальше шлагбаума, я встречу вас там...' : 'For example: drive a bit past the barrier, I will meet you there...';
+  set('sum-title',t('sumTitle'));set('sum-tip-lbl',t('tipLbl'));set('sum-tot-lbl',t('totLbl'));
+  set('place-btn',t('placeBtn'));set('tip-lbl',t('tip'));set('co-addr-title',t('coAddrTitle'));
+  el('tip-input').placeholder=lang==='ru'?'Введите сумму...':'Enter amount...';
+  set('mtl-gps','GPS');set('mtl-manual',lang==='ru'?'Вручную':'Manual');
+  set('lc-title',t('lcTitle'));set('lc-msg',t('lcMsg'));set('lc-yes',t('lcYes'));set('lc-no',t('lcNo'));
+}
+
+// ── PAGES ─────────────────────────────────────────────────────────────────────
+const PAGES=['catalog','cart','address','orders','profile','checkout'];
 function go(p){
   PAGES.forEach(id=>{
-    el("pg-"+id)?.classList.toggle("hidden",id!==p);
-    el("nb-"+id)?.classList.toggle("on",id===p);
+    el('pg-'+id)?.classList.toggle('hidden',id!==p);
+    el('nb-'+id)?.classList.toggle('on',id===p);
   });
   curPg=p;
-  if(p==="cart")renderCart();
-  if(p==="orders")renderOrders();
-  if(p==="checkout")buildSummary();
-  if(p==="profile")buildProfile();
+  if(p==='cart'){renderCart();updateCartAddrBar();}
+  if(p==='orders')renderOrders();
+  if(p==='address'){renderSavedCards();buildAreaChips();buildTypeChips('man'); /* GPS uses label+comment only */}
+  if(p==='profile')buildProfile();
+  if(p==='checkout')buildSummary();
 }
 
-// ══════════════════════════════════════
-// CATEGORY CHIPS
-// ══════════════════════════════════════
+// ── SAVED ADDRESSES ───────────────────────────────────────────────────────────
+function getSaved(){return JSON.parse(localStorage.getItem('ambar_saved')||'[]');}
+function setSaved(a){localStorage.setItem('ambar_saved',JSON.stringify(a.slice(0,10)));}
+function setActiveAddr(idx){
+  activeAddrIdx=idx;
+  if(idx===null)localStorage.removeItem('ambar_active_addr');
+  else localStorage.setItem('ambar_active_addr',String(idx));
+  updateAddrPill();updateCartAddrBar();
+}
+
+function updateAddrPill(){
+  const arr=getSaved();
+  const dot=el('addr-pill-dot'),txt=el('addr-pill-txt');
+  if(!dot||!txt)return;
+  if(activeAddrIdx!==null&&arr[activeAddrIdx]){
+    const a=arr[activeAddrIdx];
+    dot.style.background='var(--green)';
+    txt.textContent=a.label||a.address;
+  } else {
+    dot.style.background='var(--muted)';
+    txt.textContent=t('addrPill');
+  }
+}
+
+function updateCartAddrBar(){
+  const arr=getSaved();
+  const cab=el('cab-addr');if(!cab)return;
+  if(activeAddrIdx!==null&&arr[activeAddrIdx]){
+    const a=arr[activeAddrIdx];
+    cab.textContent=a.label?a.label+' — '+a.address:a.address;
+    cab.style.color='var(--text)';
+  } else {
+    cab.textContent=t('cabNoAddr');
+    cab.style.color='var(--muted)';
+  }
+}
+
+function renderSavedCards(){
+  const arr=getSaved();
+  const wrap=el('saved-cards');if(!wrap)return;
+  if(!arr.length){
+    wrap.innerHTML=`<div class="empty" style="padding:24px 0"><div class="empty-icon">📍</div><div>${t('noSaved')}</div></div>`;
+    return;
+  }
+  wrap.innerHTML=arr.map((a,i)=>{
+    const isActive=i===activeAddrIdx;
+    const typeIcon=a.typeIcon||'📍';
+    return`<div class="saved-card${isActive?' active-addr':''}">
+      ${isActive?`<div class="active-badge">${t('activeAddrLabel')}</div>`:''}
+      <span class="sc-icon">${typeIcon}</span>
+      <div class="sc-info">
+        <div class="sc-label">${a.label||a.address}</div>
+        <div class="sc-addr">${a.label&&a.label!==a.address?a.address:''}</div>
+        <div class="sc-office">🏢 ${a.office_name||''}</div>
+      </div>
+      <div class="sc-actions">
+        <button class="sc-btn sel" onclick="selectAddr(${i})" title="Выбрать">✓</button>
+        <button class="sc-btn del" onclick="deleteAddr(${i})" title="Удалить">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function selectAddr(i){
+  setActiveAddr(i);
+  renderSavedCards();
+  closeAddrModal();
+  showToast(t('addrSelected')+': '+(getSaved()[i]?.label||''),'ok');
+}
+
+function deleteAddr(i){
+  const arr=getSaved();arr.splice(i,1);setSaved(arr);
+  // Adjust active index
+  if(activeAddrIdx===i) setActiveAddr(arr.length?0:null);
+  else if(activeAddrIdx!==null&&activeAddrIdx>i) setActiveAddr(activeAddrIdx-1);
+  renderSavedCards();renderModalAddrList();
+  showToast(t('addrDeleted'),'ok');
+}
+
+// ── ADDRESS MODAL ─────────────────────────────────────────────────────────────
+function openAddrModal(){
+  renderModalAddrList();
+  el('addr-modal').classList.add('show');
+}
+function closeAddrModal(e){
+  if(e&&e.target!==el('addr-modal'))return;
+  el('addr-modal').classList.remove('show');
+}
+function renderModalAddrList(){
+  const arr=getSaved();
+  const list=el('modal-addr-list');if(!list)return;
+  if(!arr.length){
+    list.innerHTML=`<div style="padding:20px 16px;font-size:13px;color:var(--muted)">${t('noSaved')}</div>`;return;
+  }
+  list.innerHTML=arr.map((a,i)=>`
+    <div class="modal-addr-item${i===activeAddrIdx?' active':''}" onclick="selectAddr(${i})">
+      <span class="mai-icon">${a.typeIcon||'📍'}</span>
+      <div class="mai-info">
+        <div class="mai-label">${a.label||a.address}</div>
+        <div class="mai-addr">${a.label&&a.label!==a.address?a.address:a.office_name||''}</div>
+      </div>
+      ${i===activeAddrIdx?'<span class="mai-check">✓</span>':''}
+    </div>
+  `).join('');
+}
+
+// ── METHOD TABS ───────────────────────────────────────────────────────────────
+function switchMethod(m){
+  curMethod=m;
+  ['gps','manual'].forEach(id=>{
+    el('mtab-'+id)?.classList.toggle('on',id===m);
+    el('mpanel-'+id)?.classList.toggle('show',id===m);
+  });
+  if(m==='manual'){buildAreaChips();buildTypeChips('man');}
+  if(m==='gps'){
+    // GPS-only flow: do not show address type/street fields.
+    const ge=el('gps-extra'); if(ge) ge.style.display='none';
+    const gf=el('tfields-gps'); if(gf) gf.innerHTML='';
+    selTypeGps=null;
+  }
+  const ae=el('addr-form-err');if(ae){ae.classList.remove('on');ae.textContent='';}
+}
+
+// ── AREA CHIPS ────────────────────────────────────────────────────────────────
+function buildAreaChips(){
+  const ac=el('area-chips');if(!ac)return;
+  ac.innerHTML=AREAS[lang].map((a,i)=>`
+    <button class="type-chip${selArea===i?' on':''}" onclick="pickArea(${i})">${a.lbl}</button>
+  `).join('');
+}
+function pickArea(i){
+  selArea=i;buildAreaChips();
+  const area=AREAS[lang][i];
+  const off=OFFICES.find(o=>o.id===area.office)||OFFICES[0];
+  locInfo={lat:0,lon:0,office_id:off.id,office_name:off.name};
+  showPill(off.name);
+}
+
+// ── TYPE CHIPS ────────────────────────────────────────────────────────────────
+function buildTypeChips(p){
+  const types=TYPES[lang];
+  const sel=p==='gps'?selTypeGps:selTypeMan;
+  const chipsEl=el('tchips-'+p),fieldsEl=el('tfields-'+p);
+  if(!chipsEl||!fieldsEl)return;
+  chipsEl.innerHTML=types.map(tp=>`
+    <button class="type-chip${tp.id===sel?' on':''}" onclick="pickType('${p}','${tp.id}')">${tp.icon} ${tp.lbl}</button>
+  `).join('');
+  if(sel){const tp=types.find(x=>x.id===sel);if(tp)renderFields(p,tp);}
+  else fieldsEl.innerHTML='';
+}
+function pickType(p,id){
+  if(p==='gps')selTypeGps=id;else selTypeMan=id;
+  buildTypeChips(p);
+}
+function renderFields(p,tp){
+  const el_=el('tfields-'+p);if(!el_)return;
+  let html='';
+  for(let i=0;i<tp.fields.length;i+=2){
+    const a=tp.fields[i],b=tp.fields[i+1];
+    const optA=!a.req?` <span style="color:var(--muted);font-size:8px">(${lang==='ru'?'необяз.':'opt.'})</span>`:'';
+    const optB=b&&!b.req?` <span style="color:var(--muted);font-size:8px">(${lang==='ru'?'необяз.':'opt.'})</span>`:'';
+    html+=`<div class="frow">
+      <div><label class="flabel">${a.l}${optA}</label><input class="finput" id="f-${p}-${a.k}" type="text" placeholder="${a.p}"></div>
+      ${b?`<div><label class="flabel">${b.l}${optB}</label><input class="finput" id="f-${p}-${b.k}" type="text" placeholder="${b.p}"></div>`:''}
+    </div>`;
+  }
+  el_.innerHTML=html;
+}
+
+// ── GPS ───────────────────────────────────────────────────────────────────────
+function grabGPS(){
+  const btn=el('gps-btn'),stat=el('gps-status');
+  btn.style.opacity='0.6';set('gps-lbl',t('gpsBtnLoading'));stat.className='gps-status';
+  if(!navigator.geolocation){fail();return;}
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const{latitude:lat,longitude:lon}=pos.coords;
+    const off=nearestOffice(lat,lon);
+    locInfo={lat,lon,office_id:off.id,office_name:off.name};
+    btn.style.opacity='1';set('gps-lbl',t('gpsBtn'));
+    stat.className='gps-status ok';stat.textContent=t('gpsOk');
+    // GPS-simple flow: do NOT ask for type/street/extra fields.
+    // User only needs to enter a Label (mandatory) + optional Comment.
+    selTypeGps=null;
+    el('gps-extra').style.display='none';
+    el('tfields-gps').innerHTML='';
+    showPill(off.name);
+  },()=>fail(),{timeout:10000,maximumAge:60000,enableHighAccuracy:true});
+  function fail(){btn.style.opacity='1';set('gps-lbl',t('gpsBtn'));stat.className='gps-status fail';stat.textContent=t('gpsFail');}
+}
+
+function showPill(name){
+  const p=el('opill');if(!p)return;
+  p.textContent='🏢 '+t('nearOffice')+': '+name;p.className='opill on';
+}
+
+// ── BUILD ADDRESS STRING ──────────────────────────────────────────────────────
+function buildAddrStr(p){
+  const types=TYPES[lang];
+  const sel=p==='gps'?selTypeGps:selTypeMan;
+  if(!sel)return null;
+  const tp=types.find(x=>x.id===sel);if(!tp)return null;
+  // Check required
+  const missing=tp.fields.filter(f=>f.req&&!(el('f-'+p+'-'+f.k)?.value||'').trim());
+  if(missing.length)return null;
+  const parts=[];
+  if(p==='manual'){
+    if(selArea!==null){const area=AREAS[lang][selArea];if(area)parts.push(area.lbl);}
+    const s=(el('man-street')?.value||'').trim();if(s)parts.push(s);
+  }
+  tp.fields.forEach(f=>{const v=(el('f-'+p+'-'+f.k)?.value||'').trim();if(v)parts.push(f.l+': '+v);});
+  if(!parts.length)return null;
+  return tp.icon+' '+tp.lbl+' — '+parts.join(' | ');
+}
+
+// ── SAVE NEW ADDRESS ──────────────────────────────────────────────────────────
+function saveNewAddress(){
+  const ae=el('addr-form-err');ae.classList.remove('on');ae.textContent='';
+
+  // Validate method
+  if(curMethod==='manual'&&selArea===null){
+    ae.textContent=t('areaErr');ae.classList.add('on');return;
+  }
+  if(curMethod==='gps'&&!locInfo){
+    ae.textContent=t('gpsFail');ae.classList.add('on');return;
+  }
+
+  const label=(el('addr-name-in')?.value||'').trim();
+  if(!label){ae.textContent=t('addrLabelReq');ae.classList.add('on');return;}
+
+  const comment=(el('addr-comment-in')?.value||'').trim();
+
+  // Build address string
+  let addrStr='';
+  let typeIcon='📍';
+  if(curMethod==='gps'){
+    const lat=Number(locInfo?.lat||0);
+    const lon=Number(locInfo?.lon||0);
+    addrStr=`📍 GPS: ${lat.toFixed(6)}, ${lon.toFixed(6)}`;
+  } else {
+    addrStr=buildAddrStr('man');
+    if(!addrStr){ae.textContent=t('addrFormErr');ae.classList.add('on');return;}
+    const types=TYPES[lang];
+    const tp=types.find(x=>x.id===selTypeMan);
+    typeIcon=tp?.icon||'📍';
+  }
+
+  const newAddr={
+    label:label,
+    address:addrStr,
+    typeIcon:typeIcon,
+    lat:curMethod==='gps'?(locInfo?.lat||0):0,
+    lon:curMethod==='gps'?(locInfo?.lon||0):0,
+    office_id:curMethod==='gps'?(locInfo?.office_id||'office_central'):'office_central',
+    office_name:curMethod==='gps'?(locInfo?.office_name||OFFICES[0].name):OFFICES[0].name,
+    comment:comment,
+  };
+
+  const arr=getSaved();
+  arr.unshift(newAddr);
+  setSaved(arr);
+
+  // Auto-select if first address
+  if(arr.length===1) setActiveAddr(0);
+  else setActiveAddr(0); // always select the newly added one (it's at index 0)
+
+  // Reset form
+  resetAddrForm();
+  renderSavedCards();
+  showToast(t('addrSaved'),'ok');
+}
+
+function resetAddrForm(){
+  curMethod='gps';selTypeGps=null;selTypeMan=null;selArea=null;locInfo=null;
+  el('gps-status').className='gps-status';
+  el('gps-extra').style.display='none';
+  el('opill').className='opill';
+  el('addr-name-in').value='';el('addr-comment-in').value='';
+  el('man-street').value='';
+  el('tfields-gps').innerHTML='';el('tfields-man').innerHTML='';
+  el('addr-form-err').classList.remove('on');el('addr-form-err').textContent='';
+  set('gps-lbl',t('gpsBtn'));
+  switchMethod('gps');buildTypeChips('gps');buildAreaChips();buildTypeChips('man');
+}
+
+// ── CATALOG CHIPS & GRID ──────────────────────────────────────────────────────
 function buildChips(){
-  const cats=["all",...new Set(P.map(p=>lang==="ru"?p.cat:p.catE))];
-  el("cat-chips").innerHTML=cats.map(c=>{
-    const lbl=c==="all"?t("all"):c;
-    return`<button class="chip${c===catF?" on":""}" onclick="setCat('${c}',this)">${lbl}</button>`;
-  }).join("");
+  const cats=['all',...new Set(P.map(p=>lang==='ru'?p.cat:p.catE))];
+  el('cat-chips').innerHTML=cats.map(c=>`<button class="chip${c===catF?' on':''}" onclick="setCat('${c}',this)">${c==='all'?t('all'):c}</button>`).join('');
 }
-function setCat(c,btn){
-  catF=c;
-  document.querySelectorAll(".chip").forEach(b=>b.classList.remove("on"));
-  btn.classList.add("on");
-  renderGrid();
-}
-
-// ══════════════════════════════════════
-// GRID
-// ══════════════════════════════════════
+function setCat(c,btn){catF=c;document.querySelectorAll('.chip').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderGrid();}
 function renderGrid(){
-  const list=catF==="all"?P:P.filter(p=>(lang==="ru"?p.cat:p.catE)===catF);
-  el("p-grid").innerHTML=list.map(p=>{
+  const list=catF==='all'?P:P.filter(p=>(lang==='ru'?p.cat:p.catE)===catF);
+  el('p-grid').innerHTML=list.map(p=>{
     const qty=cart[p.id]||0;
     return`<div class="pcard">
       <div class="pimg-box">
-        ${!p.stock?`<span class="pbadge oos">${t("oos")}</span>`:""}
-        ${p.isNew?`<span class="pbadge isnew">NEW</span>`:""}
-        <img class="pimg" src="${p.img}" alt="${p.name}"
-          onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22><text y=%2268%22 font-size=%2264%22>🍾</text></svg>'">
+        ${!p.stock?`<span class="pbadge oos">${t('oos')}</span>`:''}
+        ${p.isNew?`<span class="pbadge isnew">NEW</span>`:''}
+        <img class="pimg" src="${p.img}" alt="${p.name}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22><text y=%2268%22 font-size=%2264%22>🍾</text></svg>'">
       </div>
       <div class="pinfo">
-        <div class="pcat">${lang==="ru"?p.cat:p.catE}</div>
+        <div class="pcat">${lang==='ru'?p.cat:p.catE}</div>
         <div class="pname">${p.name}</div>
-        <div class="pdesc">${lang==="ru"?p.dRu:p.dEn}</div>
-        <div class="pfoot">
-          <div class="pprice">${p.price}<small> AED</small></div>
-          <div id="ctrl-${p.id}">${ctrlHTML(p,qty)}</div>
-        </div>
+        <div class="pdesc">${lang==='ru'?p.dRu:p.dEn}</div>
+        <div class="pfoot"><div class="pprice">${p.price}<small> AED</small></div><div id="ctrl-${p.id}">${ctrlHTML(p,qty)}</div></div>
       </div>
     </div>`;
-  }).join("");
+  }).join('');
 }
-
 function ctrlHTML(p,qty){
-  if(qty===0) return`<button class="add-btn"${!p.stock?" disabled":""} onclick="addItem('${p.id}')">+</button>`;
-  return`<div class="qctrl">
-    <button class="qb" onclick="chgQty('${p.id}',-1)">−</button>
-    <span class="qn">${qty}</span>
-    <button class="qb" onclick="chgQty('${p.id}',1)">+</button>
-  </div>`;
+  if(qty===0)return`<button class="add-btn"${!p.stock?' disabled':''} onclick="addItem('${p.id}')">+</button>`;
+  return`<div class="qctrl"><button class="qb" onclick="chgQty('${p.id}',-1)">−</button><span class="qn">${qty}</span><button class="qb" onclick="chgQty('${p.id}',1)">+</button></div>`;
 }
-
 function addItem(id){
-  const p=P.find(x=>x.id===id); if(!p||!p.stock) return;
-  cart[id]=1; syncCtrl(id); updHdr();
-  showToast(t("added")+": "+p.name,"ok");
+  const p=P.find(x=>x.id===id);if(!p||!p.stock)return;
+  const max=p.stockQty||999;
+  if((cart[id]||0)>=max){showToast(lang==='ru'?`Доступно: ${max}`:`Only ${max} available`,'err');return;}
+  cart[id]=1;syncCtrl(id);updHdr();showToast(t('added')+': '+p.name,'ok');
 }
-
 function chgQty(id,d){
-  const nq=(cart[id]||0)+d;
-  if(nq<=0) delete cart[id]; else cart[id]=nq;
-  syncCtrl(id); updHdr();
-  if(curPg==="cart") renderCart();
+  const p=P.find(x=>x.id===id),max=p?(p.stockQty||999):999,nq=(cart[id]||0)+d;
+  if(d>0&&nq>max){showToast(lang==='ru'?`Доступно: ${max}`:`Only ${max} available`,'err');return;}
+  if(nq<=0)delete cart[id];else cart[id]=nq;
+  syncCtrl(id);updHdr();if(curPg==='cart')renderCart();
 }
-
-function syncCtrl(id){
-  const e=el("ctrl-"+id); if(!e) return;
-  const p=P.find(x=>x.id===id);
-  e.innerHTML=ctrlHTML(p,cart[id]||0);
-}
-
-function cartSubtotal(){
-  return Object.entries(cart).reduce((s,[id,qty])=>{
-    const p=P.find(x=>x.id===id); return s+(p?p.price*qty:0);
-  },0);
-}
-
+function syncCtrl(id){const e=el('ctrl-'+id);if(!e)return;const p=P.find(x=>x.id===id);e.innerHTML=ctrlHTML(p,cart[id]||0);}
+function cartSub(){return Object.entries(cart).reduce((s,[id,qty])=>{const p=P.find(x=>x.id===id);return s+(p?p.price*qty:0);},0);}
 function updHdr(){
   const cnt=Object.values(cart).reduce((a,b)=>a+b,0);
-  const tot=cartSubtotal();
-  el("hdr-tot").textContent=tot>0?tot+" AED":"0 AED";
-  const dot=el("hdr-dot"); dot.textContent=cnt; dot.style.display=cnt>0?"flex":"none";
+  el('hdr-tot').textContent=cartSub()+' AED';
+  const dot=el('hdr-dot');dot.textContent=cnt;dot.style.display=cnt>0?'flex':'none';
 }
 
-// ══════════════════════════════════════
-// CART
-// ══════════════════════════════════════
+// ── CART ──────────────────────────────────────────────────────────────────────
 function renderCart(){
   const entries=Object.entries(cart).filter(([,q])=>q>0);
-  const foot=el("cart-foot"), tipSec=el("tip-section");
+  const foot=el('cart-foot'),tipSec=el('tip-section');
   if(!entries.length){
-    el("cart-list").innerHTML=`<div class="empty"><div class="empty-icon">🛒</div><div>${t("emptyCart")}</div></div>`;
-    foot.style.display="none"; tipSec.style.display="none"; return;
+    el('cart-list').innerHTML=`<div class="empty"><div class="empty-icon">🛒</div><div>${t('emptyCart')}</div></div>`;
+    foot.style.display='none';tipSec.style.display='none';return;
   }
-  el("cart-list").innerHTML=entries.map(([id,qty])=>{
-    const p=P.find(x=>x.id===id); if(!p) return"";
-    return`<div class="ci">
-      <img class="ci-img" src="${p.img}" alt="${p.name}"
-        onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 52 62%22><text y=%2248%22 font-size=%2240%22>🍾</text></svg>'">
+  el('cart-list').innerHTML=entries.map(([id,qty])=>{
+    const p=P.find(x=>x.id===id);if(!p)return'';
+    return`<div class="ci"><img class="ci-img" src="${p.img}" alt="${p.name}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 52 62%22><text y=%2248%22 font-size=%2240%22>🍾</text></svg>'">
       <div class="ci-info"><div class="ci-name">${p.name}</div><div class="ci-price">${p.price*qty} AED</div></div>
-      <div class="qctrl">
-        <button class="qb" onclick="chgQty('${id}',-1)">−</button>
-        <span class="qn">${qty}</span>
-        <button class="qb" onclick="chgQty('${id}',1)">+</button>
-      </div>
+      <div class="qctrl"><button class="qb" onclick="chgQty('${id}',-1)">−</button><span class="qn">${qty}</span><button class="qb" onclick="chgQty('${id}',1)">+</button></div>
     </div>`;
-  }).join("");
-  el("tot-n").textContent=cartSubtotal()+tip;
-  foot.style.display="block"; tipSec.style.display="block";
+  }).join('');
+  el('tot-n').textContent=cartSub()+tip;foot.style.display='block';tipSec.style.display='block';
 }
+function clearCart(){cart={};tip=0;updHdr();renderCart();buildTips();}
 
-function clearCart(){
-  cart={}; tip=0; updHdr(); renderCart(); buildTips();
-}
-
-// ══════════════════════════════════════
-// TIPS
-// ══════════════════════════════════════
+// ── TIPS ──────────────────────────────────────────────────────────────────────
 function buildTips(){
-  el("tip-row").innerHTML=TIP_OPTS.map((v,i)=>{
-    const isLast=i===TIP_OPTS.length-1;
-    const lbl=isLast?t("customTip"):(v===0?t("noTip"):`${v} AED`);
-    return`<button class="tip-chip${v===tip&&!isLast?" on":""}" onclick="pickTip(${v},${isLast},this)">${lbl}</button>`;
-  }).join("");
-  el("tip-input").placeholder=lang==="ru"?"Введите сумму...":"Enter amount...";
+  el('tip-row').innerHTML=TIP_OPTS.map((v,i)=>{
+    const isLast=i===TIP_OPTS.length-1,lbl=isLast?t('customTip'):(v===0?t('noTip'):`${v} AED`);
+    return`<button class="tip-chip${v===tip&&!isLast?' on':''}" onclick="pickTip(${v},${isLast},this)">${lbl}</button>`;
+  }).join('');
+  el('tip-input').placeholder=lang==='ru'?'Введите сумму...':'Enter amount...';
 }
-
 function pickTip(v,isCustom,btn){
-  document.querySelectorAll(".tip-chip").forEach(b=>b.classList.remove("on"));
-  btn.classList.add("on");
-  const inp=el("tip-input");
-  if(isCustom){
-    inp.style.display="block"; inp.focus();
-    inp.oninput=()=>{tip=Math.max(0,parseInt(inp.value)||0); updCartTot();};
-  } else {
-    inp.style.display="none"; tip=v; updCartTot();
-  }
+  document.querySelectorAll('.tip-chip').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  const inp=el('tip-input');
+  if(isCustom){inp.style.display='block';inp.focus();inp.oninput=()=>{tip=Math.max(0,parseInt(inp.value)||0);updCartTot()};}
+  else{inp.style.display='none';tip=v;updCartTot();}
 }
+function updCartTot(){el('tot-n').textContent=cartSub()+tip;buildSummary();}
 
-function updCartTot(){
-  el("tot-n").textContent=cartSubtotal()+tip;
-  buildSummary();
-}
-
-// ══════════════════════════════════════
-// LOCATION (GPS)
-// ══════════════════════════════════════
-function grabLocation(){
-  const btn=el("loc-btn"), stat=el("loc-state"), ob=el("office-badge");
-  btn.style.opacity="0.6";
-  el("loc-btn-txt").textContent=t("locGetting");
-  stat.className="loc-state"; ob.className="office-badge";
-
-  if(!navigator.geolocation){
-    locInfo=null; btn.style.opacity="1"; el("loc-btn-txt").textContent=t("locBtn");
-    stat.className="loc-state fail"; stat.textContent=t("locFail"); return;
-  }
-
-  navigator.geolocation.getCurrentPosition(
-    pos=>{
-      const {latitude:lat,longitude:lon}=pos.coords;
-      const off=nearestOffice(lat,lon);
-      locInfo={lat,lon,office_id:off.id,office_name:off.name,dist_km:off._d.toFixed(1)};
-      btn.style.opacity="1"; el("loc-btn-txt").textContent=t("locBtn");
-      stat.className="loc-state ok"; stat.textContent=t("locOk");
-      ob.className="office-badge on";
-      ob.innerHTML=`${t("officeLabel")} <strong>${off.name}</strong> · ${off._d.toFixed(1)} km`;
-      el("n1").className="co-num done"; el("n1").textContent="✓";
-    },
-    ()=>{
-      locInfo=null; btn.style.opacity="1"; el("loc-btn-txt").textContent=t("locBtn");
-      stat.className="loc-state fail"; stat.textContent=t("locFail");
-    },
-    {timeout:10000,maximumAge:60000,enableHighAccuracy:true}
-  );
-}
-
-function clearErr(field){
-  el(field+"-in").classList.remove("err");
-  el(field+"-err").classList.remove("on");
-}
-
-// ══════════════════════════════════════
-// SUMMARY
-// ══════════════════════════════════════
+// ── SUMMARY ───────────────────────────────────────────────────────────────────
 function buildSummary(){
-  const entries=Object.entries(cart).filter(([,q])=>q>0);
-  const sub=cartSubtotal();
-  el("sum-items").innerHTML=entries.map(([id,qty])=>{
-    const p=P.find(x=>x.id===id);
-    return p?`<div class="sum-line"><span>${p.name} ×${qty}</span><span>${p.price*qty} AED</span></div>`:"";
-  }).join("");
-  const tr=el("sum-tip-row");
-  if(tip>0){tr.style.display="flex"; el("sum-tip-val").textContent=tip+" AED";}
-  else tr.style.display="none";
-  el("sum-tot-val").textContent=(sub+tip)+" AED";
+  const entries=Object.entries(cart).filter(([,q])=>q>0),sub=cartSub();
+  el('sum-items').innerHTML=entries.map(([id,qty])=>{const p=P.find(x=>x.id===id);return p?`<div class="sum-line"><span>${p.name} ×${qty}</span><span>${p.price*qty} AED</span></div>`:''}).join('');
+  const tr=el('sum-tip-row');
+  if(tip>0){tr.style.display='flex';el('sum-tip-val').textContent=tip+' AED';}else tr.style.display='none';
+  el('sum-tot-val').textContent=(sub+tip)+' AED';
 }
 
-// ══════════════════════════════════════
-// PLACE ORDER
-// ══════════════════════════════════════
+// ── ORDER FLOW ────────────────────────────────────────────────────────────────
+function tryOrder(){
+  const entries=Object.entries(cart).filter(([,q])=>q>0);
+  if(!entries.length){showToast(t('emptyCart'),'err');return;}
+
+  // No address → send to address page
+  if(activeAddrIdx===null||!getSaved()[activeAddrIdx]){
+    showToast(t('noAddrWarning'),'err');
+    setTimeout(()=>go('address'),600);return;
+  }
+
+  // Check location mismatch
+  const addr=getSaved()[activeAddrIdx];
+  if(addr.lat&&addr.lon&&navigator.geolocation&&!pendingOrderConfirmed){
+    navigator.geolocation.getCurrentPosition(pos=>{
+      const dist=hav(pos.coords.latitude,pos.coords.longitude,addr.lat,addr.lon);
+      if(dist>15){ // more than 15km away → warn
+        showLocConfirm();
+      } else {
+        proceedToCheckout();
+      }
+    },()=>{proceedToCheckout();},{timeout:5000,maximumAge:120000});
+  } else {
+    proceedToCheckout();
+  }
+}
+
+function showLocConfirm(){
+  el('loc-confirm').classList.add('show');
+}
+function confirmLocYes(){
+  el('loc-confirm').classList.remove('show');
+  pendingOrderConfirmed=true;
+  proceedToCheckout();
+}
+function confirmLocNo(){
+  el('loc-confirm').classList.remove('show');
+}
+
+function proceedToCheckout(){
+  pendingOrderConfirmed=false;
+  // Show address preview in checkout
+  const addr=getSaved()[activeAddrIdx];
+  el('co-addr-preview').innerHTML=`<strong>${addr.label||''}</strong>${addr.label?'<br>':''}${addr.address}<br><span style="color:var(--gold);font-size:11px">🏢 ${addr.office_name}</span>`;
+  buildSummary();
+  go('checkout');
+}
+
 function placeOrder(){
   const entries=Object.entries(cart).filter(([,q])=>q>0);
-  if(!entries.length){showToast(t("emptyCart"),"err");return;}
+  if(!entries.length){showToast(t('emptyCart'),'err');return;}
 
-  // Validate address
-  const addr=el("addr-in").value.trim();
-  if(addr.length<10){
-    el("addr-in").classList.add("err");
-    el("addr-err").textContent=t("addrErr");
-    el("addr-err").classList.add("on");
-    el("addr-in").focus(); go("checkout"); return;
+  const addr=getSaved()[activeAddrIdx];
+  if(!addr){showToast(t('noAddrWarning'),'err');return;}
+
+  const raw=el('phone-in').value.trim(),digits=raw.replace(/\D/g,'');
+  if(digits.length<10||digits.length>15){
+    el('phone-in').classList.add('err');el('phone-err').textContent=t('phoneErr');el('phone-err').classList.add('on');
+    el('phone-in').focus();return;
   }
 
-  // Validate phone — digits only, 10-15 chars
-  const rawPhone=el("phone-in").value.trim();
-  const digits=rawPhone.replace(/\D/g,"");
-  if(digits.length<10||digits.length>15||!/^\+?\d+$/.test(rawPhone)){
-    el("phone-in").classList.add("err");
-    el("phone-err").textContent=t("phoneErr");
-    el("phone-err").classList.add("on");
-    el("phone-in").focus(); go("checkout"); return;
-  }
-
-  const items=entries.map(([id,qty])=>{
-    const p=P.find(x=>x.id===id);
-    return{id,name:p.name,price:p.price,qty,line_total:p.price*qty};
-  });
-  const sub=cartSubtotal(), total=sub+tip;
-  const oid="AMB"+Date.now().toString().slice(-7);
-
+  const items=entries.map(([id,qty])=>{const p=P.find(x=>x.id===id);return{id,name:p.name,price:p.price,qty,line_total:p.price*qty};});
+  const sub=cartSub(),total=sub+tip,oid='AMB'+Date.now().toString().slice(-7);
   const payload={
-    action:"order", order_id:oid,
-    items, subtotal:sub, tip, total, currency:"AED",
-    phone:digits, address:addr,
-    location: locInfo ? {lat:locInfo.lat,lon:locInfo.lon} : {lat:0,lon:0},
-    office_id: locInfo?.office_id || "office_central",
-    office_name: locInfo?.office_name || "Ambar",
-    lang,
+    action:'order',order_id:oid,items,subtotal:sub,tip,total,currency:'AED',
+    phone:digits,address:addr.address,address_label:addr.label,comment:addr.comment||'',
+    location:{lat:addr.lat||0,lon:addr.lon||0},
+    office_id:addr.office_id||'office_central',
+    office_name:addr.office_name||OFFICES[0].name,lang,
   };
 
-  // Store locally
-  orders.unshift({order_id:oid,items,total,address:addr,status:"pending",timestamp:new Date().toISOString()});
-  localStorage.setItem("ambar_orders",JSON.stringify(orders.slice(0,50)));
+  orders.unshift({order_id:oid,items,total,address:addr.label||addr.address,status:'pending',timestamp:new Date().toISOString()});
+  localStorage.setItem('ambar_orders',JSON.stringify(orders.slice(0,50)));
 
-  if(tg?.sendData){
-    tg.sendData(JSON.stringify(payload));
-  } else {
-    console.log("ORDER PAYLOAD:",JSON.stringify(payload,null,2));
-  }
+  if(tg?.sendData)tg.sendData(JSON.stringify(payload));
+  else console.log('ORDER:',JSON.stringify(payload,null,2));
 
-  // Reset
-  cart={}; tip=0; locInfo=null;
-  el("addr-in").value=""; el("phone-in").value="";
-  el("loc-state").className="loc-state"; el("office-badge").className="office-badge";
-  el("n1").className="co-num"; el("n1").textContent="1";
-  updHdr(); buildTips();
-  showToast(t("placed"),"ok");
-  setTimeout(()=>go("orders"),1400);
+  cart={};tip=0;el('phone-in').value='';el('phone-err').classList.remove('on');el('phone-in').classList.remove('err');
+  updHdr();buildTips();showToast(t('placed'),'ok');
+  setTimeout(()=>go('orders'),1400);
 }
 
-// ══════════════════════════════════════
-// ORDERS
-// ══════════════════════════════════════
+// ── ORDERS ────────────────────────────────────────────────────────────────────
 function renderOrders(){
-  if(!orders.length){
-    el("orders-list").innerHTML=`<div class="empty"><div class="empty-icon">📦</div><div>${t("noOrders")}</div></div>`;
-    return;
-  }
-  const cls={pending:"sp",confirmed:"sc",delivered:"sd",declined:"sx"};
-  const lbl={pending:()=>t("stP"),confirmed:()=>t("stC"),delivered:()=>t("stD"),declined:()=>t("stX")};
-  el("orders-list").innerHTML=orders.map(o=>{
-    const ts=o.timestamp?o.timestamp.slice(0,16).replace("T"," "):"";
-    const sc=cls[o.status]||"sp", sl=(lbl[o.status]||lbl.pending)();
-    return`<div class="ocard">
-      <div class="ocard-top">
-        <div><div class="o-id">#${o.order_id}</div><div class="o-date">${ts}</div></div>
-        <span class="o-status ${sc}">${sl}</span>
-      </div>
-      <div class="o-items">${o.items.map(i=>`${i.name} ×${i.qty}`).join(" · ")}</div>
-      <div class="o-total">${o.total} AED</div>
-    </div>`;
-  }).join("");
+  if(!orders.length){el('orders-list').innerHTML=`<div class="empty"><div class="empty-icon">📦</div><div>${t('noOrders')}</div></div>`;return;}
+  const cls={pending:'sp',confirmed:'sc2',delivered:'sd',declined:'sx'};
+  const lbl={pending:()=>t('stP'),confirmed:()=>t('stC'),delivered:()=>t('stD'),declined:()=>t('stX')};
+  el('orders-list').innerHTML=orders.map(o=>{
+    const ts=o.timestamp?o.timestamp.slice(0,16).replace('T',' '):'';
+    return`<div class="ocard"><div class="ocard-top"><div><div class="o-id">#${o.order_id}</div><div class="o-date">${ts}</div></div><span class="o-status ${cls[o.status]||'sp'}">${(lbl[o.status]||lbl.pending)()}</span></div><div class="o-items">${o.items.map(i=>`${i.name} ×${i.qty}`).join(' · ')}</div><div class="o-total">${o.total} AED</div></div>`;
+  }).join('');
 }
 
-// ══════════════════════════════════════
-// PROFILE
-// ══════════════════════════════════════
+// ── PROFILE ───────────────────────────────────────────────────────────────────
 function buildProfile(){
-  const name=tg?.initDataUnsafe?.user?.first_name||"Guest";
-  const av=name[0]?.toUpperCase()||"A";
-  el("prof-av").textContent=av; el("prof-name").textContent=name;
-
-  const active=orders.filter(o=>["pending","confirmed"].includes(o.status));
-  const spent=orders.filter(o=>o.status==="delivered").reduce((s,o)=>s+o.total,0);
-  el("stat-total").textContent=orders.length;
-  el("stat-active").textContent=active.length;
-  el("stat-spent").textContent=spent;
-  el("stat-lbl1").textContent=t("statOrders");
-  el("stat-lbl2").textContent=t("statActive");
-  el("stat-lbl3").textContent=t("statSpent");
-
-  if(!active.length){
-    el("active-list").innerHTML=`<div class="empty" style="padding:20px 0"><div>${t("noActive")}</div></div>`;
-    return;
-  }
-  const cls={pending:"sp",confirmed:"sc"};
-  const lbl={pending:()=>t("stP"),confirmed:()=>t("stC")};
-  el("active-list").innerHTML=active.map(o=>{
-    const sc=cls[o.status]||"sp", sl=(lbl[o.status]||lbl.pending)();
-    return`<div class="ocard">
-      <div class="ocard-top">
-        <div><div class="o-id">#${o.order_id}</div></div>
-        <span class="o-status ${sc}">${sl}</span>
-      </div>
-      <div class="o-items">${o.items.map(i=>`${i.name} ×${i.qty}`).join(" · ")}</div>
-      <div class="o-total">${o.total} AED</div>
-    </div>`;
-  }).join("");
+  const name=tg?.initDataUnsafe?.user?.first_name||'Guest';
+  el('prof-av').textContent=name[0]?.toUpperCase()||'A';el('prof-name').textContent=name;
+  const active=orders.filter(o=>['pending','confirmed'].includes(o.status));
+  const spent=orders.filter(o=>o.status==='delivered').reduce((s,o)=>s+o.total,0);
+  el('stat-total').textContent=orders.length;el('stat-active').textContent=active.length;el('stat-spent').textContent=spent;
+  set('stat-lbl1',t('statOrders'));set('stat-lbl2',t('statActive'));set('stat-lbl3',t('statSpent'));
+  if(!active.length){el('active-list').innerHTML=`<div class="empty" style="padding:20px 0"><div>${t('noActive')}</div></div>`;return;}
+  el('active-list').innerHTML=active.map(o=>`<div class="ocard"><div class="ocard-top"><div><div class="o-id">#${o.order_id}</div></div><span class="o-status ${o.status==='confirmed'?'sc2':'sp'}">${o.status==='confirmed'?t('stC'):t('stP')}</span></div><div class="o-items">${o.items.map(i=>`${i.name} ×${i.qty}`).join(' · ')}</div><div class="o-total">${o.total} AED</div></div>`).join('');
 }
 
-// ══════════════════════════════════════
-// TOAST
-// ══════════════════════════════════════
-let toastTimer;
-function showToast(msg,type=""){
-  const e=el("toast");
-  e.textContent=msg; e.className="toast "+(type||""); e.classList.add("show");
-  clearTimeout(toastTimer); toastTimer=setTimeout(()=>e.classList.remove("show"),2800);
+// ── TOAST (two-element ping-pong, never sticks) ───────────────────────────────
+let _tt,_ti=0;
+function showToast(msg,type=''){
+  clearTimeout(_tt);
+  _ti=1-_ti;
+  const cur=el('toast'+_ti),other=el('toast'+(1-_ti));
+  if(other)other.className='toast';
+  if(!cur)return;
+  cur.className='toast';
+  cur.textContent=msg;
+  setTimeout(()=>{cur.className='toast'+(type?' '+type:'')+' show';},16);
+  _tt=setTimeout(()=>cur.classList.remove('show'),2800);
 }
 </script>
 </body>
