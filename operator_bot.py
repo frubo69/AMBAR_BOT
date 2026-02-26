@@ -185,7 +185,7 @@ def recalc_order(order):
 # ── Customer notification via main bot ───────────────────────────────────────
 async def notify(cid, text, reply_markup=None):
     try:
-        app = Application.builder().token(OPERATOR_BOT_TOKEN).build()
+        app = Application.builder().token(BOT_TOKEN).build()
         async with app:
             await app.bot.send_message(cid, text, parse_mode="Markdown", reply_markup=reply_markup)
     except Exception as e:
@@ -206,7 +206,7 @@ async def run_countdown(cid, eta_min, lang):
                "d": "🏁 *Courier arrived!*\n\nThank you 🥂\n\nRate our service:"},
     }
     tx = T.get(lang, T["ru"])
-    app = Application.builder().token(OPERATOR_BOT_TOKEN).build()
+    app = Application.builder().token(BOT_TOKEN).build()
     async with app:
         try: msg = await app.bot.send_message(cid, tx["s"], parse_mode="Markdown")
         except: return
@@ -476,7 +476,7 @@ async def cb(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         ban_user(cid, reason="Заблокирован оператором", by=op)
         # Notify customer
         try:
-            app2 = Application.builder().token(OPERATOR_BOT_TOKEN).build()
+            app2 = Application.builder().token(BOT_TOKEN).build()
             async with app2:
                 await app2.bot.send_message(cid, "🚫 *Ваш аккаунт заблокирован.*\n\nОбратитесь в поддержку.", parse_mode="Markdown")
         except: pass
